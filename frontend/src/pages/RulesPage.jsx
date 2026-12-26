@@ -28,7 +28,7 @@ export function RulesPage() {
             <li><strong>Highest value wins:</strong> The player with the highest verified stat wins the round.</li>
             <li><strong>Collect cards:</strong> All played cards go to the bottom of the winner&apos;s deck.</li>
             <li><strong>Elimination:</strong> Any player reaching 0 cards is eliminated from the match.</li>
-            <li><strong>Champion:</strong> The last remaining player wins the match!</li>
+            <li><strong>Champion &amp; Round Limits:</strong> Last player remaining wins! To keep multiplayer matches brisk, 3-player matches cap at <strong>60 rounds</strong>, 4-player matches at <strong>70 rounds</strong>, and 5-player matches at <strong>75 rounds</strong>—if the limit is reached, players are ranked by most cards held.</li>
           </ol>
         </section>
 

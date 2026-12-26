@@ -6,6 +6,12 @@ export const RECONNECT_WINDOW_MS = 60_000;
 export const WAITING_ROOM_TTL_MS = 30 * 60_000;
 export const FINISHED_ROOM_TTL_MS = 15 * 60_000;
 
+export const MAX_ROUNDS_BY_PLAYER_COUNT = {
+  3: 60,
+  4: 70,
+  5: 75,
+};
+
 export const RARITY_RANK = {
   Common: 1,
   Rare: 2,

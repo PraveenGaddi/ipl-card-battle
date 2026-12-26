@@ -110,7 +110,9 @@ export function GameRoomPage({ session }) {
             }
           }, spotlightStartMs + 3600)
         );
-      } else if (snapshot?.match?.status === 'finished' && !lastRes) {
+      } else if (snapshot?.match?.status === 'finished') {
+        clearAnimTimers();
+        setRevealPhase('idle');
         navigate(`/results/${normalizedRoomId}`, { state: { snapshot } });
       }
     }
@@ -304,6 +306,7 @@ export function GameRoomPage({ session }) {
           <span className="badge badge-gold">Room: {normalizedRoomId}</span>
           <span className="badge badge-blue">
             Round #{revealPhase !== 'idle' && lastResult ? lastResult.roundNumber : match.roundNumber}
+            {match.maxRounds ? ` / ${match.maxRounds}` : ''}
           </span>
           <span className="badge badge-green">
             Active Players: {activeCount}/{match.players.length}

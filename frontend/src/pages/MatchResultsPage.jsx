@@ -33,7 +33,14 @@ export function MatchResultsPage({ session }) {
     ? [...match.players].sort((a, b) => {
         if (a.id === match.winnerId) return -1;
         if (b.id === match.winnerId) return 1;
-        // Later elimination = higher rank (Runner-Up!)
+        // Non-eliminated players rank above eliminated players, sorted by most cards
+        if (a.eliminated !== b.eliminated) return a.eliminated ? 1 : -1;
+        if (!a.eliminated && !b.eliminated) {
+          if (b.cardCount !== a.cardCount) return b.cardCount - a.cardCount;
+          if (b.roundsWon !== a.roundsWon) return b.roundsWon - a.roundsWon;
+          return b.cardsCollected - a.cardsCollected;
+        }
+        // Among eliminated players: later elimination = higher rank
         const eA = a.eliminationOrder || 999;
         const eB = b.eliminationOrder || 999;
         if (eB !== eA) return eB - eA;
@@ -86,6 +93,9 @@ export function MatchResultsPage({ session }) {
         <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>
           {runnerUp ? `Runner-Up: ${runnerUp.name} • ` : ''}
           {match ? `Completed in ${match.totalRoundsPlayed} rounds` : ''}
+          {match?.finishReason === 'max_rounds' && match?.maxRounds
+            ? ` (${match.maxRounds}-round limit reached — ranked by most cards)`
+            : ''}
         </p>
 
         {rankedPlayers.length > 0 && (
@@ -98,24 +108,7 @@ export function MatchResultsPage({ session }) {
               return (
                 <div
                   key={p.id}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(0, 1.2fr) minmax(220px, 0.8fr)',
-                    gap: 14,
-                    alignItems: 'center',
-                    padding: '14px 16px',
-                    borderRadius: 14,
-                    background: isChamp
-                      ? 'linear-gradient(120deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.9))'
-                      : 'var(--bg-navy)',
-                    border: `1px solid ${
-                      isChamp
-                        ? 'rgba(245, 158, 11, 0.7)'
-                        : isRunner
-                          ? 'rgba(56, 189, 248, 0.5)'
-                          : 'var(--border-subtle)'
-                    }`,
-                  }}
+                  className={`result-rank-row ${isChamp ? 'rank-champ' : isRunner ? 'rank-runner' : ''}`}
                 >
                   <div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>

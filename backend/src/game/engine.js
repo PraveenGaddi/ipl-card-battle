@@ -1,5 +1,11 @@
 import crypto from 'node:crypto';
-import { CARDS_PER_PLAYER, RARITY_RANK, TURN_DURATION_MS, VALID_ATTRIBUTE_KEYS } from './constants.js';
+import {
+  CARDS_PER_PLAYER,
+  MAX_ROUNDS_BY_PLAYER_COUNT,
+  RARITY_RANK,
+  TURN_DURATION_MS,
+  VALID_ATTRIBUTE_KEYS,
+} from './constants.js';
 import { dealDecks, loadMasterCards } from './deck.js';
 
 /**
@@ -77,6 +83,8 @@ export function createMatchState(players, masterCards = loadMasterCards(), rng =
     lastRoundResult: null,
     roundHistory: [],
     players: playerStateMap,
+    maxRounds: MAX_ROUNDS_BY_PLAYER_COUNT[players.length] || null,
+    finishReason: null,
     eliminationCount: 0,
     winnerId: null,
     unusedCount,
@@ -115,6 +123,27 @@ function updateTopCard(player, cards) {
       player.topCard = c;
     }
   }
+}
+
+function rankActiveByMostCards(activePlayers) {
+  return [...activePlayers].sort((a, b) => {
+    if (b.deck.length !== a.deck.length) return b.deck.length - a.deck.length;
+    if (b.roundsWon !== a.roundsWon) return b.roundsWon - a.roundsWon;
+    if (b.cardsCollected !== a.cardsCollected) return b.cardsCollected - a.cardsCollected;
+    return a.seatIndex - b.seatIndex;
+  });
+}
+
+function finalizeIfMaxRoundsReached(match, remainingActive) {
+  if (!match.maxRounds || match.roundNumber < match.maxRounds) {
+    return false;
+  }
+  const ranked = rankActiveByMostCards(remainingActive);
+  match.status = 'finished';
+  match.finishReason = 'max_rounds';
+  match.winnerId = ranked[0]?.id || null;
+  match.finishedAt = Date.now();
+  return true;
 }
 
 export function getActivePlayers(match) {
@@ -225,8 +254,13 @@ export function playRound(match, actingPlayerId, attributeKey, expectedRoundId =
 
     if (remainingActive.length <= 1) {
       match.status = 'finished';
+      match.finishReason = 'last_player_standing';
       match.winnerId = remainingActive.length === 1 ? remainingActive[0].id : winner.id;
       match.finishedAt = Date.now();
+      return { ok: true, result: roundSummary, finished: true };
+    }
+
+    if (finalizeIfMaxRoundsReached(match, remainingActive)) {
       return { ok: true, result: roundSummary, finished: true };
     }
 
@@ -370,6 +404,28 @@ export function playRound(match, actingPlayerId, attributeKey, expectedRoundId =
     return { ok: true, result: roundSummary, finished: false };
   }
 
+  const remainingActive = getActivePlayers(match);
+  if (finalizeIfMaxRoundsReached(match, remainingActive)) {
+    const tieFinishSummary = {
+      roundNumber: match.roundNumber,
+      roundId: match.roundId,
+      attribute: attributeKey,
+      selectedByPlayerId: actingPlayerId,
+      selectedByPlayerName: match.players.get(actingPlayerId)?.name || 'Player',
+      isTieBreak: match.status === 'tie_break',
+      revealed,
+      outcome: 'win',
+      winnerId: match.winnerId,
+      winnerName: match.players.get(match.winnerId)?.name || 'Winner',
+      cardsWonCount: 0,
+      eliminated: newlyEliminated,
+      note: 'Max rounds reached; winner determined by most cards held',
+    };
+    match.lastRoundResult = tieFinishSummary;
+    match.roundHistory.push(tieFinishSummary);
+    return { ok: true, result: tieFinishSummary, finished: true };
+  }
+
   // Normal tie-break continuation: 2+ tied players have cards
   const roundSummary = {
     roundNumber: match.roundNumber,
@@ -509,8 +565,13 @@ export function resolveTurnTimeout(match, expectedRoundId) {
 
   if (remainingActive.length <= 1) {
     match.status = 'finished';
+    match.finishReason = 'last_player_standing';
     match.winnerId = remainingActive.length === 1 ? remainingActive[0].id : winner.id;
     match.finishedAt = Date.now();
+    return { ok: true, result: roundSummary, finished: true };
+  }
+
+  if (finalizeIfMaxRoundsReached(match, remainingActive)) {
     return { ok: true, result: roundSummary, finished: true };
   }
 
@@ -603,6 +664,8 @@ export function serializeMatchForPlayer(match, viewerPlayerId) {
   return {
     status: match.status,
     roundNumber: match.roundNumber,
+    maxRounds: match.maxRounds,
+    finishReason: match.finishReason,
     roundId: match.roundId,
     revealEndsAt: match.revealEndsAt || 0,
     turnDeadline: match.turnDeadline,

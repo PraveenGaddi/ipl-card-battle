@@ -206,3 +206,28 @@ test('resolveTurnTimeout awards round to highest rarity overall rating (Legendar
   assert.equal(res.result.cardsWonCount, 3);
   assert.equal(match.currentTurnPlayerId, 'p3');
 });
+
+test('maxRounds enforces 60/70/75 round caps for 3/4/5 players and crowns player with most cards', () => {
+  const master = loadMasterCards();
+  const makePlayers = (n) => Array.from({ length: n }, (_, i) => ({ id: `p${i + 1}`, name: `P${i + 1}` }));
+
+  assert.equal(createMatchState(makePlayers(2), master).maxRounds, null);
+  assert.equal(createMatchState(makePlayers(3), master).maxRounds, 60);
+  assert.equal(createMatchState(makePlayers(4), master).maxRounds, 70);
+  assert.equal(createMatchState(makePlayers(5), master).maxRounds, 75);
+
+  // Simulate reaching round 60 in a 3-player match
+  const match = createMatchState(makePlayers(3), master, () => 0);
+  match.roundNumber = 60;
+  match.players.get('p1').deck = Array.from({ length: 5 }, (_, i) => makeMockCard(`A${i}`, 100));
+  match.players.get('p2').deck = Array.from({ length: 15 }, (_, i) => makeMockCard(`B${i}`, 900));
+  match.players.get('p3').deck = Array.from({ length: 10 }, (_, i) => makeMockCard(`C${i}`, 200));
+  match.currentTurnPlayerId = 'p2';
+
+  const res = playRound(match, 'p2', 'runs', match.roundId);
+  assert.equal(res.ok, true);
+  assert.equal(res.finished, true);
+  assert.equal(match.status, 'finished');
+  assert.equal(match.finishReason, 'max_rounds');
+  assert.equal(match.winnerId, 'p2');
+});
