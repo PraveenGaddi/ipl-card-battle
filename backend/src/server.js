@@ -16,14 +16,16 @@ export function createAppServer() {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(helmet());
+  const corsOriginValidator = (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin.toLowerCase())) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  };
+
   app.use(
     cors({
-      origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-          return callback(null, true);
-        }
-        return callback(new Error('Not allowed by CORS'));
-      },
+      origin: corsOriginValidator,
       credentials: true,
     })
   );
@@ -42,7 +44,7 @@ export function createAppServer() {
   const server = http.createServer(app);
   const io = new Server(server, {
     cors: {
-      origin: allowedOrigins,
+      origin: corsOriginValidator,
       methods: ['GET', 'POST'],
       credentials: true,
     },

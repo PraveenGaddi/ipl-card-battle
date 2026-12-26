@@ -12,7 +12,7 @@ export function getAllowedOrigins() {
   const raw = config.frontendUrl || '';
   const origins = raw
     .split(',')
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/$/, '').toLowerCase())
     .filter(Boolean);
 
   if (config.nodeEnv !== 'production') {
