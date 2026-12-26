@@ -49,12 +49,12 @@ test('RoomManager creates rooms, enforces 2..5 player limits, and validates host
   assert.match(lateJoin.error, /started/i);
 });
 
-test('Simultaneously running rooms never share any cards and reject start when 200-card pool is exhausted', () => {
+test('Multiple simultaneous rooms scale past 200 total cards, keep cards unique per room, and shuffle independently', () => {
   const rm = new RoomManager();
-  const seenGlobalCards = new Set();
+  const roomDecks = [];
 
-  // Start 4 rooms of 5 players each = 4 * 50 = 200 cards
-  for (let r = 0; r < 4; r += 1) {
+  // Start 10 simultaneous 5-player rooms (500 dealt cards total across rooms)
+  for (let r = 0; r < 10; r += 1) {
     const host = rm.createGuestSession(`Host_${r}`).session;
     const roomId = rm.createRoom(host.sessionToken).room.roomId;
     for (let p = 1; p < 5; p += 1) {
@@ -64,21 +64,18 @@ test('Simultaneously running rooms never share any cards and reject start when 2
     const started = rm.startMatch(roomId, host.sessionId);
     assert.equal(started.ok, true);
 
+    const roomOwned = new Set();
     for (const player of started.room.match.players.values()) {
+      assert.equal(player.deck.length, 10);
       for (const card of player.deck) {
-        assert.ok(!seenGlobalCards.has(card.id), `Duplicate card ${card.id} across active rooms!`);
-        seenGlobalCards.add(card.id);
+        assert.ok(!roomOwned.has(card.id), `Duplicate card ${card.id} inside room ${roomId}`);
+        roomOwned.add(card.id);
       }
     }
+    assert.equal(roomOwned.size, 50);
+    roomDecks.push(Array.from(roomOwned).join(','));
   }
-  assert.equal(seenGlobalCards.size, 200);
 
-  // 5th room cannot start while all 200 cards are in active matches
-  const h5 = rm.createGuestSession('Host_5').session;
-  const r5 = rm.createRoom(h5.sessionToken).room.roomId;
-  const g5 = rm.createGuestSession('Guest_5').session;
-  rm.joinRoom(r5, g5.sessionToken);
-  const fifthStart = rm.startMatch(r5, h5.sessionId);
-  assert.equal(fifthStart.ok, false);
-  assert.match(fifthStart.error, /200 IPL cards/i);
+  // Independent shuffles produce distinct card sets across rooms
+  assert.ok(new Set(roomDecks).size > 1);
 });

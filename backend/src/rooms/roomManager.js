@@ -254,18 +254,7 @@ export class RoomManager {
     }
 
     const playersList = Array.from(room.players.values());
-    const usedCardIds = this.getGloballyActiveCardIds();
-    const availableCards = loadMasterCards().filter((c) => !usedCardIds.has(c.id));
-    const neededCards = playersList.length * 10;
-
-    if (availableCards.length < neededCards) {
-      return {
-        ok: false,
-        error: 'All 200 IPL cards are currently in active matches. Please try again in a moment.',
-      };
-    }
-
-    room.match = createMatchState(playersList, availableCards);
+    room.match = createMatchState(playersList);
     room.status = 'playing';
     room.lastActivityAt = Date.now();
     this.clearRoomCleanupTimer(roomId);

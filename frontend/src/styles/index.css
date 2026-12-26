@@ -758,13 +758,19 @@ button {
 
 .result-rank-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 14px;
   align-items: center;
   padding: 14px 16px;
   border-radius: 14px;
   background: var(--bg-navy);
   border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.result-rank-row > div {
+  min-width: 0;
+  width: 100%;
 }
 
 .result-rank-row.rank-champ {

@@ -48,24 +48,17 @@ export function createMatchState(players, masterCards = loadMasterCards(), rng =
 
   const playerStateMap = new Map();
   players.forEach((p, idx) => {
-    const hand = decks.get(p.id);
-    const bestInitial = [...hand].sort((a, b) => {
-      const rA = computeOverallRating(a);
-      const rB = computeOverallRating(b);
-      if (rB.rarityScore !== rA.rarityScore) return rB.rarityScore - rA.rarityScore;
-      return rB.matches - rA.matches;
-    })[0] || null;
     playerStateMap.set(p.id, {
       id: p.id,
       name: p.name,
       seatIndex: idx,
-      deck: hand,
+      deck: decks.get(p.id),
       eliminated: false,
       eliminationReason: null,
       eliminationOrder: null,
       roundsWon: 0,
       cardsCollected: 0,
-      topCard: bestInitial,
+      topCard: null,
     });
   });
 

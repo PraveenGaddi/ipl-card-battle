@@ -143,12 +143,25 @@ export function MatchResultsPage({ session }) {
                   </div>
 
                   <div>
-                    {p.topCard && (
+                    {p.topCard ? (
                       <div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 4, fontWeight: 600 }}>
                           TOP WINNING CARD
                         </div>
                         <PlayerCard card={p.topCard} variant="preview" />
+                      </div>
+                    ) : (
+                      <div
+                        style={{
+                          fontSize: '0.8rem',
+                          color: 'var(--text-muted)',
+                          padding: '10px 12px',
+                          borderRadius: 10,
+                          border: '1px dashed var(--border-subtle)',
+                          textAlign: 'center',
+                        }}
+                      >
+                        No rounds won
                       </div>
                     )}
                   </div>
