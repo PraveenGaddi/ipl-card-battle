@@ -123,7 +123,9 @@ export function useGameAudio({
     const valText =
       lastRes.attribute === 'overallRating'
         ? `${entry.card.rarity} rating`
-        : `${entry.value ?? 0} ${label}`;
+        : lastRes.attribute === 'bestBowling'
+          ? `Best Bowling ${entry.value || 'unavailable'}`
+          : `${entry.value ?? 0} ${label}`;
 
     audioService.playSfx('card_flip', { dedupeKey: `${key}:flip` });
     setTimeout(() => audioService.playSfx('card_reveal', { dedupeKey: `${key}:rev` }), 140);
@@ -169,12 +171,25 @@ export function useGameAudio({
       reasonPhrase = winnerEntry
         ? `on Overall Rating with a ${winnerEntry.card?.rarity || ''} card`
         : 'on Overall Rating';
+    } else if (lastRes.attribute === 'bestBowling') {
+      const winnerEntry = lastRes.revealed?.find((r) => r.playerId === lastRes.winnerId);
+      reasonPhrase = winnerEntry?.value ? `with Best Bowling of ${winnerEntry.value}` : '';
+    } else if (lastRes.attribute === 'economy') {
+      const winnerEntry = lastRes.revealed?.find((r) => r.playerId === lastRes.winnerId);
+      const others = lastRes.revealed?.filter((r) => r.playerId !== lastRes.winnerId && typeof r.value === 'number') || [];
+      if (typeof winnerEntry?.value === 'number' && others.length > 0) {
+        const bestOther = Math.min(...others.map((o) => o.value));
+        const diff = Number((bestOther - winnerEntry.value).toFixed(2));
+        if (diff > 0) {
+          reasonPhrase = `with ${diff} lower Economy`;
+        }
+      }
     } else if (lastRes.revealed?.length >= 2) {
       const winnerEntry = lastRes.revealed.find((r) => r.playerId === lastRes.winnerId);
       const others = lastRes.revealed.filter((r) => r.playerId !== lastRes.winnerId);
       const runnerUpVal = Math.max(...others.map((o) => (typeof o.value === 'number' ? o.value : 0)));
       const winVal = typeof winnerEntry?.value === 'number' ? winnerEntry.value : 0;
-      const diff = winVal - runnerUpVal;
+      const diff = Number((winVal - runnerUpVal).toFixed(2));
       if (diff > 0) {
         reasonPhrase = `with ${diff.toLocaleString()} more ${label}`;
       }

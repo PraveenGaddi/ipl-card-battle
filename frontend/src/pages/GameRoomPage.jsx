@@ -449,7 +449,7 @@ export function GameRoomPage({ session }) {
                           </div>
                         ) : isMyTurn ? (
                           <div style={{ fontWeight: 700, fontSize: '1.08rem', color: 'var(--accent-gold)' }}>
-                            Your Turn! Select an IPL attribute from your top card below.
+                            Your Turn! Select an international cricket attribute from your top card below.
                           </div>
                         ) : (
                           <div className="choosing-loader">

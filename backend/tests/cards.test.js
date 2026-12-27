@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadMasterCards } from '../src/game/deck.js';
 import { RARITY_DISTRIBUTION, VALID_ATTRIBUTE_KEYS } from '../src/game/constants.js';
 
-test('IPL master dataset has exactly 200 unique cards and valid schema', () => {
+test('International master dataset has exactly 200 unique cards and valid schema', () => {
   const cards = loadMasterCards();
   assert.equal(cards.length, 200);
 
@@ -22,15 +22,19 @@ test('IPL master dataset has exactly 200 unique cards and valid schema', () => {
 
     assert.ok(card.country);
     assert.ok(card.role);
-    assert.ok(card.team);
-    assert.ok(card.statsCutoff.startsWith('IPL 2026'));
+    assert.ok(card.specialCard);
+    assert.ok(card.statsCutoff.includes('International'));
     assert.ok(Object.hasOwn(rarityCounts, card.rarity), `Invalid rarity: ${card.rarity}`);
     rarityCounts[card.rarity] += 1;
 
     for (const key of VALID_ATTRIBUTE_KEYS) {
       assert.ok(Object.hasOwn(card.stats, key), `Missing stat ${key} on ${card.id}`);
       const val = card.stats[key];
-      assert.ok(typeof val === 'number' && val >= 0, `Invalid stat value for ${key} on ${card.id}`);
+      if (key === 'bestBowling') {
+        assert.ok(val === null || /^\d+\/\d+$/.test(val), `Invalid bestBowling on ${card.id}: ${val}`);
+      } else {
+        assert.ok(val === null || (typeof val === 'number' && val >= 0), `Invalid stat value for ${key} on ${card.id}`);
+      }
     }
   }
 

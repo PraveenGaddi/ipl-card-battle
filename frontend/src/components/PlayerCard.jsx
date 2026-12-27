@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Shield } from 'lucide-react';
-import { ATTRIBUTES, TEAM_COLORS, formatStatValue, getInitials } from '../utils/constants.js';
+import { Shield, Sparkles } from 'lucide-react';
+import { ATTRIBUTES, COUNTRY_CODES, COUNTRY_COLORS, formatStatValue, getInitials } from '../utils/constants.js';
 
 const CATEGORY_DOT_COLORS = {
   Batting: '#f59e0b',
@@ -9,7 +9,7 @@ const CATEGORY_DOT_COLORS = {
   Experience: '#a855f7',
 };
 
-export function HiddenCardBack({ label = 'IPL Card', count }) {
+export function HiddenCardBack({ label = 'Cricket Card', count }) {
   return (
     <div className="card-back-stack">
       <div className="card-back" aria-label="Hidden opponent card">
@@ -43,8 +43,10 @@ export function PlayerCard({
 
   if (!card) return null;
 
-  const teamBg = TEAM_COLORS[card.team] || 'linear-gradient(135deg, #334155, #0f172a)';
+  const countryBg = COUNTRY_COLORS[card.country] || 'linear-gradient(135deg, #334155, #0f172a)';
+  const countryCode = COUNTRY_CODES[card.country] || card.country?.slice(0, 3).toUpperCase() || 'INT';
   const showImage = Boolean(card.image) && !imgFailed;
+  const isSpecial = card.specialCard && card.specialCard !== 'Standard';
 
   if (variant === 'preview') {
     return (
@@ -59,7 +61,7 @@ export function PlayerCard({
               onError={() => setImgFailed(true)}
             />
           ) : (
-            <div className="player-avatar" style={{ background: teamBg, width: 46, height: 46, fontSize: '0.9rem' }}>
+            <div className="player-avatar" style={{ background: countryBg, width: 46, height: 46, fontSize: '0.9rem' }}>
               {getInitials(card.name)}
             </div>
           )}
@@ -68,10 +70,10 @@ export function PlayerCard({
               {card.name}
             </div>
             <div style={{ color: 'var(--text-secondary)', fontSize: '0.78rem' }}>
-              {card.team} • {card.role}
+              {countryCode} • {card.role}
             </div>
           </div>
-          <span className={`rarity-pill ${card.rarity}`}>{card.rarity}</span>
+          <span className={`rarity-pill ${card.rarity}`}>{isSpecial ? card.specialCard : card.rarity}</span>
         </div>
       </div>
     );
@@ -79,10 +81,16 @@ export function PlayerCard({
 
   return (
     <div
-      className={`cricket-card rarity-${card.rarity} ${isWinner ? 'winner-glow' : ''} ${
-        variant === 'revealed' ? 'card-reveal-anim' : ''
-      }`}
+      className={`cricket-card rarity-${card.rarity} ${isSpecial ? 'special-edition-card' : ''} ${
+        isWinner ? 'winner-glow' : ''
+      } ${variant === 'revealed' ? 'card-reveal-anim' : ''}`}
     >
+      {isSpecial && (
+        <div className="special-card-strip">
+          <Sparkles size={12} /> {card.specialCard}
+        </div>
+      )}
+
       <div className="card-header">
         {showImage ? (
           <img
@@ -92,7 +100,7 @@ export function PlayerCard({
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <div className="player-avatar" style={{ background: teamBg }}>
+          <div className="player-avatar" style={{ background: countryBg }}>
             {getInitials(card.name)}
           </div>
         )}
@@ -100,7 +108,7 @@ export function PlayerCard({
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              #{String(card.cardNumber).padStart(3, '0')} • {card.team}
+              #{String(card.cardNumber).padStart(3, '0')} • {countryCode}
             </span>
             <span className={`rarity-pill ${card.rarity}`}>{card.rarity}</span>
           </div>
@@ -131,7 +139,7 @@ export function PlayerCard({
           <strong style={{ fontSize: '1.25rem', color: isWinner ? '#6ee7b7' : 'var(--text-primary)' }}>
             {highlightedAttribute === 'overallRating'
               ? card.rarity
-              : formatStatValue(card.stats?.[highlightedAttribute])}
+              : formatStatValue(card.stats?.[highlightedAttribute], highlightedAttribute)}
           </strong>
         </div>
       ) : (
@@ -152,7 +160,13 @@ export function PlayerCard({
                 }`}
                 disabled={!canClick}
                 onClick={() => canClick && onSelectAttribute?.(attr.key)}
-                title={canClick ? `Compare ${attr.label}` : undefined}
+                title={
+                  canClick
+                    ? attr.lowerWins
+                      ? `Compare ${attr.label} (Lower value wins!)`
+                      : `Compare ${attr.label}`
+                    : undefined
+                }
               >
                 <span className="stat-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span
@@ -167,7 +181,7 @@ export function PlayerCard({
                   {attr.label}
                 </span>
                 <span className="stat-value" style={{ color: val === null ? 'var(--text-muted)' : undefined }}>
-                  {formatStatValue(val)}
+                  {formatStatValue(val, attr.key)}
                 </span>
               </button>
             );

@@ -40,7 +40,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
         }
       })
       .catch(() => {
-        // Silently ignore if backend is waking up
+        // Ignore if backend waking up
       });
     return () => {
       active = false;
@@ -57,7 +57,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
     setBusy(true);
     try {
       audioService.unlockAudio();
-      audioService.speak('Welcome to IPL Card Battle!', { priority: 'normal', dedupeKey: 'welcome_home' });
+      audioService.speak('Welcome to Cricket Card Battle!', { priority: 'normal', dedupeKey: 'welcome_home' });
       await onSaveName(trimmed);
       navigate(targetPath);
     } catch (err) {
@@ -67,7 +67,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
     }
   }
 
-  const heroCard = featuredCards.find((c) => c.name === 'Rohit Sharma') || featuredCards[0] || null;
+  const heroCard = featuredCards.find((c) => c.name === 'Sachin Tendulkar') || featuredCards[0] || null;
   const galleryCards = featuredCards.slice(0, 6);
 
   return (
@@ -80,7 +80,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
               <Users size={12} /> 2–5 Players
             </span>
             <span className="badge badge-blue">
-              <Layers size={12} /> 200 IPL Cards
+              <Layers size={12} /> 200 World Cricket Cards
             </span>
             <span className="badge badge-green">
               <Mic size={12} /> Live Voice Commentary
@@ -88,21 +88,21 @@ export function HomePage({ session, onSaveName, onLogout }) {
           </div>
 
           <h1 className="hero-title font-display" style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.3rem)' }}>
-            OWN THE PITCH. <span style={{ color: 'var(--accent-gold)' }}>WIN EVERY CARD.</span>
+            RULE THE WORLD STAGE. <span style={{ color: 'var(--accent-gold)' }}>WIN EVERY CARD.</span>
           </h1>
           <p className="hero-subtitle">
-            Step into real-time multiplayer IPL trump card battles. Pick your strongest IPL career stat from 200
-            verified cricketer cards, outsmart up to 4 friends, and sweep the table.
+            Step into real-time multiplayer International Cricket trump battles across Test, ODI &amp; T20I legends.
+            Compare 12 career stats—including Best Bowling &amp; Economy (lower wins!)—and sweep the table.
           </p>
 
           <label style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: 6 }}>
-            Enter your Guest Display Name (no registration required)
+            Active Guest Display Name
           </label>
           <input
             className="input"
             type="text"
             maxLength={24}
-            placeholder="e.g. ViratFan18"
+            placeholder="e.g. CricketKing"
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
@@ -140,43 +140,42 @@ export function HomePage({ session, onSaveName, onLogout }) {
           </div>
         </div>
 
-        {/* Hero Featured Legendary Card */}
+        {/* Hero Featured Wildcard Legend Card */}
         <div className="hero-card-fan">
           {heroCard ? (
             <div className="hero-spotlight-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <span className="badge badge-gold">
-                  <Sparkles size={12} /> Featured Legendary Card
+                  <Sparkles size={12} /> {heroCard.specialCard !== 'Standard' ? heroCard.specialCard : 'Featured Legend'}
                 </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>IPL Career Cutoff: 2026</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Test • ODI • T20I (2007–2026)</span>
               </div>
               <PlayerCard card={heroCard} variant="full" selectable={false} />
             </div>
           ) : (
             <div className="panel">
-              <h2 style={{ marginTop: 0 }}>200 Real IPL Cricketers</h2>
+              <h2 style={{ marginTop: 0 }}>200 International Cricketers</h2>
               <p style={{ color: 'var(--text-secondary)' }}>
-                Compare 11 verified IPL stats including Runs, Sixes, Fours, 100s, 50s, High Score, Wickets, Maidens,
-                Catches, Run-Outs, and Matches.
+                Compare 12 verified international career stats across Test, ODI, and T20I cricket.
               </p>
             </div>
           )}
         </div>
       </section>
 
-      {/* Animated IPL Records Marquee */}
-      <div className="ticker-wrap" aria-label="IPL Career Leaders Ticker">
+      {/* Animated World Records Marquee */}
+      <div className="ticker-wrap" aria-label="International Career Leaders Ticker">
         <div className="ticker-track">
-          <span>🏏 <strong>VIRAT KOHLI</strong> • 9,346 IPL Runs</span>
-          <span>🔥 <strong>CHRIS GAYLE</strong> • 357 IPL Sixes</span>
-          <span>⚡ <strong>ROHIT SHARMA</strong> • 324 IPL Sixes</span>
-          <span>🎯 <strong>YUZVENDRA CHAHAL</strong> • 233 IPL Wickets</span>
-          <span>🧤 <strong>MS DHONI</strong> • 158 IPL Catches</span>
-          <span>💥 <strong>JASPRIT BUMRAH</strong> • 187 IPL Wickets</span>
-          <span>🏏 <strong>VIRAT KOHLI</strong> • 9,346 IPL Runs</span>
-          <span>🔥 <strong>CHRIS GAYLE</strong> • 357 IPL Sixes</span>
-          <span>⚡ <strong>ROHIT SHARMA</strong> • 324 IPL Sixes</span>
-          <span>🎯 <strong>YUZVENDRA CHAHAL</strong> • 233 IPL Wickets</span>
+          <span>🏏 <strong>SACHIN TENDULKAR</strong> • 34,357 Intl Runs</span>
+          <span>🔥 <strong>ROHIT SHARMA</strong> • HOTSHOT • 3x 200s</span>
+          <span>👑 <strong>VIRAT KOHLI</strong> • HOTSHOT • 80+ Intl 100s</span>
+          <span>🎯 <strong>MUTTIAH MURALITHARAN</strong> • 1,347 Intl Wickets</span>
+          <span>⚡ <strong>JASPRIT BUMRAH</strong> • Elite Economy</span>
+          <span>🦁 <strong>BRIAN LARA</strong> • LEGEND • 400* High Score</span>
+          <span>🏏 <strong>SACHIN TENDULKAR</strong> • 34,357 Intl Runs</span>
+          <span>🔥 <strong>ROHIT SHARMA</strong> • HOTSHOT • 3x 200s</span>
+          <span>👑 <strong>VIRAT KOHLI</strong> • HOTSHOT • 80+ Intl 100s</span>
+          <span>🎯 <strong>MUTTIAH MURALITHARAN</strong> • 1,347 Intl Wickets</span>
         </div>
       </div>
 
@@ -204,7 +203,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
               <Layers size={18} color="#38bdf8" /> 10 Cards Dealt
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-              Every player (2–5 per room) receives 10 shuffled cards from the 200-player IPL deck. Opponents&apos;
+              Every player (2–5 per room) receives 10 shuffled cards from the 200-player World Cricket deck. Opponents&apos;
               cards stay hidden.
             </p>
           </div>
@@ -212,14 +211,14 @@ export function HomePage({ session, onSaveName, onLogout }) {
           <div className="step-feature-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div className="step-num-badge">2</div>
-              <BowlerStrikeSticker label="11 Stats" />
+              <BowlerStrikeSticker label="12 Stats" />
             </div>
             <h3 style={{ margin: '8px 0 6px', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Swords size={18} color="#f59e0b" /> Call Your Best Stat
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-              On your 60-second turn, choose 1 of 11 IPL stats. All top cards reveal one-by-one with live broadcast
-              commentary!
+              On your 60-second turn, choose 1 of 12 international stats (lower Economy wins!). Cards reveal
+              one-by-one with live commentary.
             </p>
           </div>
 
@@ -229,28 +228,28 @@ export function HomePage({ session, onSaveName, onLogout }) {
               <CenturySticker label="Win All!" />
             </div>
             <h3 style={{ margin: '8px 0 6px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Trophy size={18} color="#10b981" /> Sweep &amp; Eliminate
+              <Trophy size={18} color="#10b981" /> Sweep &amp; Rank
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-              Highest stat wins all played cards to the bottom of their deck. Ties go to a central pot. Last player
-              standing wins!
+              Winner collects all played cards. Round limits (60/70/75 for 3/4/5 players) keep matches fast—most cards
+              wins!
             </p>
           </div>
         </div>
       </section>
 
-      {/* Top Legendary Cards Gallery */}
+      {/* Top Special & Legendary Cards Gallery */}
       {galleryCards.length > 0 && (
         <section className="home-section">
           <div className="home-section-header">
             <div>
               <span className="badge badge-gold">Hall of Fame</span>
               <h2 className="font-display" style={{ margin: '6px 0 0', fontSize: '1.9rem' }}>
-                Top Legendary Cards
+                Special &amp; Legendary Cards
               </h2>
             </div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              Rarity Distribution: 80 Common • 60 Rare • 40 Epic • 20 Legendary
+              200 World Icons • 80 Common • 60 Rare • 44 Epic • 16 Legendary
             </div>
           </div>
 

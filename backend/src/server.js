@@ -59,6 +59,6 @@ export function createAppServer() {
 if (process.argv[1] && process.argv[1].endsWith('server.js')) {
   const { server } = createAppServer();
   server.listen(config.port, '0.0.0.0', () => {
-    console.log(`IPL Card Battle server listening on http://0.0.0.0:${config.port} (${config.nodeEnv})`);
+    console.log(`Cricket Card Battle server listening on http://0.0.0.0:${config.port} (${config.nodeEnv})`);
   });
 }

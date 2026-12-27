@@ -19,7 +19,7 @@ export function Header({ session, onLogout }) {
           <span className="brand-badge">
             <Trophy size={20} />
           </span>
-          <span className="font-display">IPL CARD BATTLE</span>
+          <span className="font-display">CRICKET CARD BATTLE</span>
         </NavLink>
 
         {session?.displayName && (

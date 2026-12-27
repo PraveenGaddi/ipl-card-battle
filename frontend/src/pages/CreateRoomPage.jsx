@@ -51,7 +51,7 @@ export function CreateRoomPage({ session, onSaveName }) {
             <span className="badge badge-gold" style={{ marginBottom: 8 }}>Host Match</span>
             <h1 className="font-display" style={{ margin: '4px 0 6px' }}>Create Private Room</h1>
             <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
-              Host a 2–5 player IPL Card Battle match and share the invite link with friends.
+              Host a 2–5 player Cricket Card Battle match and share the invite link with friends.
             </p>
           </div>
           <CenturySticker label="Set the Target!" />

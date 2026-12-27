@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { CARDS_PER_PLAYER } from './constants.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_PATH = path.join(__dirname, '..', 'data', 'ipl_players.json');
+const DATA_PATH = path.join(__dirname, '..', 'data', 'cricket_players.json');
 
 let cachedMasterCards = null;
 

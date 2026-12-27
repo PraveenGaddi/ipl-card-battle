@@ -511,6 +511,29 @@ button {
   100% { transform: translateX(60%) translateY(20%); }
 }
 
+.cricket-card.special-edition-card {
+  border-width: 2.5px;
+  border-color: #fbbf24;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45), 0 0 36px rgba(251, 191, 36, 0.32), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+}
+
+.special-card-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: -16px -16px 2px;
+  padding: 5px 12px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(234, 88, 12, 0.28), rgba(245, 158, 11, 0.28));
+  border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .cricket-card:hover {
   transform: translateY(-4px);
 }

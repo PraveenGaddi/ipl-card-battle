@@ -8,9 +8,10 @@ export function RulesPage() {
         <div className="page-hero-banner" style={{ marginBottom: 0 }}>
           <div>
             <span className="badge badge-gold">Official Game Guide</span>
-            <h1 className="font-display" style={{ margin: '8px 0 6px' }}>How to Play IPL Card Battle</h1>
+            <h1 className="font-display" style={{ margin: '8px 0 6px' }}>How to Play Cricket Card Battle</h1>
             <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
-              A classic cricket trump-card battle using 200 real IPL cricketer cards with career statistics up to IPL 2026.
+              An international cricket trump-card battle using 200 world cricketer cards across Test, ODI, and T20I
+              cricket (2007–2026).
             </p>
           </div>
           <BowlerStrikeSticker label="Know the Rules!" />
@@ -19,32 +20,33 @@ export function RulesPage() {
         <section>
           <h2>Step-by-Step Gameplay</h2>
           <ol style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 1.8 }}>
-            <li><strong>Enter your display name:</strong> No registration or password required.</li>
-            <li><strong>Create or join a room:</strong> Rooms support 2 to 5 players via Room ID or invite link.</li>
+            <li><strong>Login as Guest:</strong> Enter your display name (no registration or password required).</li>
+            <li><strong>Create or join a room:</strong> Rooms support 2 to 5 players via 6-character Room ID or invite link.</li>
             <li><strong>Wait in the lobby:</strong> The host starts the match once at least 2 players have joined.</li>
             <li><strong>Card distribution:</strong> The server shuffles all 200 cards and deals 10 unique cards to each player.</li>
-            <li><strong>Choose an attribute:</strong> A random player goes first and picks 1 of the 11 IPL stats on their top card.</li>
-            <li><strong>Simultaneous reveal:</strong> All active players&apos; top cards are revealed together.</li>
-            <li><strong>Highest value wins:</strong> The player with the highest verified stat wins the round.</li>
+            <li><strong>Choose an attribute:</strong> You have 60 seconds on your turn to pick 1 of the 12 international stats on your top card.</li>
+            <li><strong>Sequential reveal:</strong> Players&apos; top cards reveal one-by-one with live voice commentary.</li>
+            <li><strong>Winner calculation:</strong> Highest value wins for all stats—<strong>except Economy, where the LOWER value wins!</strong> Best Bowling compares wickets taken first, then fewer runs conceded.</li>
             <li><strong>Collect cards:</strong> All played cards go to the bottom of the winner&apos;s deck.</li>
-            <li><strong>Elimination:</strong> Any player reaching 0 cards is eliminated from the match.</li>
-            <li><strong>Champion &amp; Round Limits:</strong> Last player remaining wins! To keep multiplayer matches brisk, 3-player matches cap at <strong>60 rounds</strong>, 4-player matches at <strong>70 rounds</strong>, and 5-player matches at <strong>75 rounds</strong>—if the limit is reached, players are ranked by most cards held.</li>
+            <li><strong>Elimination &amp; Round Limits:</strong> Players reaching 0 cards are eliminated (spectator + chat mode). 3-player matches cap at <strong>60 rounds</strong>, 4-player at <strong>70 rounds</strong>, and 5-player at <strong>75 rounds</strong>—ranking active players by most cards held!</li>
           </ol>
         </section>
 
         <section>
-          <h2>The 11 Comparison Attributes</h2>
+          <h2>The 12 International Attributes</h2>
           <div className="rules-summary-grid">
             {ATTRIBUTES.map((attr) => (
               <div key={attr.key} className="mini-feature">
                 <div style={{ fontSize: '0.75rem', color: 'var(--accent-gold)', fontWeight: 700 }}>{attr.category}</div>
                 <div style={{ fontWeight: 700, marginTop: 2 }}>{attr.label}</div>
+                {attr.lowerWins && (
+                  <div style={{ fontSize: '0.75rem', color: '#6ee7b7', marginTop: 2 }}>Lower value wins!</div>
+                )}
               </div>
             ))}
           </div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: 12 }}>
-            Note: Rarity (Common, Rare, Epic, Legendary) is purely collectible and never boosts a card&apos;s stats.
-            Stats marked <strong>N/A</strong> were unavailable in verified public IPL 2026 records and lose to any verified number.
+            Note: Special Card badges (<strong>WILDCARD LEGEND</strong>, <strong>HOTSHOT</strong>, <strong>LEGEND</strong>) and rarity tiers are collectible—stats marked <strong>N/A</strong> (e.g., Economy for non-bowlers) lose to any verified stat.
           </p>
         </section>
 
@@ -52,11 +54,11 @@ export function RulesPage() {
           <h2>Tie-Break Rules</h2>
           <div className="alert alert-info">
             <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7 }}>
-              <li>If two or more players tie for the highest value, all cards from that round stay in a <strong>central pot</strong>.</li>
+              <li>If two or more players tie for the best value, all cards from that round stay in a <strong>central pot</strong>.</li>
               <li>Only the tied players compete in the tie-break round using the <strong>same attribute</strong>.</li>
               <li>Whoever wins the tie-break collects the entire central pot plus the new tie-break cards.</li>
               <li>If a tied player runs out of cards during a tie-break, they are eliminated while their played card remains in the pot.</li>
-              <li>If all tied players run out simultaneously, the pot is awarded deterministically by IPL experience (Matches).</li>
+              <li>If all tied players run out simultaneously, the pot is awarded deterministically by International experience (Matches).</li>
             </ul>
           </div>
         </section>

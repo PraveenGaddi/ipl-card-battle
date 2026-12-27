@@ -62,6 +62,18 @@ test('compareAttributeValues ranks numbers higher and treats null as lower than 
   assert.equal(compareAttributeValues(0, null), 1);
   assert.equal(compareAttributeValues(null, 0), -1);
   assert.equal(compareAttributeValues(null, null), 0);
+
+  // Lower economy wins
+  assert.equal(compareAttributeValues(4.2, 5.1, 'economy'), 1);
+  assert.equal(compareAttributeValues(5.5, 4.8, 'economy'), -1);
+  assert.equal(compareAttributeValues(4.5, null, 'economy'), 1);
+  assert.equal(compareAttributeValues(null, 4.5, 'economy'), -1);
+
+  // Best bowling: higher wickets wins, then fewer runs conceded
+  assert.equal(compareAttributeValues('6/19', '5/10', 'bestBowling'), 1);
+  assert.equal(compareAttributeValues('5/10', '5/18', 'bestBowling'), 1);
+  assert.equal(compareAttributeValues('5/18', '5/10', 'bestBowling'), -1);
+  assert.equal(compareAttributeValues('3/25', null, 'bestBowling'), 1);
 });
 
 test('playRound awards cards to bottom of winner deck, updates turn, and eliminates 0-card players', () => {

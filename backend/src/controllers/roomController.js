@@ -25,7 +25,16 @@ export function createRoomController(roomManager) {
 
     getFeaturedCards(_req, res) {
       const cards = loadMasterCards();
-      const featured = cards.filter((c) => c.rarity === 'Legendary').slice(0, 6);
+      const priorityNames = [
+        'Sachin Tendulkar',
+        'Rohit Sharma',
+        'Virat Kohli',
+        'Brian Lara',
+        'Jasprit Bumrah',
+        'MS Dhoni',
+      ];
+      const byName = new Map(cards.map((c) => [c.name, c]));
+      const featured = priorityNames.map((n) => byName.get(n)).filter(Boolean);
       res.json({ cards: featured });
     },
 

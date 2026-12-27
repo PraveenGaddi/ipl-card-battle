@@ -19,7 +19,7 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
     setBusy(true);
     try {
       audioService.unlockAudio();
-      audioService.speak('Welcome to IPL Card Battle!', { priority: 'normal', dedupeKey: 'welcome_guest_login' });
+      audioService.speak('Welcome to Cricket Card Battle!', { priority: 'normal', dedupeKey: 'welcome_guest_login' });
       await onLogin(trimmed);
     } catch (err) {
       setError(err.message || 'Could not start guest session.');
@@ -38,7 +38,7 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
               <span className="badge badge-blue">No Password Needed</span>
             </div>
             <h1 className="font-display" style={{ margin: '0 0 6px', fontSize: '2.1rem' }}>
-              ENTER THE IPL ARENA
+              ENTER THE CRICKET ARENA
             </h1>
             <p style={{ color: 'var(--text-secondary)', margin: 0 }}>{subtitle}</p>
           </div>
@@ -88,7 +88,7 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
           </div>
           <div>
             <Layers size={16} color="#f59e0b" />
-            <div style={{ marginTop: 4 }}>200 IPL Cards</div>
+            <div style={{ marginTop: 4 }}>200 World Cards</div>
           </div>
           <div>
             <ShieldCheck size={16} color="#10b981" />

@@ -20,17 +20,18 @@ export const RARITY_RANK = {
 };
 
 export const ATTRIBUTES = [
+  { key: 'matches', label: 'Matches', category: 'Experience' },
   { key: 'runs', label: 'Runs', category: 'Batting' },
-  { key: 'sixes', label: 'Sixes', category: 'Batting' },
-  { key: 'fours', label: 'Fours', category: 'Batting' },
+  { key: 'highestScore', label: 'High Score', category: 'Batting' },
+  { key: 'batAvg', label: 'Bat Avg', category: 'Batting' },
   { key: 'centuries', label: '100s', category: 'Batting' },
   { key: 'halfCenturies', label: '50s', category: 'Batting' },
-  { key: 'highestScore', label: 'High Score', category: 'Batting' },
   { key: 'wickets', label: 'Wickets', category: 'Bowling' },
-  { key: 'maidens', label: 'Maidens', category: 'Bowling' },
+  { key: 'bestBowling', label: 'Best Bowling', category: 'Bowling' },
+  { key: 'economy', label: 'Economy', category: 'Bowling', lowerWins: true },
+  { key: 'fiveWickets', label: '5W Hauls', category: 'Bowling' },
   { key: 'catches', label: 'Catches', category: 'Fielding' },
-  { key: 'runOuts', label: 'Run-Outs', category: 'Fielding' },
-  { key: 'matches', label: 'Matches', category: 'Experience' },
+  { key: 'stumpings', label: 'Stumpings', category: 'Fielding' },
 ];
 
 export const VALID_ATTRIBUTE_KEYS = new Set(ATTRIBUTES.map((a) => a.key));
@@ -38,6 +39,6 @@ export const VALID_ATTRIBUTE_KEYS = new Set(ATTRIBUTES.map((a) => a.key));
 export const RARITY_DISTRIBUTION = {
   Common: 80,
   Rare: 60,
-  Epic: 40,
-  Legendary: 20,
+  Epic: 44,
+  Legendary: 16,
 };

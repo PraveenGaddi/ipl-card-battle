@@ -9,15 +9,45 @@ import {
 import { dealDecks, loadMasterCards } from './deck.js';
 
 /**
- * Compares two attribute values.
- * Verified numeric values always beat unavailable (`null`) values.
- * Returns: 1 if a > b, -1 if a < b, 0 if tied.
+ * Parses best bowling string "W/R" into { wickets, runs }.
  */
-export function compareAttributeValues(a, b) {
+export function parseBestBowling(val) {
+  if (typeof val !== 'string') return null;
+  const m = val.trim().match(/^(\d+)\/(\d+)$/);
+  if (!m) return null;
+  return { wickets: Number(m[1]), runs: Number(m[2]) };
+}
+
+/**
+ * Compares two attribute values.
+ * - For `economy`: LOWER verified number wins (`a < b` => 1).
+ * - For `bestBowling`: higher wickets wins, then fewer runs conceded.
+ * - For all other stats: higher verified number wins.
+ * - Verified values always beat unavailable (`null`) values.
+ */
+export function compareAttributeValues(a, b, attributeKey = null) {
+  if (attributeKey === 'bestBowling') {
+    const bbA = parseBestBowling(a);
+    const bbB = parseBestBowling(b);
+    if (bbA && bbB) {
+      if (bbA.wickets !== bbB.wickets) return bbA.wickets > bbB.wickets ? 1 : -1;
+      if (bbA.runs !== bbB.runs) return bbA.runs < bbB.runs ? 1 : -1;
+      return 0;
+    }
+    if (bbA && !bbB) return 1;
+    if (!bbA && bbB) return -1;
+    return 0;
+  }
+
   const aValid = typeof a === 'number' && !Number.isNaN(a);
   const bValid = typeof b === 'number' && !Number.isNaN(b);
 
   if (aValid && bValid) {
+    if (attributeKey === 'economy') {
+      if (a < b) return 1;
+      if (a > b) return -1;
+      return 0;
+    }
     if (a > b) return 1;
     if (a < b) return -1;
     return 0;
@@ -184,10 +214,10 @@ export function playRound(match, actingPlayerId, attributeKey, expectedRoundId =
     });
   }
 
-  // Find highest value among revealed cards
+  // Find highest (or lowest for economy) value among revealed cards
   let bestEntries = [revealed[0]];
   for (let i = 1; i < revealed.length; i += 1) {
-    const cmp = compareAttributeValues(revealed[i].value, bestEntries[0].value);
+    const cmp = compareAttributeValues(revealed[i].value, bestEntries[0].value, attributeKey);
     if (cmp > 0) {
       bestEntries = [revealed[i]];
     } else if (cmp === 0) {
