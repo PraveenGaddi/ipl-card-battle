@@ -7,7 +7,7 @@
     "role": "Batter",
     "specialCard": "WILDCARD LEGEND",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/The_cricket_legend_Sachin_Tendulkar_at_the_Oval_Maidan_in_Mumbai_During_the_Duke_and_Duchess_of_Cambridge_Visit%2826271019082%29.jpg/500px-The_cricket_legend_Sachin_Tendulkar_at_the_Oval_Maidan_in_Mumbai_During_the_Duke_and_Duchess_of_Cambridge_Visit%2826271019082%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 463,
@@ -34,7 +34,7 @@
     "role": "Batter",
     "specialCard": "HOTSHOT",
     "rarity": "Legendary",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 299,
@@ -61,7 +61,7 @@
     "role": "Batter",
     "specialCard": "HOTSHOT",
     "rarity": "Legendary",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 325,
@@ -88,7 +88,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 350,
@@ -115,7 +115,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 94,
@@ -142,7 +142,7 @@
     "role": "Batter",
     "specialCard": "LEGEND",
     "rarity": "Legendary",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/92/Brian_Lara_at_2012_Mumbai_Marathon_pre_bash.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 299,
@@ -169,7 +169,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Ricky_Ponting_2015.jpg/500px-Ricky_Ponting_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 375,
@@ -196,7 +196,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Kumar_Sangakkara_bat_in_hand.JPG/500px-Kumar_Sangakkara_bat_in_hand.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 404,
@@ -223,7 +223,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Mahela_Jayawardene_3.JPG/500px-Mahela_Jayawardene_3.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 448,
@@ -250,7 +250,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AB_de_Villiers_2.jpg/500px-AB_de_Villiers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 228,
@@ -277,7 +277,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Photograph_of_Muttiah_Muralitharan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 350,
@@ -304,7 +304,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Wasim-akram-gesf-2018-7878.jpg/500px-Wasim-akram-gesf-2018-7878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 356,
@@ -331,7 +331,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Glenn_McGrath_Portrait%2C_2011%2C_jjron.jpg/500px-Glenn_McGrath_Portrait%2C_2011%2C_jjron.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 250,
@@ -358,7 +358,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Sanath_jayasuriya_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 445,
@@ -385,7 +385,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Jacques_Kallis_6.jpg/500px-Jacques_Kallis_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 329,
@@ -412,7 +412,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Adam_Gilchrist_of_Australia_%28cropped%29.jpg/500px-Adam_Gilchrist_of_Australia_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 287,
@@ -439,7 +439,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sourav_Ganguly_%28late_2010s%29.jpg/500px-Sourav_Ganguly_%28late_2010s%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 311,
@@ -466,7 +466,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Two_views_of_Chris_Gayle_%2848020785077%29.jpg/500px-Two_views_of_Chris_Gayle_%2848020785077%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 301,
@@ -493,7 +493,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Vivian_richards_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 187,
@@ -520,7 +520,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Legendary",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Shane_Warne_February_2015.jpg/500px-Shane_Warne_February_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 194,
@@ -547,7 +547,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/17/Rahul_Dravid_in_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 344,
@@ -574,7 +574,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Virender_Sehwag_at_the_NDTV_Marks_for_Sports_event_13.jpg/500px-Virender_Sehwag_at_the_NDTV_Marks_for_Sports_event_13.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 251,
@@ -601,7 +601,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/Yuvraj_Singh_appointed_as_Ulysse_Nardin_watch_brand_ambassador.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 304,
@@ -628,7 +628,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 167,
@@ -655,7 +655,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 76,
@@ -682,7 +682,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 104,
@@ -709,7 +709,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 212,
@@ -736,7 +736,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 108,
@@ -763,7 +763,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/Zaheer_Khan_at_the_CPAA_show_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 200,
@@ -790,7 +790,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Anil_Kumble_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 271,
@@ -817,7 +817,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 161,
@@ -844,7 +844,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/STEVE_SMITH_%2811705303043%29.jpg/500px-STEVE_SMITH_%2811705303043%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 170,
@@ -871,7 +871,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 132,
@@ -898,7 +898,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Brett_lee_closeup2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 221,
@@ -925,7 +925,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 91,
@@ -952,7 +952,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 149,
@@ -979,7 +979,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pm_cricket_shots09_5995.jpg/500px-Pm_cricket_shots09_5995.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 245,
@@ -1006,7 +1006,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Matthew_Hayden_Image.jpg/500px-Matthew_Hayden_Image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 161,
@@ -1033,7 +1033,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/2_05_Root_hundred.jpg/500px-2_05_Root_hundred.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 202,
@@ -1060,7 +1060,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 204,
@@ -1087,7 +1087,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Eoin_Morgan_2.jpg/500px-Eoin_Morgan_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 248,
@@ -1114,7 +1114,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/3_14_Captain_Ben_%28cropped%29_%28cropped%29.jpg/500px-3_14_Captain_Ben_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 114,
@@ -1141,7 +1141,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hashim_Amla.jpg/500px-Hashim_Amla.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 181,
@@ -1168,7 +1168,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 167,
@@ -1195,7 +1195,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Dale_Steyn_YM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 125,
@@ -1222,7 +1222,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Shaun_Pollock.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 303,
@@ -1249,7 +1249,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 175,
@@ -1276,7 +1276,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ross_Taylor_CNZM_%28cropped%29.jpg/500px-Ross_Taylor_CNZM_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 236,
@@ -1303,7 +1303,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 114,
@@ -1330,7 +1330,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Martin_Guptill_MNZM_%28cropped%29.jpg/500px-Martin_Guptill_MNZM_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 198,
@@ -1357,7 +1357,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tillakaratne_Dilshan_portrait.jpg/500px-Tillakaratne_Dilshan_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 330,
@@ -1384,7 +1384,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lasith_Malinga_tossing_a_cricket_ball_at_practice.jpg/500px-Lasith_Malinga_tossing_a_cricket_ball_at_practice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 226,
@@ -1411,7 +1411,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Chaminda_Vaas.jpg/500px-Chaminda_Vaas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 322,
@@ -1438,7 +1438,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Babar_azam_2023.jpg/500px-Babar_azam_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 148,
@@ -1465,7 +1465,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Inzamam-ul-Haq.jpg/500px-Inzamam-ul-Haq.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 378,
@@ -1492,7 +1492,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Saeed_Anwar_%28Jan%2C_2023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 247,
@@ -1519,7 +1519,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Shahid_Afridi_in_2017_%283x4_cropped%29.jpg/500px-Shahid_Afridi_in_2017_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 398,
@@ -1546,7 +1546,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Pakistan_Super_League_PSLt20_Cricket_-_Waqar_Yonus_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 262,
@@ -1573,7 +1573,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Shakib_Al_Hasan_%284%29_%28cropped%29.jpg/500px-Shakib_Al_Hasan_%284%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 247,
@@ -1600,7 +1600,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Epic",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 123,
@@ -1627,7 +1627,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Gautam_Gambhir_%28IPL_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 147,
@@ -1654,7 +1654,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Suresh_Raina_grace_the_%27Salaam_Sachin%27_conclave.jpg/500px-Suresh_Raina_grace_the_%27Salaam_Sachin%27_conclave.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 226,
@@ -1681,7 +1681,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 94,
@@ -1708,7 +1708,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 82,
@@ -1735,7 +1735,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 125,
@@ -1762,7 +1762,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 72,
@@ -1789,7 +1789,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 121,
@@ -1816,7 +1816,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Shri_Harbhajan_Singh_2015.jpg/500px-Shri_Harbhajan_Singh_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 236,
@@ -1843,7 +1843,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Javagal_Srinath_%28Feb%2C_2023%29.jpg/500px-Javagal_Srinath_%28Feb%2C_2023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 229,
@@ -1870,7 +1870,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/AjitAgarkar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 191,
@@ -1897,7 +1897,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 116,
@@ -1924,7 +1924,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Irfan_Pathan72.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 120,
@@ -1951,7 +1951,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 50,
@@ -1978,7 +1978,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Mohammad_Azharuddin_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 334,
@@ -2005,7 +2005,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/AARON_FINCH_%286299558883%29.jpg/500px-AARON_FINCH_%286299558883%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 146,
@@ -2032,7 +2032,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 88,
@@ -2059,7 +2059,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Michael_Hussey_2022.jpg/500px-Michael_Hussey_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 185,
@@ -2086,7 +2086,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/SHANE_WATSON_%2811705862116%29.jpg/500px-SHANE_WATSON_%2811705862116%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 190,
@@ -2113,7 +2113,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Andrew_symonds_%28cropped%29.jpg/500px-Andrew_symonds_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 198,
@@ -2140,7 +2140,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/MITCHELL_JOHNSON_%2811705174114%29_%28cropped%29.jpg/500px-MITCHELL_JOHNSON_%2811705174114%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 153,
@@ -2167,7 +2167,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_%28cropped%29.jpg/500px-RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 99,
@@ -2194,7 +2194,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 129,
@@ -2221,7 +2221,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mark_Waugh_%283x4_cropped%29.jpg/500px-Mark_Waugh_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 244,
@@ -2248,7 +2248,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/SRWaugh.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 325,
@@ -2275,7 +2275,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 107,
@@ -2302,7 +2302,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kevin_Pietersen_2014.jpg/500px-Kevin_Pietersen_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 136,
@@ -2329,7 +2329,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 116,
@@ -2356,7 +2356,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/1_13_Adil_Rashid_%28cropped%29.jpg/500px-1_13_Adil_Rashid_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 165,
@@ -2383,7 +2383,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 122,
@@ -2410,7 +2410,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rachel_and_cricketer_husband_Freddie_Flintoff_%2823820118063%29_%28cropped%29.jpg/500px-Rachel_and_cricketer_husband_Freddie_Flintoff_%2823820118063%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 141,
@@ -2437,7 +2437,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/JIMMY_ANDERSON.jpg/500px-JIMMY_ANDERSON.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 194,
@@ -2464,7 +2464,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Graeme_Swann%2C_2009.jpg/500px-Graeme_Swann%2C_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 79,
@@ -2491,7 +2491,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 143,
@@ -2518,7 +2518,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Graeme_Smith_on_Record_SA20_Auction%2C_Young_Talent_Investment_%26_Women%E2%80%99s_Cricket_Plans%2C_2025_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 197,
@@ -2545,7 +2545,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Herschelle_Gibbs_2025_interview_%28cropped%29.png/500px-Herschelle_Gibbs_2025_interview_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 248,
@@ -2572,7 +2572,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 180,
@@ -2599,7 +2599,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 106,
@@ -2626,7 +2626,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Imran_Tahir.jpg/500px-Imran_Tahir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 107,
@@ -2653,7 +2653,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Allan_Donald.jpg/500px-Allan_Donald.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 164,
@@ -2680,7 +2680,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Lance_Klusener.jpg/500px-Lance_Klusener.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 171,
@@ -2707,7 +2707,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Brendon_McCullum_ONZM_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 260,
@@ -2734,7 +2734,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Daniel_Vettori_ONZM_%28cropped%29.jpg/500px-Daniel_Vettori_ONZM_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 295,
@@ -2761,7 +2761,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tim_Southee_ONZM_%28cropped%29.jpg/500px-Tim_Southee_ONZM_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 161,
@@ -2788,7 +2788,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Shane_Bond%2C_Dunedin%2C_NZ%2C_2009_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 82,
@@ -2815,7 +2815,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Stephen_Fleming_ONZM_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 280,
@@ -2842,7 +2842,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Tom_Latham%2C_August_2014_%28cropped%29_%28cropped%29.jpg/500px-Tom_Latham%2C_August_2014_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 174,
@@ -2869,7 +2869,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/SPGPECT120.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 308,
@@ -2896,7 +2896,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Cricketers_chatting_during_Sri_Lanka_vs_Pakistan_-_2nd_TEST_Match_-_SSC%2C_Colombo%2C_2023_%28cropped_-_Mathews%29.jpg/500px-Cricketers_chatting_during_Sri_Lanka_vs_Pakistan_-_2nd_TEST_Match_-_SSC%2C_Colombo%2C_2023_%28cropped_-_Mathews%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 226,
@@ -2923,7 +2923,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Khizer_Ahmed_and_mentor_Shoaib_Akhtar_%28cropped%29.jpg/500px-Khizer_Ahmed_and_mentor_Shoaib_Akhtar_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 163,
@@ -2950,7 +2950,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Mohammad_yousuf.jpg/500px-Mohammad_yousuf.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 288,
@@ -2977,7 +2977,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Shoaib_Malik_answering_RAPID_FIRE_questions_%28PCB%29_01.jpg/500px-Shoaib_Malik_answering_RAPID_FIRE_questions_%28PCB%29_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 287,
@@ -3004,7 +3004,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Mohammad_Hafeez_in_2017.png/500px-Mohammad_Hafeez_in_2017.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 218,
@@ -3031,7 +3031,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Shaheen_Shah_Afridi_vs_Sri_Lanka_2023_second_Test_%28cropped_1%29.jpg/500px-Shaheen_Shah_Afridi_vs_Sri_Lanka_2023_second_Test_%28cropped_1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 78,
@@ -3058,7 +3058,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Saqlain_Mushtaq.jpg/500px-Saqlain_Mushtaq.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 169,
@@ -3085,7 +3085,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/Shivnarine_Chanderpaul.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 268,
@@ -3112,7 +3112,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 158,
@@ -3139,7 +3139,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kieron_Pollard.jpg/500px-Kieron_Pollard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 123,
@@ -3166,7 +3166,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bravo_at_IIFA_2017_Green_Carpet.jpg/500px-Bravo_at_IIFA_2017_Green_Carpet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 164,
@@ -3193,7 +3193,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tamim_Iqbal_Khan.jpg/500px-Tamim_Iqbal_Khan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 243,
@@ -3220,7 +3220,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Rare",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Mushfiqur_Rahim_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 274,
@@ -3247,7 +3247,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 90,
@@ -3274,7 +3274,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 94,
@@ -3301,7 +3301,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 31,
@@ -3328,7 +3328,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 32,
@@ -3355,7 +3355,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 16,
@@ -3382,7 +3382,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 37,
@@ -3409,7 +3409,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 79,
@@ -3436,7 +3436,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 75,
@@ -3463,7 +3463,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 80,
@@ -3490,7 +3490,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Yusuf_Pathan.jpg/500px-Yusuf_Pathan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 57,
@@ -3517,7 +3517,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ajay_jadega.jpg/500px-Ajay_jadega.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 196,
@@ -3544,7 +3544,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Punjab_Minister_of_Tourism_%26_Culture_Navjot_Singh_Sidhu.jpg/500px-Punjab_Minister_of_Tourism_%26_Culture_Navjot_Singh_Sidhu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 136,
@@ -3571,7 +3571,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Damien_martyn.jpg/500px-Damien_martyn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 208,
@@ -3598,7 +3598,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 108,
@@ -3625,7 +3625,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 71,
@@ -3652,7 +3652,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/BradleyHogg_%28cropped%29.jpg/500px-BradleyHogg_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 123,
@@ -3679,7 +3679,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Nathan_Bracken.jpg/500px-Nathan_Bracken.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 116,
@@ -3706,7 +3706,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Alex_Carey_wicket-keeping_Ashes_2021_%28cropped_2%29.jpg/500px-Alex_Carey_wicket-keeping_Ashes_2021_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 97,
@@ -3733,7 +3733,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 97,
@@ -3760,7 +3760,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Shaun_Tait.jpg/500px-Shaun_Tait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 35,
@@ -3787,7 +3787,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 138,
@@ -3814,7 +3814,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 70,
@@ -3841,7 +3841,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Jofra_Archer_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 45,
@@ -3868,7 +3868,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 51,
@@ -3895,7 +3895,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 39,
@@ -3922,7 +3922,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Stuart_broad.jpg/500px-Stuart_broad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 121,
@@ -3949,7 +3949,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Former_England_batsman_Paul_Collingwood_at_Headingley_ahead_of_the_3rd_Ashes_Test_of_2019.jpg/500px-Former_England_batsman_Paul_Collingwood_at_Headingley_ahead_of_the_3rd_Ashes_Test_of_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 197,
@@ -3976,7 +3976,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/3_03_Malan_continues_%28cropped%29.jpg/500px-3_03_Malan_continues_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 30,
@@ -4003,7 +4003,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 51,
@@ -4030,7 +4030,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 33,
@@ -4057,7 +4057,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 88,
@@ -4084,7 +4084,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/JP_DUMINY_%2815681049126%29.jpg/500px-JP_DUMINY_%2815681049126%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 199,
@@ -4111,7 +4111,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Morne_Morkel_as_Pakistan_bowling_coach_in_2023_%28cropped%29.jpg/500px-Morne_Morkel_as_Pakistan_bowling_coach_in_2023_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 117,
@@ -4138,7 +4138,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Makhaya_Ntini_4.jpg/500px-Makhaya_Ntini_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 173,
@@ -4165,7 +4165,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Gary_Kirsten_new_Sri_Lanka_coach_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 185,
@@ -4192,7 +4192,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 77,
@@ -4219,7 +4219,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 65,
@@ -4246,7 +4246,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 43,
@@ -4273,7 +4273,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 134,
@@ -4300,7 +4300,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 65,
@@ -4327,7 +4327,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 96,
@@ -4354,7 +4354,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Australia_vs._New_Zealand_%28cropped%29.jpg/500px-Australia_vs._New_Zealand_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 223,
@@ -4408,7 +4408,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/2018.02.03.20.52.20-AUSvNZL_T20_NZL_innings%2C_SCG_%2838618201470%29_%28Sodhi_cropped%29.jpg/500px-2018.02.03.20.52.20-AUSvNZL_T20_NZL_innings%2C_SCG_%2838618201470%29_%28Sodhi_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 54,
@@ -4435,7 +4435,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sri_Lanka_Cricket_Practice_Session_-_Coach_Marvan_Atapattu_giving_slip_catching_practice.jpg/500px-Sri_Lanka_Cricket_Practice_Session_-_Coach_Marvan_Atapattu_giving_slip_catching_practice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 268,
@@ -4462,7 +4462,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Upul-Tharanga%2C_Sri_Lanka_vs_Pakistan%2C_1st_ODI%2C_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 235,
@@ -4489,7 +4489,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Nuwan_Kulasekara.jpg/500px-Nuwan_Kulasekara.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 184,
@@ -4516,7 +4516,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mendis_bowling.jpg/500px-Mendis_bowling.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 87,
@@ -4543,7 +4543,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Thisara_Perera_2.JPG/500px-Thisara_Perera_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 166,
@@ -4570,7 +4570,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 71,
@@ -4624,7 +4624,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/M_Rizwan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 103,
@@ -4651,7 +4651,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Shadab_Khan.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 74,
@@ -4678,7 +4678,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/4_12_Imam-ul-Haq_mugshot.jpg/500px-4_12_Imam-ul-Haq_mugshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 75,
@@ -4705,7 +4705,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/5_Amir.jpg/500px-5_Amir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 61,
@@ -4732,7 +4732,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Wahab_Riaz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 91,
@@ -4759,7 +4759,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Khizer_Ahmed_and_Umar_Gul_%28cropped%29.jpg/500px-Khizer_Ahmed_and_Umar_Gul_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 130,
@@ -4786,7 +4786,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Farid_with_Saeed_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 113,
@@ -4813,7 +4813,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Razzaq.jpg/500px-Razzaq.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 265,
@@ -4840,7 +4840,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/1_53_Haris_Rauf.jpg/500px-1_53_Haris_Rauf.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 59,
@@ -4867,7 +4867,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sarfaraz_Ahmed_%281%29.jpg/500px-Sarfaraz_Ahmed_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 117,
@@ -4894,7 +4894,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Desmond_Haynes_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 238,
@@ -4921,7 +4921,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Courtney_Walsh.jpg/500px-Courtney_Walsh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 205,
@@ -4948,7 +4948,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/6/67/Curtly_ambrose2_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 176,
@@ -4975,7 +4975,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 65,
@@ -5002,7 +5002,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Jason_Holder.jpg/500px-Jason_Holder.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 138,
@@ -5029,7 +5029,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 61,
@@ -5083,7 +5083,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 56,
@@ -5110,7 +5110,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 123,
@@ -5137,7 +5137,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Liton_Das_%283%29_%28cropped%29.jpg/500px-Liton_Das_%283%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 104,
@@ -5164,7 +5164,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Mahmudullah_Riyad_%282%29_%28cropped%29.jpg/500px-Mahmudullah_Riyad_%282%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 239,
@@ -5191,7 +5191,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%A6%E0%A7%80_%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8_%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C_%28cropped%29.jpg/500px-%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%A6%E0%A7%80_%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8_%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 125,
@@ -5218,7 +5218,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c7/2023-08-05_Prime_Minister_Sheikh_Hasina_presents_Sheikh_Kamal_National_Sports_Council_Award_%28PID-0014441%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 94,
@@ -5245,7 +5245,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 178,
@@ -5272,7 +5272,7 @@
     "role": "Bowler",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 75,
@@ -5299,7 +5299,7 @@
     "role": "Wicketkeeper",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 61,
@@ -5326,7 +5326,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ibrahim_Zadran.jpg/500px-Ibrahim_Zadran.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 48,
@@ -5353,7 +5353,7 @@
     "role": "Batter",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Paul_Stirling.jpg/500px-Paul_Stirling.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 177,
@@ -5380,7 +5380,7 @@
     "role": "All-rounder",
     "specialCard": "Standard",
     "rarity": "Common",
-    "image": "https://img1.hscicdn.com/image/upload/f_auto",
+    "image": null,
     "statsCutoff": "ODI Career (2026)",
     "stats": {
       "matches": 162,

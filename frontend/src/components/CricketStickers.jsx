@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { CricketerIllustration } from './CricketerIllustration.jsx';
 
 export function CenturySticker({ label = '100* Century!' }) {
   return (
@@ -88,68 +89,68 @@ export function BowlerStrikeSticker({ label = 'Clean Bowled!' }) {
 }
 
 const PLAYER_POOL = {
+  sachin: {
+    name: 'Sachin Tendulkar',
+    country: 'India',
+    role: 'Batter',
+    title: 'MASTER 10',
+    bg: 'radial-gradient(circle at 50% 35%, #3b82f6, #1e3a8a)',
+  },
   rohit: {
     name: 'Rohit Sharma',
+    country: 'India',
+    role: 'Batter',
     title: 'HITMAN 45',
     bg: 'radial-gradient(circle at 50% 35%, #3b82f6, #1e3a8a)',
-    accent: '#60a5fa',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/316500/316584.png',
   },
   virat: {
     name: 'Virat Kohli',
+    country: 'India',
+    role: 'Batter',
     title: 'KING 18',
-    bg: 'radial-gradient(circle at 50% 35%, #ef4444, #7f1d1d)',
-    accent: '#fca5a5',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/316600/316605.png',
+    bg: 'radial-gradient(circle at 50% 35%, #2563eb, #172554)',
   },
   msd: {
     name: 'MS Dhoni',
+    country: 'India',
+    role: 'Wicketkeeper',
     title: 'THALA 07',
     bg: 'radial-gradient(circle at 50% 35%, #f59e0b, #78350f)',
-    accent: '#fcd34d',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/319900/319946.png',
   },
   warner: {
     name: 'David Warner',
+    country: 'Australia',
+    role: 'Batter',
     title: 'BULL 31',
-    bg: 'radial-gradient(circle at 50% 35%, #f97316, #7c2d12)',
-    accent: '#fdba74',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/316500/316589.png',
+    bg: 'radial-gradient(circle at 50% 35%, #eab308, #14532d)',
   },
   bumrah: {
     name: 'Jasprit Bumrah',
+    country: 'India',
+    role: 'Bowler',
     title: 'BOOM 93',
     bg: 'radial-gradient(circle at 50% 35%, #0ea5e9, #0c4a6e)',
-    accent: '#7dd3fc',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/319900/319940.png',
   },
-  kl: {
-    name: 'KL Rahul',
-    title: 'KL 01',
-    bg: 'radial-gradient(circle at 50% 35%, #a855f7, #4c1d95)',
-    accent: '#d8b4fe',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/319900/319942.png',
+  lara: {
+    name: 'Brian Lara',
+    country: 'West Indies',
+    role: 'Batter',
+    title: 'PRINCE 09',
+    bg: 'radial-gradient(circle at 50% 35%, #991b1b, #450a0a)',
   },
   rashid: {
     name: 'Rashid Khan',
+    country: 'Afghanistan',
+    role: 'Bowler',
     title: 'MAGIC 19',
-    bg: 'radial-gradient(circle at 50% 35%, #14b8a6, #134e4a)',
-    accent: '#5eead4',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/322200/322238.png',
-  },
-  sky: {
-    name: 'Suryakumar Yadav',
-    title: 'SKY 360',
-    bg: 'radial-gradient(circle at 50% 35%, #2563eb, #172554)',
-    accent: '#93c5fd',
-    image: 'https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_640,q_50/lsci/db/PICTURES/CMS/331100/331163.png',
+    bg: 'radial-gradient(circle at 50% 35%, #0284c7, #1e293b)',
   },
 };
 
 function getPageStickers(pathname, isLoggedIn) {
   if (!isLoggedIn) {
     return [
-      { ...PLAYER_POOL.rohit, side: 'left', top: '28%', tilt: '-7deg', delay: '0s' },
+      { ...PLAYER_POOL.sachin, side: 'left', top: '28%', tilt: '-7deg', delay: '0s' },
       { ...PLAYER_POOL.msd, side: 'right', top: '28%', tilt: '7deg', delay: '0.7s' },
     ];
   }
@@ -167,14 +168,14 @@ function getPageStickers(pathname, isLoggedIn) {
   }
   if (pathname.startsWith('/lobby')) {
     return [
-      { ...PLAYER_POOL.kl, side: 'left', top: '24%', tilt: '-5deg', delay: '0s' },
+      { ...PLAYER_POOL.lara, side: 'left', top: '24%', tilt: '-5deg', delay: '0s' },
       { ...PLAYER_POOL.rashid, side: 'right', top: '24%', tilt: '5deg', delay: '0.7s' },
     ];
   }
   if (pathname.startsWith('/game')) {
     return [
       { ...PLAYER_POOL.bumrah, side: 'left', top: '18%', tilt: '-5deg', delay: '0s' },
-      { ...PLAYER_POOL.sky, side: 'right', top: '18%', tilt: '5deg', delay: '0.8s' },
+      { ...PLAYER_POOL.virat, side: 'right', top: '18%', tilt: '5deg', delay: '0.8s' },
     ];
   }
   if (pathname.startsWith('/results')) {
@@ -185,16 +186,15 @@ function getPageStickers(pathname, isLoggedIn) {
   }
   if (pathname.startsWith('/rules')) {
     return [
-      { ...PLAYER_POOL.virat, side: 'left', top: '22%', tilt: '-5deg', delay: '0s' },
+      { ...PLAYER_POOL.sachin, side: 'left', top: '22%', tilt: '-5deg', delay: '0s' },
       { ...PLAYER_POOL.bumrah, side: 'right', top: '22%', tilt: '5deg', delay: '0.7s' },
     ];
   }
-  // Home page: 4 dynamic stickers framing the hero & showcase
   return [
-    { ...PLAYER_POOL.rohit, side: 'left', top: '18%', tilt: '-6deg', delay: '0s' },
+    { ...PLAYER_POOL.sachin, side: 'left', top: '18%', tilt: '-6deg', delay: '0s' },
     { ...PLAYER_POOL.msd, side: 'left', top: '58%', tilt: '5deg', delay: '0.9s' },
-    { ...PLAYER_POOL.virat, side: 'right', top: '18%', tilt: '6deg', delay: '0.4s' },
-    { ...PLAYER_POOL.warner, side: 'right', top: '58%', tilt: '-5deg', delay: '1.2s' },
+    { ...PLAYER_POOL.rohit, side: 'right', top: '18%', tilt: '6deg', delay: '0.4s' },
+    { ...PLAYER_POOL.virat, side: 'right', top: '58%', tilt: '-5deg', delay: '1.2s' },
   ];
 }
 
@@ -215,7 +215,9 @@ export function LegendStickersBackdrop({ isLoggedIn = true }) {
           }}
         >
           <div className="diecut-frame" style={{ background: s.bg }}>
-            <img src={s.image} alt="" className="diecut-portrait" />
+            <div className="diecut-portrait" style={{ display: 'grid', placeItems: 'center' }}>
+              <CricketerIllustration name={s.name} country={s.country} role={s.role} size="sm" />
+            </div>
             <div className="diecut-ribbon">{s.title}</div>
           </div>
         </div>
