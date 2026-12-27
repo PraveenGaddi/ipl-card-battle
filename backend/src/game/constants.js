@@ -26,6 +26,8 @@ export const ATTRIBUTES = [
   { key: 'batAvg', label: 'Bat Avg', category: 'Batting' },
   { key: 'centuries', label: '100s', category: 'Batting' },
   { key: 'halfCenturies', label: '50s', category: 'Batting' },
+  { key: 'fours', label: 'Fours', category: 'Batting' },
+  { key: 'sixes', label: 'Sixes', category: 'Batting' },
   { key: 'wickets', label: 'Wickets', category: 'Bowling' },
   { key: 'bestBowling', label: 'Best Bowling', category: 'Bowling' },
   { key: 'economy', label: 'Economy', category: 'Bowling', lowerWins: true },
@@ -39,6 +41,6 @@ export const VALID_ATTRIBUTE_KEYS = new Set(ATTRIBUTES.map((a) => a.key));
 export const RARITY_DISTRIBUTION = {
   Common: 80,
   Rare: 60,
-  Epic: 44,
-  Legendary: 16,
+  Epic: 40,
+  Legendary: 20,
 };

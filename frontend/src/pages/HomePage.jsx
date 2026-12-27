@@ -91,8 +91,8 @@ export function HomePage({ session, onSaveName, onLogout }) {
             RULE THE WORLD STAGE. <span style={{ color: 'var(--accent-gold)' }}>WIN EVERY CARD.</span>
           </h1>
           <p className="hero-subtitle">
-            Step into real-time multiplayer International Cricket trump battles across Test, ODI &amp; T20I legends.
-            Compare 12 career stats—including Best Bowling &amp; Economy (lower wins!)—and sweep the table.
+            Step into real-time multiplayer ODI Cricket trump battles with 200 world ODI legends &amp; stars.
+            Compare 14 ODI career stats—including 4s, 6s, Best Bowling &amp; Economy (lower wins!)—and sweep the table.
           </p>
 
           <label style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: 6 }}>
@@ -148,7 +148,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
                 <span className="badge badge-gold">
                   <Sparkles size={12} /> {heroCard.specialCard !== 'Standard' ? heroCard.specialCard : 'Featured Legend'}
                 </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Test • ODI • T20I (2007–2026)</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>ODI Career Edition (2026)</span>
               </div>
               <PlayerCard card={heroCard} variant="full" selectable={false} />
             </div>
@@ -249,7 +249,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
               </h2>
             </div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              200 World Icons • 80 Common • 60 Rare • 44 Epic • 16 Legendary
+              200 ODI Stars • 80 Common • 60 Rare • 40 Epic • 20 Legendary
             </div>
           </div>
 

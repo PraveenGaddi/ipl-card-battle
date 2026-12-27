@@ -23,7 +23,7 @@ test('International master dataset has exactly 200 unique cards and valid schema
     assert.ok(card.country);
     assert.ok(card.role);
     assert.ok(card.specialCard);
-    assert.ok(card.statsCutoff.includes('International'));
+    assert.ok(card.statsCutoff.includes('ODI'));
     assert.ok(Object.hasOwn(rarityCounts, card.rarity), `Invalid rarity: ${card.rarity}`);
     rarityCounts[card.rarity] += 1;
 
@@ -39,4 +39,9 @@ test('International master dataset has exactly 200 unique cards and valid schema
   }
 
   assert.deepEqual(rarityCounts, RARITY_DISTRIBUTION);
+
+  const dhoni = cards.find((c) => c.name === 'MS Dhoni');
+  const bumrah = cards.find((c) => c.name === 'Jasprit Bumrah');
+  assert.equal(dhoni?.rarity, 'Legendary');
+  assert.equal(bumrah?.rarity, 'Legendary');
 });

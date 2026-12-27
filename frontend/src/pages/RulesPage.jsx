@@ -10,8 +10,8 @@ export function RulesPage() {
             <span className="badge badge-gold">Official Game Guide</span>
             <h1 className="font-display" style={{ margin: '8px 0 6px' }}>How to Play Cricket Card Battle</h1>
             <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
-              An international cricket trump-card battle using 200 world cricketer cards across Test, ODI, and T20I
-              cricket (2007–2026).
+              An ODI cricket trump-card battle using 200 popular international ODI cricketer cards (ODI career stats
+              through 2026).
             </p>
           </div>
           <BowlerStrikeSticker label="Know the Rules!" />
@@ -33,7 +33,7 @@ export function RulesPage() {
         </section>
 
         <section>
-          <h2>The 12 International Attributes</h2>
+          <h2>The 14 ODI Career Attributes</h2>
           <div className="rules-summary-grid">
             {ATTRIBUTES.map((attr) => (
               <div key={attr.key} className="mini-feature">
