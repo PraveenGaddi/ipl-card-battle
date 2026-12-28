@@ -24,7 +24,7 @@ export function RulesPage() {
             <li><strong>Create or join a room:</strong> Rooms support 2 to 5 players via 6-character Room ID or invite link.</li>
             <li><strong>Wait in the lobby:</strong> The host starts the match once at least 2 players have joined.</li>
             <li><strong>Card distribution:</strong> The server shuffles all 84 cards and deals 10 unique cards to each player.</li>
-            <li><strong>Choose an attribute:</strong> You have 60 seconds on your turn to pick 1 of the 12 international stats on your top card.</li>
+            <li><strong>Choose an attribute:</strong> You have 60 seconds on your turn to pick 1 of the 14 ODI career stats on your top card.</li>
             <li><strong>Sequential reveal:</strong> Players&apos; top cards reveal one-by-one with live voice commentary.</li>
             <li><strong>Winner calculation:</strong> Highest value wins for all stats—<strong>except Economy, where the LOWER value wins!</strong> Best Bowling compares wickets taken first, then fewer runs conceded.</li>
             <li><strong>Collect cards:</strong> All played cards go to the bottom of the winner&apos;s deck.</li>

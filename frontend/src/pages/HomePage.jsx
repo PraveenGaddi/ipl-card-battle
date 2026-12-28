@@ -121,8 +121,16 @@ export function HomePage({ session, onSaveName, onLogout }) {
             </div>
             <div className="hub-mini-preview">
               {heroCard && (
-                <div style={{ transform: 'scale(0.95)', transformOrigin: 'right center' }}>
-                  <PlayerCard card={heroCard} variant="preview" selectable={false} />
+                <div className="hub-hero-badge-card">
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {heroCard.name}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>{heroCard.country} • {heroCard.role}</span>
+                    <span className={`rarity-pill ${heroCard.rarity}`} style={{ fontSize: '0.65rem', padding: '2px 7px' }}>
+                      {heroCard.rarity}
+                    </span>
+                  </div>
                 </div>
               )}
             </div>

@@ -27,28 +27,35 @@ export default function App() {
         <LegendStickersBackdrop isLoggedIn={isLoggedIn} />
         <Header session={session} onLogout={clearSession} />
         <main style={{ flex: 1, position: 'relative', zIndex: 2 }}>
-          {!isLoggedIn ? (
-            <GuestLoginGate
-              onLogin={ensureSession}
-              subtitle="Guest login is required to create rooms, join matches, or view the arena. No password or email needed."
+          <Routes>
+            <Route path="/rules" element={<RulesPage />} />
+            <Route
+              path="*"
+              element={
+                !isLoggedIn ? (
+                  <GuestLoginGate
+                    onLogin={ensureSession}
+                    subtitle="Guest login is required to create rooms, join matches, or view the arena. No password or email needed."
+                  />
+                ) : (
+                  <Routes>
+                    <Route path="/" element={<HomePage session={session} onSaveName={ensureSession} onLogout={clearSession} />} />
+                    <Route path="/create" element={<CreateRoomPage session={session} onSaveName={ensureSession} />} />
+                    <Route path="/join" element={<JoinRoomPage session={session} onSaveName={ensureSession} />} />
+                    <Route path="/lobby/:roomId" element={<WaitingLobbyPage session={session} />} />
+                    <Route path="/game/:roomId" element={<GameRoomPage session={session} />} />
+                    <Route path="/results/:roomId" element={<MatchResultsPage session={session} />} />
+                    <Route path="/special-games" element={<SpecialGamesPage />} />
+                    <Route path="/special/teen-patti" element={<TeenPattiSoloPage session={session} />} />
+                    <Route path="/teen-patti/:roomId" element={<TeenPattiRoomPage session={session} />} />
+                    <Route path="/special/solo-battle" element={<SoloBattlePage />} />
+                    <Route path="/special/higher-lower" element={<HigherLowerPage />} />
+                    <Route path="/special/blind-lineup" element={<BlindLineupPage />} />
+                  </Routes>
+                )
+              }
             />
-          ) : (
-            <Routes>
-              <Route path="/" element={<HomePage session={session} onSaveName={ensureSession} onLogout={clearSession} />} />
-              <Route path="/create" element={<CreateRoomPage session={session} onSaveName={ensureSession} />} />
-              <Route path="/join" element={<JoinRoomPage session={session} onSaveName={ensureSession} />} />
-              <Route path="/lobby/:roomId" element={<WaitingLobbyPage session={session} />} />
-              <Route path="/game/:roomId" element={<GameRoomPage session={session} />} />
-              <Route path="/results/:roomId" element={<MatchResultsPage session={session} />} />
-              <Route path="/rules" element={<RulesPage />} />
-              <Route path="/special-games" element={<SpecialGamesPage />} />
-              <Route path="/special/teen-patti" element={<TeenPattiSoloPage session={session} />} />
-              <Route path="/teen-patti/:roomId" element={<TeenPattiRoomPage session={session} />} />
-              <Route path="/special/solo-battle" element={<SoloBattlePage />} />
-              <Route path="/special/higher-lower" element={<HigherLowerPage />} />
-              <Route path="/special/blind-lineup" element={<BlindLineupPage />} />
-            </Routes>
-          )}
+          </Routes>
         </main>
       </div>
     </HashRouter>

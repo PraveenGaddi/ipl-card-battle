@@ -90,15 +90,17 @@ export function PlayerCard({
             )}
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontWeight: 700, fontSize: '0.95rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontWeight: 700, fontSize: '0.92rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {card.name}
             </div>
-            <div style={{ color: 'var(--text-secondary)', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ color: 'var(--text-secondary)', fontSize: '0.76rem', display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap', overflow: 'hidden' }}>
               <CountryFlagBadge country={card.country} />
-              <span>{countryCode} • {card.role}</span>
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{countryCode} • {card.role}</span>
             </div>
           </div>
-          <span className={`rarity-pill ${card.rarity}`}>{isSpecial ? card.specialCard : card.rarity}</span>
+          <span className={`rarity-pill ${card.rarity}`} style={{ flexShrink: 0, fontSize: '0.66rem', padding: '2px 7px' }}>
+            {card.rarity}
+          </span>
         </div>
       </div>
     );
