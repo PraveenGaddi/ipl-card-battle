@@ -1,60 +1,92 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, ArrowDown, Flame, RotateCcw } from 'lucide-react';
+import { ArrowUp, ArrowDown, Flame, RotateCcw, HelpCircle } from 'lucide-react';
 import { api } from '../services/api.js';
 import { PlayerCard } from '../components/PlayerCard.jsx';
 import { ATTRIBUTES, formatStatValue } from '../utils/constants.js';
 import { shuffleCards } from '../utils/teenPatti.js';
 
 const BEST_KEY = 'ccb_higher_lower_best';
-const NUMERIC_ATTRS = ATTRIBUTES.filter((a) => a.key !== 'bestBowling');
+const BATTING_KEYS = new Set(['runs', 'highestScore', 'batAvg', 'centuries', 'halfCenturies', 'fours', 'sixes']);
+const BOWLING_KEYS = new Set(['wickets', 'economy', 'fiveWickets']);
+const SHARED_KEYS = new Set(['matches', 'catches']);
+
+function isBatter(role = '') {
+  return role === 'Batter' || role === 'Wicketkeeper-Batter' || role === 'Wicketkeeper';
+}
+
+function pickFairMatch(anchorCard, pool) {
+  // Prefer a challenger with a comparable role so duels are genuinely interesting
+  const sameRolePool = pool.filter(
+    (c) => c.id !== anchorCard.id && (c.role === anchorCard.role || (isBatter(c.role) && isBatter(anchorCard.role)))
+  );
+  const candidatePool = sameRolePool.length > 0 ? sameRolePool : pool.filter((c) => c.id !== anchorCard.id);
+  const challenger = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+
+  const bothBatters = isBatter(anchorCard.role) && isBatter(challenger.role);
+  const bothBowlers = anchorCard.role === 'Bowler' && challenger.role === 'Bowler';
+
+  const validAttrs = ATTRIBUTES.filter((a) => {
+    if (a.key === 'bestBowling') return false;
+    const v1 = anchorCard?.stats?.[a.key];
+    const v2 = challenger?.stats?.[a.key];
+    if (typeof v1 !== 'number' || typeof v2 !== 'number') return false;
+    if (bothBatters) return BATTING_KEYS.has(a.key) || SHARED_KEYS.has(a.key);
+    if (bothBowlers) return BOWLING_KEYS.has(a.key) || SHARED_KEYS.has(a.key);
+    return SHARED_KEYS.has(a.key) || (v1 > 0 && v2 > 0);
+  });
+
+  const chosenAttr = validAttrs[Math.floor(Math.random() * validAttrs.length)] || ATTRIBUTES[0];
+  return { challenger, attr: chosenAttr };
+}
 
 export function HigherLowerPage() {
-  const [deck, setDeck] = useState([]);
-  const [idx, setIdx] = useState(0);
-  const [attr, setAttr] = useState(NUMERIC_ATTRS[1]); // runs
+  const [masterCards, setMasterCards] = useState([]);
+  const [leftCard, setLeftCard] = useState(null);
+  const [rightCard, setRightCard] = useState(null);
+  const [attr, setAttr] = useState(ATTRIBUTES[1]);
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(() => Number(localStorage.getItem(BEST_KEY) || 0));
   const [gameOver, setGameOver] = useState(false);
   const [feedback, setFeedback] = useState('');
-
-  function pickAttrForPair(c1, c2) {
-    const valid = NUMERIC_ATTRS.filter(
-      (a) => typeof c1?.stats?.[a.key] === 'number' && typeof c2?.stats?.[a.key] === 'number'
-    );
-    return valid[Math.floor(Math.random() * valid.length)] || NUMERIC_ATTRS[0];
-  }
+  const [revealedStat, setRevealedStat] = useState(false);
 
   function startNew(cards) {
     const s = shuffleCards(cards);
-    setDeck(s);
-    setIdx(0);
+    if (s.length < 2) return;
+    const first = s[0];
+    const { challenger, attr: nextAttr } = pickFairMatch(first, s);
+    setLeftCard(first);
+    setRightCard(challenger);
+    setAttr(nextAttr);
     setStreak(0);
     setGameOver(false);
+    setRevealedStat(false);
     setFeedback('');
-    if (s.length >= 2) setAttr(pickAttrForPair(s[0], s[1]));
   }
 
   useEffect(() => {
     api.getAllCards().then((res) => {
-      if (res?.cards?.length) startNew(res.cards);
+      if (res?.cards?.length) {
+        setMasterCards(res.cards);
+        startNew(res.cards);
+      }
     });
   }, []);
 
-  if (deck.length < 2) {
+  if (!leftCard || !rightCard) {
     return <div className="container" style={{ padding: 40, textAlign: 'center' }}>Loading Higher or Lower...</div>;
   }
 
-  const leftCard = deck[idx % deck.length];
-  const rightCard = deck[(idx + 1) % deck.length];
-
   function handleGuess(choice) {
-    if (gameOver) return;
+    if (gameOver || revealedStat) return;
     const v1 = leftCard.stats?.[attr.key] ?? 0;
     const v2 = rightCard.stats?.[attr.key] ?? 0;
     const isHigher = v2 >= v1;
     const isLower = v2 <= v1;
     const correct = choice === 'higher' ? isHigher : isLower;
+
+    setRevealedStat(true);
 
     if (correct) {
       const nextStreak = streak + 1;
@@ -64,13 +96,18 @@ export function HigherLowerPage() {
         localStorage.setItem(BEST_KEY, String(nextStreak));
       }
       setFeedback(`Correct! ${rightCard.name} has ${formatStatValue(v2, attr.key)} ${attr.label}.`);
-      const nextIdx = idx + 1;
-      const nextRight = deck[(nextIdx + 1) % deck.length];
-      setIdx(nextIdx);
-      setAttr(pickAttrForPair(rightCard, nextRight));
+      setTimeout(() => {
+        const { challenger, attr: nextAttr } = pickFairMatch(rightCard, masterCards);
+        setLeftCard(rightCard);
+        setRightCard(challenger);
+        setAttr(nextAttr);
+        setRevealedStat(false);
+      }, 1200);
     } else {
       setGameOver(true);
-      setFeedback(`Wrong! ${rightCard.name} had ${formatStatValue(v2, attr.key)} ${attr.label} (vs ${formatStatValue(v1, attr.key)}).`);
+      setFeedback(
+        `Wrong! ${rightCard.name} had ${formatStatValue(v2, attr.key)} ${attr.label} (vs ${formatStatValue(v1, attr.key)}).`
+      );
     }
   }
 
@@ -88,7 +125,7 @@ export function HigherLowerPage() {
 
       <div className="arena-center" style={{ textAlign: 'center' }}>
         <div style={{ fontSize: '0.82rem', color: 'var(--accent-gold)', fontWeight: 700, textTransform: 'uppercase' }}>
-          Comparing: {attr.label} {attr.lowerWins ? '(Lower is better in cricket, but guess numerical Higher/Lower!)' : ''}
+          Comparing: {attr.label} {attr.lowerWins ? '(Guess numerical Higher or Lower!)' : ''}
         </div>
         <h2 className="font-display" style={{ margin: '6px 0 10px' }}>
           Does {rightCard.name} have HIGHER or LOWER {attr.label} than {leftCard.name}?
@@ -96,15 +133,15 @@ export function HigherLowerPage() {
         {feedback && <div style={{ color: gameOver ? '#fca5a5' : '#6ee7b7', fontWeight: 600, marginBottom: 10 }}>{feedback}</div>}
 
         {gameOver ? (
-          <button type="button" className="btn btn-primary" onClick={() => startNew(deck)}>
+          <button type="button" className="btn btn-primary" onClick={() => startNew(masterCards)}>
             <RotateCcw size={16} /> Play Again
           </button>
         ) : (
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-primary" onClick={() => handleGuess('higher')}>
+            <button type="button" className="btn btn-primary" disabled={revealedStat} onClick={() => handleGuess('higher')}>
               <ArrowUp size={18} /> Higher ({'>='} {formatStatValue(leftCard.stats?.[attr.key], attr.key)})
             </button>
-            <button type="button" className="btn btn-secondary" onClick={() => handleGuess('lower')}>
+            <button type="button" className="btn btn-secondary" disabled={revealedStat} onClick={() => handleGuess('lower')}>
               <ArrowDown size={18} /> Lower ({'<='} {formatStatValue(leftCard.stats?.[attr.key], attr.key)})
             </button>
           </div>
@@ -120,9 +157,33 @@ export function HigherLowerPage() {
         </div>
         <div>
           <div className="badge badge-gold" style={{ marginBottom: 8 }}>
-            Challenger: {gameOver ? formatStatValue(rightCard.stats?.[attr.key], attr.key) : '???'} {attr.label}
+            Challenger: {revealedStat ? formatStatValue(rightCard.stats?.[attr.key], attr.key) : '???'} {attr.label}
           </div>
-          <PlayerCard card={rightCard} variant="revealed" highlightedAttribute={gameOver ? attr.key : null} />
+          {revealedStat ? (
+            <PlayerCard card={rightCard} variant="revealed" highlightedAttribute={attr.key} isWinner={!gameOver} />
+          ) : (
+            <div className="cricket-card trading-card" style={{ padding: 14 }}>
+              <PlayerCard card={rightCard} variant="preview" selectable={false} />
+              <div
+                style={{
+                  marginTop: 12,
+                  padding: '28px 16px',
+                  borderRadius: 12,
+                  background: 'rgba(7, 11, 20, 0.85)',
+                  border: '1.5px dashed rgba(245, 158, 11, 0.45)',
+                  textAlign: 'center',
+                }}
+              >
+                <HelpCircle size={32} color="#f59e0b" />
+                <div className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, color: '#fcd34d', marginTop: 6 }}>
+                  ??? {attr.label}
+                </div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 4 }}>
+                  Guess Higher or Lower above to reveal {rightCard.name}&apos;s stat!
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

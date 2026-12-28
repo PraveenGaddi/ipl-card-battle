@@ -75,7 +75,7 @@ export function CricketerIllustration({ name, country, role, size = 'hero' }) {
   const nameParts = (name || '').trim().split(/\s+/);
   const firstName = nameParts[0] || '';
   const lastName = nameParts.slice(1).join(' ');
-  const countryLabel = (country || 'INTL').toUpperCase().slice(0, 11);
+  const countryLabel = (country || 'INTL').toUpperCase().slice(0, 14);
 
   return (
     <svg viewBox="0 0 220 185" className={cls} aria-hidden="true">
@@ -164,9 +164,9 @@ export function CricketerIllustration({ name, country, role, size = 'hero' }) {
         y="164"
         textAnchor="middle"
         fill="#ffffff"
-        fontSize="13"
+        fontSize="11.5"
         fontWeight="900"
-        letterSpacing="1.2"
+        letterSpacing="1"
         opacity="0.92"
       >
         {countryLabel}
