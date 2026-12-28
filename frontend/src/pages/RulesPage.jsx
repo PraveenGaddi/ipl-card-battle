@@ -10,7 +10,7 @@ export function RulesPage() {
             <span className="badge badge-gold">Official Game Guide</span>
             <h1 className="font-display" style={{ margin: '8px 0 6px' }}>How to Play Cricket Card Battle</h1>
             <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
-              An ODI cricket trump-card battle using 200 popular international ODI cricketer cards (ODI career stats
+              An ODI cricket trump-card battle using 84 iconic international ODI cricketer cards (ODI career stats
               through 2026).
             </p>
           </div>
@@ -23,7 +23,7 @@ export function RulesPage() {
             <li><strong>Login as Guest:</strong> Enter your display name (no registration or password required).</li>
             <li><strong>Create or join a room:</strong> Rooms support 2 to 5 players via 6-character Room ID or invite link.</li>
             <li><strong>Wait in the lobby:</strong> The host starts the match once at least 2 players have joined.</li>
-            <li><strong>Card distribution:</strong> The server shuffles all 200 cards and deals 10 unique cards to each player.</li>
+            <li><strong>Card distribution:</strong> The server shuffles all 84 cards and deals 10 unique cards to each player.</li>
             <li><strong>Choose an attribute:</strong> You have 60 seconds on your turn to pick 1 of the 12 international stats on your top card.</li>
             <li><strong>Sequential reveal:</strong> Players&apos; top cards reveal one-by-one with live voice commentary.</li>
             <li><strong>Winner calculation:</strong> Highest value wins for all stats—<strong>except Economy, where the LOWER value wins!</strong> Best Bowling compares wickets taken first, then fewer runs conceded.</li>

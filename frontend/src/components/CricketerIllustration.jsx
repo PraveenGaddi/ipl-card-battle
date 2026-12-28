@@ -72,18 +72,64 @@ export function CricketerIllustration({ name, country, role, size = 'hero' }) {
   const isBatter = role === 'Batter' || role === 'Wicketkeeper' || role === 'All-rounder';
 
   const cls = size === 'sm' ? 'cricketer-illus-sm' : 'cricketer-illus-hero';
+  const nameParts = (name || '').trim().split(/\s+/);
+  const firstName = nameParts[0] || '';
+  const lastName = nameParts.slice(1).join(' ');
+  const countryLabel = (country || 'INTL').toUpperCase().slice(0, 11);
 
   return (
     <svg viewBox="0 0 220 185" className={cls} aria-hidden="true">
       <defs>
         <radialGradient id={`glow-${h}`} cx="50%" cy="40%" r="55%">
-          <stop offset="0%" stopColor={jersey.secondary} stopOpacity="0.45" />
+          <stop offset="0%" stopColor={jersey.secondary} stopOpacity="0.55" />
           <stop offset="100%" stopColor={jersey.primary} stopOpacity="0" />
         </radialGradient>
       </defs>
 
+      {/* Stadium floodlight bokeh */}
+      {size === 'hero' && (
+        <g opacity="0.28">
+          <circle cx="28" cy="24" r="14" fill="#ffffff" />
+          <circle cx="192" cy="22" r="16" fill="#ffffff" />
+          <circle cx="48" cy="52" r="7" fill={jersey.secondary} />
+          <circle cx="174" cy="48" r="8" fill={jersey.secondary} />
+        </g>
+      )}
+
       {/* Stadium halo */}
       <circle cx="110" cy="78" r="72" fill={`url(#glow-${h})`} />
+
+      {/* Stylized handwritten brush-script name on sides (matching trading card style) */}
+      {size === 'hero' && (
+        <g opacity="0.82">
+          <text
+            x="16"
+            y="88"
+            fill="#f8fafc"
+            fontSize="12"
+            fontWeight="800"
+            fontStyle="italic"
+            fontFamily="Georgia, serif"
+            transform="rotate(-8 16 88)"
+          >
+            {firstName}
+          </text>
+          {lastName && (
+            <text
+              x="156"
+              y="70"
+              fill="#f8fafc"
+              fontSize="12"
+              fontWeight="800"
+              fontStyle="italic"
+              fontFamily="Georgia, serif"
+              transform="rotate(-8 156 70)"
+            >
+              {lastName.length > 10 ? `${lastName.slice(0, 9)}.` : lastName}
+            </text>
+          )}
+        </g>
+      )}
 
       {/* Plain wooden cricket bat behind shoulder for batters/all-rounders (zero brand logos) */}
       {isBatter && (
@@ -112,6 +158,19 @@ export function CricketerIllustration({ name, country, role, size = 'hero' }) {
       <path d="M168 134 L144 121 L136 128 L162 142 Z" fill={jersey.secondary} opacity="0.9" />
       {/* Collar */}
       <path d="M88 118 L110 136 L132 118 Z" fill={jersey.collar} />
+      {/* Clean Country Name across chest */}
+      <text
+        x="110"
+        y="164"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontSize="13"
+        fontWeight="900"
+        letterSpacing="1.2"
+        opacity="0.92"
+      >
+        {countryLabel}
+      </text>
 
       {/* Neck */}
       <rect x="96" y="96" width="28" height="28" rx="10" fill={skin} />

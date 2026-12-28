@@ -45,7 +45,7 @@ test('dealDecks deals 10 unique cards per player for 2..5 players', () => {
   for (const count of [2, 3, 4, 5]) {
     const playerIds = Array.from({ length: count }, (_, i) => `p${i + 1}`);
     const { decks, unusedCount } = dealDecks(playerIds, master, 10);
-    assert.equal(unusedCount, 200 - count * 10);
+    assert.equal(unusedCount, 84 - count * 10);
 
     const allOwned = new Set();
     for (const id of playerIds) {

@@ -80,7 +80,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
               <Users size={12} /> 2–5 Players
             </span>
             <span className="badge badge-blue">
-              <Layers size={12} /> 200 World Cricket Cards
+              <Layers size={12} /> 84 Iconic ODI Cards
             </span>
             <span className="badge badge-green">
               <Mic size={12} /> Live Voice Commentary
@@ -91,7 +91,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
             RULE THE WORLD STAGE. <span style={{ color: 'var(--accent-gold)' }}>WIN EVERY CARD.</span>
           </h1>
           <p className="hero-subtitle">
-            Step into real-time multiplayer ODI Cricket trump battles with 200 world ODI legends &amp; stars.
+            Step into real-time multiplayer ODI Cricket trump battles with 84 iconic world ODI legends &amp; stars.
             Compare 14 ODI career stats—including 4s, 6s, Best Bowling &amp; Economy (lower wins!)—and sweep the table.
           </p>
 
@@ -154,9 +154,9 @@ export function HomePage({ session, onSaveName, onLogout }) {
             </div>
           ) : (
             <div className="panel">
-              <h2 style={{ marginTop: 0 }}>200 International Cricketers</h2>
+              <h2 style={{ marginTop: 0 }}>84 Iconic ODI Cricketers</h2>
               <p style={{ color: 'var(--text-secondary)' }}>
-                Compare 12 verified international career stats across Test, ODI, and T20I cricket.
+                Compare 14 verified ODI career stats across batting, bowling, and fielding.
               </p>
             </div>
           )}
@@ -203,7 +203,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
               <Layers size={18} color="#38bdf8" /> 10 Cards Dealt
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-              Every player (2–5 per room) receives 10 shuffled cards from the 200-player World Cricket deck. Opponents&apos;
+              Every player (2–5 per room) receives 10 shuffled cards from the 84-player ODI Legends deck. Opponents&apos;
               cards stay hidden.
             </p>
           </div>
@@ -249,7 +249,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
               </h2>
             </div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              200 ODI Stars • 80 Common • 60 Rare • 40 Epic • 20 Legendary
+              84 ODI Stars • 22 Legendary • 35 Epic • 24 Rare • 3 Common
             </div>
           </div>
 

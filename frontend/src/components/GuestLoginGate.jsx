@@ -88,7 +88,7 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
           </div>
           <div>
             <Layers size={16} color="#f59e0b" />
-            <div style={{ marginTop: 4 }}>200 World Cards</div>
+            <div style={{ marginTop: 4 }}>84 ODI Legends</div>
           </div>
           <div>
             <ShieldCheck size={16} color="#10b981" />

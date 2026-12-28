@@ -41,8 +41,8 @@ export const ATTRIBUTES = [
 export const VALID_ATTRIBUTE_KEYS = new Set(ATTRIBUTES.map((a) => a.key));
 
 export const RARITY_DISTRIBUTION = {
-  Common: 80,
-  Rare: 60,
-  Epic: 40,
-  Legendary: 20,
+  Common: 3,
+  Rare: 24,
+  Epic: 35,
+  Legendary: 22,
 };

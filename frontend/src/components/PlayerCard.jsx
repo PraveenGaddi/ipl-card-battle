@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Shield,
   Sparkles,
@@ -63,18 +64,30 @@ export function PlayerCard({
   onSelectAttribute = null,
   disabled = false,
 }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
   if (!card) return null;
 
   const countryBg = COUNTRY_COLORS[card.country] || 'linear-gradient(135deg, #334155, #0f172a)';
   const countryCode = COUNTRY_CODES[card.country] || card.country?.slice(0, 3).toUpperCase() || 'INT';
   const isSpecial = card.specialCard && card.specialCard !== 'Standard';
+  const portraitSrc = card.image && !imgFailed ? `${import.meta.env.BASE_URL}${card.image}` : null;
 
   if (variant === 'preview') {
     return (
       <div className={`cricket-card rarity-${card.rarity}`} style={{ padding: 12 }}>
         <div className="card-header">
           <div className="player-avatar" style={{ background: countryBg, width: 46, height: 46, overflow: 'hidden' }}>
-            <CricketerIllustration name={card.name} country={card.country} role={card.role} size="sm" />
+            {portraitSrc ? (
+              <img
+                src={portraitSrc}
+                alt={card.name}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
+                onError={() => setImgFailed(true)}
+              />
+            ) : (
+              <CricketerIllustration name={card.name} country={card.country} role={card.role} size="sm" />
+            )}
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ fontWeight: 700, fontSize: '0.95rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -125,10 +138,19 @@ export function PlayerCard({
           <span className={`rarity-pill ${card.rarity}`}>{card.rarity}</span>
         </div>
 
-        {/* Illustrated Cricketer Bust (100% original, zero copyrighted photos/logos) */}
-        <div className="card-hero-illus-wrap">
-          <CricketerIllustration name={card.name} country={card.country} role={card.role} size="hero" />
-        </div>
+        {/* Stadium Portrait Photo or Illustrated Cricketer Bust */}
+        {portraitSrc ? (
+          <img
+            className="card-hero-photo"
+            src={portraitSrc}
+            alt={card.name}
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <div className="card-hero-illus-wrap">
+            <CricketerIllustration name={card.name} country={card.country} role={card.role} size="hero" />
+          </div>
+        )}
 
         {/* Bold Player Name & Role Divider */}
         <div className="card-name-banner">

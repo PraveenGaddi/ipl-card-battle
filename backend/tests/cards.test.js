@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { loadMasterCards } from '../src/game/deck.js';
 import { RARITY_DISTRIBUTION, VALID_ATTRIBUTE_KEYS } from '../src/game/constants.js';
 
-test('International master dataset has exactly 200 unique cards and valid schema', () => {
+test('International master dataset has exactly 84 unique cards and valid schema', () => {
   const cards = loadMasterCards();
-  assert.equal(cards.length, 200);
+  assert.equal(cards.length, 84);
 
   const ids = new Set();
   const names = new Set();
