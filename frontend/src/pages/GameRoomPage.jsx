@@ -6,7 +6,7 @@ import { useGameAudio } from '../hooks/useGameAudio.js';
 import { PlayerCard } from '../components/PlayerCard.jsx';
 import { OpponentPanel } from '../components/OpponentPanel.jsx';
 import { RoomChat } from '../components/RoomChat.jsx';
-import { ATTRIBUTE_LABELS } from '../utils/constants.js';
+import { ATTRIBUTE_LABELS, ATTRIBUTES } from '../utils/constants.js';
 
 const TURN_TOTAL_SECONDS = 60;
 
@@ -210,6 +210,23 @@ export function GameRoomPage({ session }) {
     }
   }
 
+  async function handleCounterChallenge(newAttribute) {
+    if (!roomState?.match || submitting) return;
+    setSubmitting(true);
+    try {
+      const socket = getSocket(session.sessionToken);
+      const res = await emitWithAck(socket, 'counter_challenge', {
+        attribute: newAttribute,
+        roundId: roomState.match.roundId,
+      });
+      if (!res.ok) {
+        setBanner({ type: 'error', text: res.error || 'Counter-Challenge rejected.' });
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   async function handleLeave() {
     if (session?.sessionToken) {
       const socket = getSocket(session.sessionToken);
@@ -285,7 +302,18 @@ export function GameRoomPage({ session }) {
   const opponents = match.players.filter((p) => p.id !== session.sessionId);
   const lobbyById = new Map(lobby.players.map((p) => [p.id, p]));
   const activeCount = match.players.filter((p) => !p.eliminated).length;
+  const isChallengeWindow = match.status === 'challenge_window' && Boolean(match.pendingChallenge);
+  const challengeMsLeft = isChallengeWindow ? Math.max(0, match.pendingChallenge.deadline - nowMs) : 0;
+  const challengeSecondsLeft = Math.ceil(challengeMsLeft / 1000);
+  const canCounterChallenge =
+    isChallengeWindow &&
+    !myPlayer?.eliminated &&
+    myPlayer?.counterTokens > 0 &&
+    match.pendingChallenge.callerId !== session.sessionId &&
+    match.activeParticipants?.includes(session.sessionId);
+
   const isMyTurn =
+    !isChallengeWindow &&
     match.currentTurnPlayerId === session.sessionId &&
     !myPlayer?.eliminated &&
     match.status !== 'finished';
@@ -311,6 +339,11 @@ export function GameRoomPage({ session }) {
           <span className="badge badge-green">
             Active Players: {activeCount}/{match.players.length}
           </span>
+          {!myPlayer?.eliminated && (
+            <span className={`badge ${myPlayer?.counterTokens > 0 ? 'badge-gold' : 'badge-red'}`}>
+              ⚡ Counter Token: {myPlayer?.counterTokens ?? 0}
+            </span>
+          )}
           {match.centralPotCount > 0 && (
             <span className="badge badge-red">
               <Layers size={13} /> Tie Pot: {match.centralPotCount} cards
@@ -438,7 +471,66 @@ export function GameRoomPage({ session }) {
 
               {/* Center Battle Arena */}
               <div className="arena-center">
-                {match.status !== 'finished' && (
+                {isChallengeWindow ? (
+                  <div className="turn-stage">
+                    <div className="turn-header-row">
+                      <div>
+                        <span className="badge badge-gold" style={{ marginBottom: 6 }}>
+                          ⚡ Counter-Challenge Window
+                        </span>
+                        <div style={{ fontWeight: 700, fontSize: '1.08rem' }}>
+                          <strong>{match.pendingChallenge.callerName}</strong> selected{' '}
+                          <span style={{ color: 'var(--accent-gold)' }}>
+                            {attrDisplay(match.pendingChallenge.attribute)}
+                          </span>
+                          !
+                        </div>
+                      </div>
+                      <div className="timer-pill urgent">
+                        <Clock size={15} />
+                        <span>{challengeSecondsLeft}s</span>
+                      </div>
+                    </div>
+
+                    <div className="timer-bar-track">
+                      <div
+                        className="timer-bar-fill"
+                        style={{
+                          width: `${Math.min(100, (challengeMsLeft / 5000) * 100)}%`,
+                          backgroundColor: 'var(--accent-gold)',
+                        }}
+                      />
+                    </div>
+
+                    {canCounterChallenge ? (
+                      <div style={{ marginTop: 8 }}>
+                        <div style={{ fontSize: '0.86rem', color: '#fcd34d', fontWeight: 600, marginBottom: 8 }}>
+                          Use your 1-time Counter Token to override this round&apos;s attribute:
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                          {ATTRIBUTES.filter((a) => a.key !== match.pendingChallenge.attribute).map((attr) => (
+                            <button
+                              key={attr.key}
+                              type="button"
+                              className="btn btn-secondary"
+                              style={{ padding: '6px 10px', fontSize: '0.78rem', borderColor: 'rgba(245, 158, 11, 0.5)' }}
+                              disabled={submitting}
+                              onClick={() => handleCounterChallenge(attr.key)}
+                            >
+                              ⚡ {attr.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                        {match.pendingChallenge.callerId === session.sessionId
+                          ? 'Waiting to see if an opponent uses a Counter-Challenge...'
+                          : 'Waiting for Counter-Challenge window to close...'}
+                      </div>
+                    )}
+                  </div>
+                ) : match.status !== 'finished' && (
                   <div className="turn-stage">
                     <div className="turn-header-row">
                       <div>

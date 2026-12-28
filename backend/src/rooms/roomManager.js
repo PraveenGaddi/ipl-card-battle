@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import {
+  CHALLENGE_WINDOW_MS,
   FINISHED_ROOM_TTL_MS,
   MAX_PLAYERS,
   MIN_PLAYERS,
@@ -31,6 +32,7 @@ export class RoomManager {
     this.disconnectTimers = new Map(); // `${roomId}:${sessionId}` -> timeoutId
     this.cleanupTimers = new Map(); // roomId -> timeoutId
     this.turnTimers = new Map(); // roomId -> timeoutId
+    this.challengeTimers = new Map(); // roomId -> timeoutId
   }
 
   createGuestSession(displayName) {
@@ -391,6 +393,33 @@ export class RoomManager {
     this.turnTimers.set(roomId, timeoutId);
   }
 
+  clearChallengeTimer(roomId) {
+    const existing = this.challengeTimers.get(roomId);
+    if (existing) {
+      clearTimeout(existing);
+      this.challengeTimers.delete(roomId);
+    }
+  }
+
+  scheduleChallengeTimer(roomId, expectedRoundId, onChallengeTimeout) {
+    this.clearChallengeTimer(roomId);
+    const room = this.rooms.get(roomId);
+    if (!room || room.status !== 'playing' || !room.match || room.match.status !== 'challenge_window') {
+      return;
+    }
+    const delay = Math.max(500, (room.match.pendingChallenge?.deadline || Date.now() + CHALLENGE_WINDOW_MS) - Date.now());
+    const timeoutId = setTimeout(() => {
+      this.challengeTimers.delete(roomId);
+      const currentRoom = this.rooms.get(roomId);
+      if (!currentRoom || currentRoom.status !== 'playing' || !currentRoom.match) return;
+      if (currentRoom.match.status !== 'challenge_window') return;
+      if (currentRoom.match.roundId !== expectedRoundId) return;
+      onChallengeTimeout?.(currentRoom);
+    }, delay);
+    if (timeoutId.unref) timeoutId.unref();
+    this.challengeTimers.set(roomId, timeoutId);
+  }
+
   closeRoom(roomId) {
     const room = this.rooms.get(roomId);
     if (!room) return;
@@ -399,6 +428,7 @@ export class RoomManager {
     }
     this.clearRoomCleanupTimer(roomId);
     this.clearTurnTimer(roomId);
+    this.clearChallengeTimer(roomId);
     this.rooms.delete(roomId);
   }
 

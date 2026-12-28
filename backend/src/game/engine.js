@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import {
   CARDS_PER_PLAYER,
+  CHALLENGE_WINDOW_MS,
   MAX_ROUNDS_BY_PLAYER_COUNT,
   RARITY_RANK,
   TURN_DURATION_MS,
@@ -86,6 +87,7 @@ export function createMatchState(players, masterCards = loadMasterCards(), rng =
       eliminated: false,
       eliminationReason: null,
       eliminationOrder: null,
+      counterTokens: 1,
       roundsWon: 0,
       cardsCollected: 0,
       topCard: null,
@@ -101,6 +103,7 @@ export function createMatchState(players, masterCards = loadMasterCards(), rng =
     currentTurnPlayerId,
     activeParticipants: [...playerIds],
     lockedAttribute: null,
+    pendingChallenge: null,
     centralPot: [], // Array of { card, ownerId }
     retiredCards: [], // Cards from disconnect-forfeited players (never transferred)
     lastRoundResult: null,
@@ -174,10 +177,122 @@ export function getActivePlayers(match) {
 }
 
 /**
+ * Opens a 5-second Counter-Challenge window when the turn player selects an attribute.
+ * If no other active participant has a Counter Token left (or during tie-break),
+ * resolves the round immediately without waiting.
+ */
+export function openChallengeWindow(match, actingPlayerId, attributeKey, expectedRoundId = null) {
+  if (match.status === 'finished') {
+    return { ok: false, error: 'Match has already finished' };
+  }
+  if (match.status === 'challenge_window') {
+    return { ok: false, error: 'A challenge window is already open' };
+  }
+  if (expectedRoundId && expectedRoundId !== match.roundId) {
+    return { ok: false, error: 'Stale or duplicate round action' };
+  }
+  if (match.currentTurnPlayerId !== actingPlayerId) {
+    return { ok: false, error: 'It is not your turn' };
+  }
+  if (!VALID_ATTRIBUTE_KEYS.has(attributeKey)) {
+    return { ok: false, error: 'Invalid attribute selected' };
+  }
+  if (match.status === 'tie_break') {
+    return { ...playRound(match, actingPlayerId, attributeKey, expectedRoundId), immediate: true };
+  }
+
+  const eligibleChallengers = match.activeParticipants
+    .map((id) => match.players.get(id))
+    .filter((p) => p && !p.eliminated && p.deck.length > 0 && p.id !== actingPlayerId && p.counterTokens > 0);
+
+  if (eligibleChallengers.length === 0) {
+    return { ...playRound(match, actingPlayerId, attributeKey, expectedRoundId), immediate: true };
+  }
+
+  const callerName = match.players.get(actingPlayerId)?.name || 'Player';
+  match.status = 'challenge_window';
+  match.pendingChallenge = {
+    roundId: match.roundId,
+    callerId: actingPlayerId,
+    callerName,
+    attribute: attributeKey,
+    deadline: Date.now() + CHALLENGE_WINDOW_MS,
+  };
+
+  return {
+    ok: true,
+    immediate: false,
+    pendingChallenge: match.pendingChallenge,
+  };
+}
+
+/**
+ * Allows an eligible opponent to spend their 1-time Counter Token to override the attribute.
+ */
+export function submitCounterChallenge(match, challengerId, newAttribute, expectedRoundId = null) {
+  if (match.status !== 'challenge_window' || !match.pendingChallenge) {
+    return { ok: false, error: 'No active Counter-Challenge window' };
+  }
+  if (expectedRoundId && expectedRoundId !== match.pendingChallenge.roundId) {
+    return { ok: false, error: 'Challenge window has already closed' };
+  }
+  if (!VALID_ATTRIBUTE_KEYS.has(newAttribute)) {
+    return { ok: false, error: 'Invalid attribute selected' };
+  }
+  const pending = match.pendingChallenge;
+  if (challengerId === pending.callerId) {
+    return { ok: false, error: 'You cannot counter your own selection' };
+  }
+  if (!match.activeParticipants.includes(challengerId)) {
+    return { ok: false, error: 'You are not an active participant in this round' };
+  }
+  const challenger = match.players.get(challengerId);
+  if (!challenger || challenger.eliminated || challenger.deck.length === 0) {
+    return { ok: false, error: 'Eliminated players cannot counter-challenge' };
+  }
+  if (challenger.counterTokens <= 0) {
+    return { ok: false, error: 'You have already used your Counter-Challenge token' };
+  }
+  if (newAttribute === pending.attribute) {
+    return { ok: false, error: 'Choose a different attribute to counter-challenge' };
+  }
+
+  challenger.counterTokens -= 1;
+  const counteredBy = {
+    playerId: challenger.id,
+    playerName: challenger.name,
+    originalAttribute: pending.attribute,
+    newAttribute,
+  };
+
+  match.pendingChallenge = null;
+  match.status = 'playing';
+
+  const res = playRound(match, pending.callerId, newAttribute, pending.roundId, counteredBy);
+  return { ...res, counteredBy };
+}
+
+/**
+ * Resolves the pending round with the original attribute if no one challenged in time.
+ */
+export function resolveChallengeWindowTimeout(match, expectedRoundId = null) {
+  if (match.status !== 'challenge_window' || !match.pendingChallenge) {
+    return { ok: false, error: 'No pending challenge window' };
+  }
+  if (expectedRoundId && expectedRoundId !== match.pendingChallenge.roundId) {
+    return { ok: false, error: 'Stale challenge timeout' };
+  }
+  const pending = match.pendingChallenge;
+  match.pendingChallenge = null;
+  match.status = 'playing';
+  return playRound(match, pending.callerId, pending.attribute, pending.roundId, null);
+}
+
+/**
  * Resolves a round when the current turn player selects an attribute
  * (or when a tie-break round is triggered with the locked attribute).
  */
-export function playRound(match, actingPlayerId, attributeKey, expectedRoundId = null) {
+export function playRound(match, actingPlayerId, attributeKey, expectedRoundId = null, counteredBy = null) {
   if (match.status === 'finished') {
     return { ok: false, error: 'Match has already finished' };
   }
@@ -256,6 +371,7 @@ export function playRound(match, actingPlayerId, attributeKey, expectedRoundId =
       roundNumber: match.roundNumber,
       roundId: match.roundId,
       attribute: attributeKey,
+      counteredBy,
       selectedByPlayerId: actingPlayerId,
       selectedByPlayerName: match.players.get(actingPlayerId)?.name || 'Player',
       isTieBreak: match.status === 'tie_break',
@@ -335,6 +451,7 @@ export function playRound(match, actingPlayerId, attributeKey, expectedRoundId =
       roundNumber: match.roundNumber,
       roundId: match.roundId,
       attribute: attributeKey,
+      counteredBy,
       selectedByPlayerId: actingPlayerId,
       selectedByPlayerName: match.players.get(actingPlayerId)?.name || 'Player',
       isTieBreak: true,
@@ -394,6 +511,7 @@ export function playRound(match, actingPlayerId, attributeKey, expectedRoundId =
       roundNumber: match.roundNumber,
       roundId: match.roundId,
       attribute: attributeKey,
+      counteredBy,
       selectedByPlayerId: actingPlayerId,
       selectedByPlayerName: match.players.get(actingPlayerId)?.name || 'Player',
       isTieBreak: true,
@@ -679,6 +797,7 @@ export function serializeMatchForPlayer(match, viewerPlayerId) {
       eliminated: p.eliminated,
       eliminationReason: p.eliminationReason,
       eliminationOrder: p.eliminationOrder,
+      counterTokens: p.counterTokens,
       roundsWon: p.roundsWon,
       cardsCollected: p.cardsCollected,
       topCard: p.topCard,
@@ -695,6 +814,7 @@ export function serializeMatchForPlayer(match, viewerPlayerId) {
     currentTurnPlayerId: match.currentTurnPlayerId,
     activeParticipants: match.activeParticipants,
     lockedAttribute: match.lockedAttribute,
+    pendingChallenge: match.pendingChallenge,
     centralPotCount: match.centralPot.length,
     retiredCardsCount: match.retiredCards.length,
     unusedCount: match.unusedCount,

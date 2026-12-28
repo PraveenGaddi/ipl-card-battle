@@ -5,8 +5,11 @@ import {
   compareAttributeValues,
   createMatchState,
   forfeitDisconnectedPlayer,
+  openChallengeWindow,
   playRound,
+  resolveChallengeWindowTimeout,
   resolveTurnTimeout,
+  submitCounterChallenge,
 } from '../src/game/engine.js';
 
 function makeMockCard(id, runs, matches = 100) {
@@ -242,4 +245,46 @@ test('maxRounds enforces 60/70/75 round caps for 3/4/5 players and crowns player
   assert.equal(match.status, 'finished');
   assert.equal(match.finishReason, 'max_rounds');
   assert.equal(match.winnerId, 'p2');
+});
+
+test('Counter-Challenge allows 1-time attribute steal during 5s window and blocks reuse', () => {
+  const players = [
+    { id: 'p1', name: 'Alice' },
+    { id: 'p2', name: 'Bob' },
+  ];
+  const master = loadMasterCards();
+  const match = createMatchState(players, master, () => 0);
+  match.currentTurnPlayerId = 'p1';
+
+  const winRes = openChallengeWindow(match, 'p1', 'runs', match.roundId);
+  assert.equal(winRes.ok, true);
+  assert.equal(winRes.immediate, false);
+  assert.equal(match.status, 'challenge_window');
+
+  // Caller cannot counter their own call
+  const selfCounter = submitCounterChallenge(match, 'p1', 'wickets', match.roundId);
+  assert.equal(selfCounter.ok, false);
+
+  // Opponent counters to 'wickets'
+  const counterRes = submitCounterChallenge(match, 'p2', 'wickets', match.roundId);
+  assert.equal(counterRes.ok, true);
+  assert.equal(counterRes.result.attribute, 'wickets');
+  assert.equal(counterRes.counteredBy.playerId, 'p2');
+  assert.equal(match.players.get('p2').counterTokens, 0);
+
+  // Next round: p2 has 0 tokens, p1 has 1 token -> if p2 calls, p1 can challenge; if p1 calls, resolves immediately
+  match.currentTurnPlayerId = 'p1';
+  const immediateRes = openChallengeWindow(match, 'p1', 'matches', match.roundId);
+  assert.equal(immediateRes.ok, true);
+  assert.equal(immediateRes.immediate, true);
+
+  // If p2 calls, p1 still has 1 token so challenge window opens and times out cleanly
+  if (!immediateRes.finished) {
+    match.currentTurnPlayerId = 'p2';
+    const w2 = openChallengeWindow(match, 'p2', 'runs', match.roundId);
+    assert.equal(w2.immediate, false);
+    const timeoutRes = resolveChallengeWindowTimeout(match, match.roundId);
+    assert.equal(timeoutRes.ok, true);
+    assert.equal(timeoutRes.result.attribute, 'runs');
+  }
 });

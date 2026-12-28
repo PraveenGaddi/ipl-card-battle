@@ -85,22 +85,35 @@ export function useGameAudio({
       });
     };
 
+    const onCounterTriggered = (payload) => {
+      const key = `counter:${payload.playerId}:${payload.newAttribute}:${Date.now()}`;
+      const newLabel = attrSpeechLabel(payload.newAttribute);
+      audioService.playSfx('ting', { dedupeKey: key });
+      audioService.speak(`Counter-Challenge! ${payload.playerName} switched the attribute to ${newLabel}!`, {
+        priority: 'high',
+        dedupeKey: key,
+        interrupt: true,
+      });
+    };
+
     socket.on('game_started', onGameStarted);
     socket.on('category_selected', onCategorySelected);
+    socket.on('counter_triggered', onCounterTriggered);
     socket.on('player_eliminated', onPlayerEliminated);
     socket.on('game_finished', onGameFinished);
 
     return () => {
       socket.off('game_started', onGameStarted);
       socket.off('category_selected', onCategorySelected);
+      socket.off('counter_triggered', onCounterTriggered);
       socket.off('player_eliminated', onPlayerEliminated);
       socket.off('game_finished', onGameFinished);
     };
   }, [socket, session?.sessionId]);
 
-  // Turn announcement ONLY when revealPhase is 'idle' (name-based only)
+  // Turn announcement ONLY when revealPhase is 'idle' and status is not 'challenge_window'
   useEffect(() => {
-    if (!match || match.status === 'finished' || !match.roundId) return;
+    if (!match || match.status === 'finished' || match.status === 'challenge_window' || !match.roundId) return;
     if (revealPhase !== 'idle') return;
 
     const key = `turn_idle:${match.roundId}`;
@@ -205,7 +218,7 @@ export function useGameAudio({
 
   // 60-second timer audio sequence (strictly 1 trigger per second per roundId, no overlapping ting)
   useEffect(() => {
-    if (!match || match.status === 'finished' || !match.roundId) return;
+    if (!match || match.status === 'finished' || match.status === 'challenge_window' || !match.roundId) return;
     if (revealPhase !== 'idle') return;
     if (Date.now() - mountedAtRef.current < 300) return;
 

@@ -1,4 +1,10 @@
-import { playRound, resolveTurnTimeout } from '../game/engine.js';
+import {
+  openChallengeWindow,
+  playRound,
+  resolveChallengeWindowTimeout,
+  resolveTurnTimeout,
+  submitCounterChallenge,
+} from '../game/engine.js';
 
 export function registerSocketHandlers(io, roomManager) {
   // Authenticate every socket connection with a backend-issued guest session token
@@ -72,6 +78,62 @@ export function registerSocketHandlers(io, roomManager) {
       }
       emitPersonalizedRoomState(currentRoom);
     });
+  }
+
+  function broadcastRoundOutcome(room, outcome) {
+    const roomId = room.roomId;
+    const { result, finished } = outcome;
+
+    io.to(roomId).emit('cards_revealed', {
+      roundNumber: result.roundNumber,
+      attribute: result.attribute,
+      counteredBy: result.counteredBy || null,
+      revealed: result.revealed,
+    });
+
+    if (result.outcome === 'tie') {
+      io.to(roomId).emit('tie_started', {
+        roundNumber: result.roundNumber,
+        attribute: result.attribute,
+        tiedPlayerIds: result.tiedPlayerIds,
+        tiedPlayerNames: result.tiedPlayerNames,
+        potSize: result.potSize,
+      });
+    } else {
+      io.to(roomId).emit('round_completed', {
+        roundNumber: result.roundNumber,
+        winnerId: result.winnerId,
+        winnerName: result.winnerName,
+        cardsWonCount: result.cardsWonCount,
+      });
+    }
+
+    if (result.eliminated?.length) {
+      for (const elim of result.eliminated) {
+        io.to(roomId).emit('player_eliminated', elim);
+      }
+    }
+
+    if (finished) {
+      room.status = 'finished';
+      roomManager.clearTurnTimer(roomId);
+      roomManager.clearChallengeTimer(roomId);
+      roomManager.scheduleFinishedRoomCleanup(roomId);
+      io.to(roomId).emit('game_finished', {
+        winnerId: room.match.winnerId,
+        totalRoundsPlayed: room.match.roundHistory.length,
+      });
+    } else {
+      io.to(roomId).emit('turn_started', {
+        currentTurnPlayerId: room.match.currentTurnPlayerId,
+        roundNumber: room.match.roundNumber,
+        roundId: room.match.roundId,
+        turnDeadline: room.match.turnDeadline,
+      });
+      scheduleRoomTurnTimer(room);
+    }
+
+    emitPersonalizedRoomState(room);
   }
 
   io.on('connection', (socket) => {
@@ -180,69 +242,64 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
 
-      const outcome = playRound(room.match, session.sessionId, attribute, roundId);
+      const outcome = openChallengeWindow(room.match, session.sessionId, attribute, roundId);
       if (!outcome.ok) {
         ack?.({ ok: false, error: outcome.error });
         return;
       }
 
-      const { result, finished } = outcome;
+      roomManager.clearTurnTimer(roomId);
 
       io.to(roomId).emit('category_selected', {
         playerId: session.sessionId,
         attribute,
-        roundNumber: result.roundNumber,
+        roundNumber: room.match.roundNumber,
       });
 
-      io.to(roomId).emit('cards_revealed', {
-        roundNumber: result.roundNumber,
-        attribute: result.attribute,
-        revealed: result.revealed,
-      });
-
-      if (result.outcome === 'tie') {
-        io.to(roomId).emit('tie_started', {
-          roundNumber: result.roundNumber,
-          attribute: result.attribute,
-          tiedPlayerIds: result.tiedPlayerIds,
-          tiedPlayerNames: result.tiedPlayerNames,
-          potSize: result.potSize,
-        });
-      } else {
-        io.to(roomId).emit('round_completed', {
-          roundNumber: result.roundNumber,
-          winnerId: result.winnerId,
-          winnerName: result.winnerName,
-          cardsWonCount: result.cardsWonCount,
-        });
+      if (outcome.immediate) {
+        broadcastRoundOutcome(room, outcome);
+        ack?.({ ok: true, result: outcome.result });
+        return;
       }
 
-      if (result.eliminated?.length) {
-        for (const elim of result.eliminated) {
-          io.to(roomId).emit('player_eliminated', elim);
-        }
-      }
-
-      if (finished) {
-        room.status = 'finished';
-        roomManager.clearTurnTimer(roomId);
-        roomManager.scheduleFinishedRoomCleanup(roomId);
-        io.to(roomId).emit('game_finished', {
-          winnerId: room.match.winnerId,
-          totalRoundsPlayed: room.match.roundHistory.length,
-        });
-      } else {
-        io.to(roomId).emit('turn_started', {
-          currentTurnPlayerId: room.match.currentTurnPlayerId,
-          roundNumber: room.match.roundNumber,
-          roundId: room.match.roundId,
-          turnDeadline: room.match.turnDeadline,
-        });
-        scheduleRoomTurnTimer(room);
-      }
-
+      // Challenge window is open for 5 seconds
+      io.to(roomId).emit('challenge_window_started', outcome.pendingChallenge);
       emitPersonalizedRoomState(room);
-      ack?.({ ok: true, result });
+
+      roomManager.scheduleChallengeTimer(roomId, room.match.roundId, (currentRoom) => {
+        const res = resolveChallengeWindowTimeout(currentRoom.match, currentRoom.match.roundId);
+        if (res.ok) {
+          broadcastRoundOutcome(currentRoom, res);
+        }
+      });
+
+      ack?.({ ok: true, challengeWindow: true });
+    });
+
+    socket.on('counter_challenge', (payload, ack) => {
+      if (!checkSocketRateLimit()) {
+        ack?.({ ok: false, error: 'Too many requests, please slow down.' });
+        return;
+      }
+      const attribute = payload && typeof payload.attribute === 'string' ? payload.attribute : '';
+      const roundId = payload && typeof payload.roundId === 'string' ? payload.roundId : '';
+      const roomId = socket.data.roomId;
+      const room = roomManager.getRoom(roomId);
+      if (!room || room.status !== 'playing' || !room.match) {
+        ack?.({ ok: false, error: 'No active match in this room' });
+        return;
+      }
+
+      const outcome = submitCounterChallenge(room.match, session.sessionId, attribute, roundId);
+      if (!outcome.ok) {
+        ack?.({ ok: false, error: outcome.error });
+        return;
+      }
+
+      roomManager.clearChallengeTimer(roomId);
+      io.to(roomId).emit('counter_triggered', outcome.counteredBy);
+      broadcastRoundOutcome(room, outcome);
+      ack?.({ ok: true, result: outcome.result });
     });
 
     socket.on('send_chat', (payload, ack) => {

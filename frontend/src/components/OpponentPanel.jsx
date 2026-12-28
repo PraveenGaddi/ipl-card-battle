@@ -13,15 +13,22 @@ export function OpponentPanel({ player, lobbyPlayer, isCurrentTurn }) {
         <strong style={{ fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {player.name}
         </strong>
-        {player.eliminated ? (
-          <span className="badge badge-red">Eliminated</span>
-        ) : !isConnected ? (
-          <span className="badge badge-red">Disconnected</span>
-        ) : isCurrentTurn ? (
-          <span className="badge badge-gold">Turn</span>
-        ) : (
-          <span className="badge badge-green">Online</span>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          {!player.eliminated && player.counterTokens > 0 && (
+            <span className="badge badge-gold" title="Has 1 Counter-Challenge Token">
+              ⚡{player.counterTokens}
+            </span>
+          )}
+          {player.eliminated ? (
+            <span className="badge badge-red">Eliminated</span>
+          ) : !isConnected ? (
+            <span className="badge badge-red">Disconnected</span>
+          ) : isCurrentTurn ? (
+            <span className="badge badge-gold">Turn</span>
+          ) : (
+            <span className="badge badge-green">Online</span>
+          )}
+        </div>
       </div>
 
       <HiddenCardBack
