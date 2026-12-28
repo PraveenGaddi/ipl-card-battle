@@ -527,7 +527,7 @@ export function GameRoomPage({ session }) {
                       <div
                         className="timer-bar-fill"
                         style={{
-                          width: `${Math.min(100, (challengeMsLeft / 5000) * 100)}%`,
+                          width: `${Math.min(100, (challengeMsLeft / 9000) * 100)}%`,
                           backgroundColor: 'var(--accent-gold)',
                         }}
                       />
