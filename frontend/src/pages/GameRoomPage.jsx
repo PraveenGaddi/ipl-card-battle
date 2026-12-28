@@ -227,6 +227,24 @@ export function GameRoomPage({ session }) {
     }
   }
 
+  async function handleSwapCard() {
+    if (!roomState?.match || submitting) return;
+    setSubmitting(true);
+    try {
+      const socket = getSocket(session.sessionToken);
+      const res = await emitWithAck(socket, 'swap_card', {
+        roundId: roomState.match.roundId,
+      });
+      if (!res.ok) {
+        setBanner({ type: 'error', text: res.error || 'Card Swap rejected.' });
+      } else {
+        setBanner({ type: 'success', text: 'Card swapped! Your 2nd card is now on top.' });
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   async function handleLeave() {
     if (session?.sessionToken) {
       const socket = getSocket(session.sessionToken);
@@ -307,9 +325,17 @@ export function GameRoomPage({ session }) {
   const challengeSecondsLeft = Math.ceil(challengeMsLeft / 1000);
   const canCounterChallenge =
     isChallengeWindow &&
+    !match.pendingChallenge.counteredBy &&
     !myPlayer?.eliminated &&
     myPlayer?.counterTokens > 0 &&
     match.pendingChallenge.callerId !== session.sessionId &&
+    match.activeParticipants?.includes(session.sessionId);
+
+  const canSwapCard =
+    isChallengeWindow &&
+    !myPlayer?.eliminated &&
+    myPlayer?.swapTokens > 0 &&
+    (myPlayer?.cardCount ?? 0) >= 2 &&
     match.activeParticipants?.includes(session.sessionId);
 
   const isMyTurn =
@@ -340,9 +366,14 @@ export function GameRoomPage({ session }) {
             Active Players: {activeCount}/{match.players.length}
           </span>
           {!myPlayer?.eliminated && (
-            <span className={`badge ${myPlayer?.counterTokens > 0 ? 'badge-gold' : 'badge-red'}`}>
-              ⚡ Counter Token: {myPlayer?.counterTokens ?? 0}
-            </span>
+            <>
+              <span className={`badge ${myPlayer?.counterTokens > 0 ? 'badge-gold' : 'badge-red'}`}>
+                ⚡ Counter: {myPlayer?.counterTokens ?? 0}
+              </span>
+              <span className={`badge ${myPlayer?.swapTokens > 0 ? 'badge-blue' : 'badge-red'}`}>
+                🔄 Swap: {myPlayer?.swapTokens ?? 0}
+              </span>
+            </>
           )}
           {match.centralPotCount > 0 && (
             <span className="badge badge-red">
@@ -502,6 +533,31 @@ export function GameRoomPage({ session }) {
                       />
                     </div>
 
+                    {canSwapCard && (
+                      <div style={{ marginTop: 10, marginBottom: 8, padding: '10px 12px', borderRadius: 10, background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.35)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                        <div style={{ fontSize: '0.86rem', color: '#bae6fd' }}>
+                          <strong>🔄 1-Time Card Swap:</strong> Send your top card to the bottom and bring{' '}
+                          <strong style={{ color: '#fff' }}>{match.myDeck?.[1]?.name || 'your 2nd card'}</strong> to the top!
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          style={{ padding: '7px 14px', fontSize: '0.84rem' }}
+                          disabled={submitting}
+                          onClick={handleSwapCard}
+                        >
+                          🔄 Swap Top Card
+                        </button>
+                      </div>
+                    )}
+
+                    {match.pendingChallenge.counteredBy && (
+                      <div className="alert alert-info" style={{ marginTop: 8, marginBottom: 8, padding: '8px 12px', fontSize: '0.85rem' }}>
+                        ⚡ <strong>{match.pendingChallenge.counteredBy.playerName}</strong> Counter-Challenged! Attribute switched to{' '}
+                        <strong>{attrDisplay(match.pendingChallenge.attribute)}</strong>.
+                      </div>
+                    )}
+
                     {canCounterChallenge ? (
                       <div style={{ marginTop: 8 }}>
                         <div style={{ fontSize: '0.86rem', color: '#fcd34d', fontWeight: 600, marginBottom: 8 }}>
@@ -522,13 +578,13 @@ export function GameRoomPage({ session }) {
                           ))}
                         </div>
                       </div>
-                    ) : (
+                    ) : !canSwapCard ? (
                       <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
                         {match.pendingChallenge.callerId === session.sessionId
-                          ? 'Waiting to see if an opponent uses a Counter-Challenge...'
-                          : 'Waiting for Counter-Challenge window to close...'}
+                          ? 'Waiting to see if an opponent uses a Counter-Challenge or Card Swap...'
+                          : 'Waiting for tactical window to close...'}
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 ) : match.status !== 'finished' && (
                   <div className="turn-stage">

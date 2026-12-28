@@ -3,6 +3,7 @@ export const MAX_PLAYERS = 5;
 export const CARDS_PER_PLAYER = 10;
 export const TURN_DURATION_MS = 60_000;
 export const CHALLENGE_WINDOW_MS = 5_000;
+export const CHALLENGE_EXTENSION_MS = 3_000;
 export const RECONNECT_WINDOW_MS = 60_000;
 export const WAITING_ROOM_TTL_MS = 30 * 60_000;
 export const FINISHED_ROOM_TTL_MS = 15 * 60_000;

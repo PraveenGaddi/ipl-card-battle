@@ -29,7 +29,13 @@ export function RulesPage() {
             <li><strong>Winner calculation:</strong> Highest value wins for all stats—<strong>except Economy, where the LOWER value wins!</strong> Best Bowling compares wickets taken first, then fewer runs conceded.</li>
             <li><strong>Collect cards:</strong> All played cards go to the bottom of the winner&apos;s deck.</li>
             <li><strong>Elimination &amp; Round Limits:</strong> Players reaching 0 cards are eliminated (spectator + chat mode). 3-player matches cap at <strong>60 rounds</strong>, 4-player at <strong>70 rounds</strong>, and 5-player at <strong>75 rounds</strong>—ranking active players by most cards held!</li>
-            <li><strong>⚡ Counter-Challenge (1-Time Steal):</strong> Every player starts with <strong>1 Counter Token</strong>. After an opponent picks an attribute, a <strong>5-second Counter-Challenge window</strong> opens—spend your token to override the round to any other attribute!</li>
+            <li><strong>⚡ Counter-Challenge &amp; 🔄 Card Swap (5s Pre-Reveal Window):</strong> Every player starts with <strong>1 Counter Token</strong> and <strong>1 Swap Token</strong> per match. During the 5-second window after an attribute is picked (disabled in Tie-Breaks):
+              <ul style={{ marginTop: 6, paddingLeft: 18 }}>
+                <li><strong>⚡ Counter-Challenge:</strong> Non-callers can spend their Counter Token to switch the round&apos;s attribute to any other stat.</li>
+                <li><strong>🔄 Card Swap:</strong> Any active player with at least 2 cards can spend their Swap Token to send their top card to the bottom and bring their <strong>2nd card</strong> to the top.</li>
+                <li>Using either token extends the window once by <strong>+3 seconds</strong> so other players can react fairly.</li>
+              </ul>
+            </li>
           </ol>
         </section>
 

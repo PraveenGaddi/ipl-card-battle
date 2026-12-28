@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import {
   CARDS_PER_PLAYER,
+  CHALLENGE_EXTENSION_MS,
   CHALLENGE_WINDOW_MS,
   MAX_ROUNDS_BY_PLAYER_COUNT,
   RARITY_RANK,
@@ -88,6 +89,7 @@ export function createMatchState(players, masterCards = loadMasterCards(), rng =
       eliminationReason: null,
       eliminationOrder: null,
       counterTokens: 1,
+      swapTokens: 1,
       roundsWon: 0,
       cardsCollected: 0,
       topCard: null,
@@ -177,9 +179,20 @@ export function getActivePlayers(match) {
 }
 
 /**
- * Opens a 5-second Counter-Challenge window when the turn player selects an attribute.
- * If no other active participant has a Counter Token left (or during tie-break),
- * resolves the round immediately without waiting.
+ * Extends the active challenge/swap window once (+3s) so other players can react
+ * without letting the window drag on indefinitely.
+ */
+function extendChallengeWindowOnce(pending) {
+  if (!pending.extended) {
+    pending.deadline = Math.max(pending.deadline, Date.now() + CHALLENGE_EXTENSION_MS);
+    pending.extended = true;
+  }
+}
+
+/**
+ * Opens a 5-second Tactical Window (Counter-Challenge & Card Swap) when the turn player
+ * selects an attribute. If no other active participant has a Counter or Swap token left
+ * (or during tie-break), resolves the round immediately without waiting.
  */
 export function openChallengeWindow(match, actingPlayerId, attributeKey, expectedRoundId = null) {
   if (match.status === 'finished') {
@@ -201,11 +214,18 @@ export function openChallengeWindow(match, actingPlayerId, attributeKey, expecte
     return { ...playRound(match, actingPlayerId, attributeKey, expectedRoundId), immediate: true };
   }
 
-  const eligibleChallengers = match.activeParticipants
+  const eligibleOpponents = match.activeParticipants
     .map((id) => match.players.get(id))
-    .filter((p) => p && !p.eliminated && p.deck.length > 0 && p.id !== actingPlayerId && p.counterTokens > 0);
+    .filter(
+      (p) =>
+        p &&
+        !p.eliminated &&
+        p.deck.length > 0 &&
+        p.id !== actingPlayerId &&
+        (p.counterTokens > 0 || (p.swapTokens > 0 && p.deck.length >= 2))
+    );
 
-  if (eligibleChallengers.length === 0) {
+  if (eligibleOpponents.length === 0) {
     return { ...playRound(match, actingPlayerId, attributeKey, expectedRoundId), immediate: true };
   }
 
@@ -217,6 +237,9 @@ export function openChallengeWindow(match, actingPlayerId, attributeKey, expecte
     callerName,
     attribute: attributeKey,
     deadline: Date.now() + CHALLENGE_WINDOW_MS,
+    extended: false,
+    counteredBy: null,
+    swappedPlayerIds: [],
   };
 
   return {
@@ -227,7 +250,8 @@ export function openChallengeWindow(match, actingPlayerId, attributeKey, expecte
 }
 
 /**
- * Allows an eligible opponent to spend their 1-time Counter Token to override the attribute.
+ * Allows an eligible opponent to spend their 1-time Counter Token to override the attribute
+ * during the 5-second pre-reveal window. Extends the window once (+3s) so others can react.
  */
 export function submitCounterChallenge(match, challengerId, newAttribute, expectedRoundId = null) {
   if (match.status !== 'challenge_window' || !match.pendingChallenge) {
@@ -240,6 +264,9 @@ export function submitCounterChallenge(match, challengerId, newAttribute, expect
     return { ok: false, error: 'Invalid attribute selected' };
   }
   const pending = match.pendingChallenge;
+  if (pending.counteredBy) {
+    return { ok: false, error: 'This round has already been counter-challenged' };
+  }
   if (challengerId === pending.callerId) {
     return { ok: false, error: 'You cannot counter your own selection' };
   }
@@ -265,15 +292,64 @@ export function submitCounterChallenge(match, challengerId, newAttribute, expect
     newAttribute,
   };
 
-  match.pendingChallenge = null;
-  match.status = 'playing';
+  pending.attribute = newAttribute;
+  pending.counteredBy = counteredBy;
+  extendChallengeWindowOnce(pending);
 
-  const res = playRound(match, pending.callerId, newAttribute, pending.roundId, counteredBy);
-  return { ...res, counteredBy };
+  return {
+    ok: true,
+    counteredBy,
+    pendingChallenge: pending,
+  };
 }
 
 /**
- * Resolves the pending round with the original attribute if no one challenged in time.
+ * Allows an active player with >= 2 cards to spend their 1-time Swap Token during the
+ * pre-reveal window, moving their top card to the bottom and bringing their 2nd card to top.
+ */
+export function submitCardSwap(match, playerId, expectedRoundId = null) {
+  if (match.status !== 'challenge_window' || !match.pendingChallenge) {
+    return { ok: false, error: 'Card Swap is only available during the pre-reveal window' };
+  }
+  const pending = match.pendingChallenge;
+  if (expectedRoundId && expectedRoundId !== pending.roundId) {
+    return { ok: false, error: 'Challenge window has already closed' };
+  }
+  if (!match.activeParticipants.includes(playerId)) {
+    return { ok: false, error: 'You are not an active participant in this round' };
+  }
+  const player = match.players.get(playerId);
+  if (!player || player.eliminated || player.deck.length === 0) {
+    return { ok: false, error: 'Eliminated players cannot swap cards' };
+  }
+  if (player.swapTokens <= 0) {
+    return { ok: false, error: 'You have already used your 1-time Card Swap token' };
+  }
+  if (player.deck.length < 2) {
+    return { ok: false, error: 'You need at least 2 cards to swap your top card' };
+  }
+  if (pending.swappedPlayerIds.includes(playerId)) {
+    return { ok: false, error: 'You already swapped your card this round' };
+  }
+
+  player.swapTokens -= 1;
+  const oldTop = player.deck.shift();
+  player.deck.push(oldTop);
+  pending.swappedPlayerIds.push(playerId);
+  extendChallengeWindowOnce(pending);
+
+  return {
+    ok: true,
+    swappedBy: {
+      playerId: player.id,
+      playerName: player.name,
+    },
+    pendingChallenge: pending,
+  };
+}
+
+/**
+ * Resolves the pending round at the end of the 5-second tactical window.
  */
 export function resolveChallengeWindowTimeout(match, expectedRoundId = null) {
   if (match.status !== 'challenge_window' || !match.pendingChallenge) {
@@ -285,7 +361,7 @@ export function resolveChallengeWindowTimeout(match, expectedRoundId = null) {
   const pending = match.pendingChallenge;
   match.pendingChallenge = null;
   match.status = 'playing';
-  return playRound(match, pending.callerId, pending.attribute, pending.roundId, null);
+  return playRound(match, pending.callerId, pending.attribute, pending.roundId, pending.counteredBy || null);
 }
 
 /**
@@ -798,6 +874,7 @@ export function serializeMatchForPlayer(match, viewerPlayerId) {
       eliminationReason: p.eliminationReason,
       eliminationOrder: p.eliminationOrder,
       counterTokens: p.counterTokens,
+      swapTokens: p.swapTokens,
       roundsWon: p.roundsWon,
       cardsCollected: p.cardsCollected,
       topCard: p.topCard,

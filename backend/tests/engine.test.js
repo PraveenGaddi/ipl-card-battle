@@ -9,6 +9,7 @@ import {
   playRound,
   resolveChallengeWindowTimeout,
   resolveTurnTimeout,
+  submitCardSwap,
   submitCounterChallenge,
 } from '../src/game/engine.js';
 
@@ -247,7 +248,7 @@ test('maxRounds enforces 60/70/75 round caps for 3/4/5 players and crowns player
   assert.equal(match.winnerId, 'p2');
 });
 
-test('Counter-Challenge allows 1-time attribute steal during 5s window and blocks reuse', () => {
+test('Counter-Challenge allows 1-time attribute steal during 5s window, extends once, and blocks reuse', () => {
   const players = [
     { id: 'p1', name: 'Alice' },
     { id: 'p2', name: 'Bob' },
@@ -255,6 +256,8 @@ test('Counter-Challenge allows 1-time attribute steal during 5s window and block
   const master = loadMasterCards();
   const match = createMatchState(players, master, () => 0);
   match.currentTurnPlayerId = 'p1';
+  // Consume p2's swapToken so only Counter-Challenge keeps window open in round 1
+  match.players.get('p2').swapTokens = 0;
 
   const winRes = openChallengeWindow(match, 'p1', 'runs', match.roundId);
   assert.equal(winRes.ok, true);
@@ -265,26 +268,82 @@ test('Counter-Challenge allows 1-time attribute steal during 5s window and block
   const selfCounter = submitCounterChallenge(match, 'p1', 'wickets', match.roundId);
   assert.equal(selfCounter.ok, false);
 
-  // Opponent counters to 'wickets'
+  // Opponent counters to 'wickets' — extends window once and updates pending attribute
   const counterRes = submitCounterChallenge(match, 'p2', 'wickets', match.roundId);
   assert.equal(counterRes.ok, true);
-  assert.equal(counterRes.result.attribute, 'wickets');
   assert.equal(counterRes.counteredBy.playerId, 'p2');
+  assert.equal(match.pendingChallenge.attribute, 'wickets');
+  assert.equal(match.pendingChallenge.extended, true);
   assert.equal(match.players.get('p2').counterTokens, 0);
 
-  // Next round: p2 has 0 tokens, p1 has 1 token -> if p2 calls, p1 can challenge; if p1 calls, resolves immediately
-  match.currentTurnPlayerId = 'p1';
-  const immediateRes = openChallengeWindow(match, 'p1', 'matches', match.roundId);
-  assert.equal(immediateRes.ok, true);
-  assert.equal(immediateRes.immediate, true);
+  // Resolve window -> round plays with 'wickets'
+  const resolved = resolveChallengeWindowTimeout(match, match.roundId);
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.result.attribute, 'wickets');
+  assert.equal(resolved.result.counteredBy.playerId, 'p2');
 
-  // If p2 calls, p1 still has 1 token so challenge window opens and times out cleanly
-  if (!immediateRes.finished) {
-    match.currentTurnPlayerId = 'p2';
-    const w2 = openChallengeWindow(match, 'p2', 'runs', match.roundId);
-    assert.equal(w2.immediate, false);
-    const timeoutRes = resolveChallengeWindowTimeout(match, match.roundId);
-    assert.equal(timeoutRes.ok, true);
-    assert.equal(timeoutRes.result.attribute, 'runs');
+  // Next round: p2 has 0 counterTokens & 0 swapTokens -> if p1 calls, resolves immediately
+  if (!resolved.finished) {
+    match.currentTurnPlayerId = 'p1';
+    const immediateRes = openChallengeWindow(match, 'p1', 'matches', match.roundId);
+    assert.equal(immediateRes.ok, true);
+    assert.equal(immediateRes.immediate, true);
+
+    // If p2 calls, p1 still has 1 token so challenge window opens and times out cleanly
+    if (!immediateRes.finished) {
+      match.currentTurnPlayerId = 'p2';
+      const w2 = openChallengeWindow(match, 'p2', 'runs', match.roundId);
+      assert.equal(w2.immediate, false);
+      const timeoutRes = resolveChallengeWindowTimeout(match, match.roundId);
+      assert.equal(timeoutRes.ok, true);
+      assert.equal(timeoutRes.result.attribute, 'runs');
+    }
+  }
+});
+
+test('Card Swap moves 1st card to bottom, brings 2nd card to top, and is disabled in tie_break', () => {
+  const players = [
+    { id: 'p1', name: 'Alice' },
+    { id: 'p2', name: 'Bob' },
+  ];
+  const master = loadMasterCards();
+  const match = createMatchState(players, master, () => 0);
+  match.currentTurnPlayerId = 'p1';
+
+  const p2First = match.players.get('p2').deck[0];
+  const p2Second = match.players.get('p2').deck[1];
+  const p2DeckLen = match.players.get('p2').deck.length;
+
+  const w1 = openChallengeWindow(match, 'p1', 'runs', match.roundId);
+  assert.equal(w1.ok, true);
+  assert.equal(w1.immediate, false);
+
+  const swapRes = submitCardSwap(match, 'p2', match.roundId);
+  assert.equal(swapRes.ok, true);
+  assert.equal(swapRes.swappedBy.playerId, 'p2');
+  assert.equal(match.players.get('p2').swapTokens, 0);
+  assert.equal(match.players.get('p2').deck.length, p2DeckLen);
+  assert.equal(match.players.get('p2').deck[0].id, p2Second.id);
+  assert.equal(match.players.get('p2').deck[p2DeckLen - 1].id, p2First.id);
+  assert.equal(match.pendingChallenge.extended, true);
+
+  // Reuse blocked
+  const reuseRes = submitCardSwap(match, 'p2', match.roundId);
+  assert.equal(reuseRes.ok, false);
+
+  const resolved = resolveChallengeWindowTimeout(match, match.roundId);
+  assert.equal(resolved.ok, true);
+  // Bob's revealed card should be p2Second (not p2First)
+  const bobRevealed = resolved.result.revealed.find((r) => r.playerId === 'p2');
+  assert.equal(bobRevealed.card.id, p2Second.id);
+
+  // Tie-break disables both Counter-Challenge and Card Swap (resolves immediately)
+  if (!resolved.finished) {
+    match.status = 'tie_break';
+    match.lockedAttribute = 'runs';
+    match.currentTurnPlayerId = 'p1';
+    const tbRes = openChallengeWindow(match, 'p1', 'runs', match.roundId);
+    assert.equal(tbRes.ok, true);
+    assert.equal(tbRes.immediate, true);
   }
 });

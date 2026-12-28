@@ -19,6 +19,11 @@ export function OpponentPanel({ player, lobbyPlayer, isCurrentTurn }) {
               ⚡{player.counterTokens}
             </span>
           )}
+          {!player.eliminated && player.swapTokens > 0 && (
+            <span className="badge badge-blue" title="Has 1 Card Swap Token">
+              🔄{player.swapTokens}
+            </span>
+          )}
           {player.eliminated ? (
             <span className="badge badge-red">Eliminated</span>
           ) : !isConnected ? (

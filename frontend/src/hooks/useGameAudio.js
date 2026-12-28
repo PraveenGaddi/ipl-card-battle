@@ -96,9 +96,20 @@ export function useGameAudio({
       });
     };
 
+    const onCardSwapped = (payload) => {
+      const key = `swap:${payload.playerId}:${Date.now()}`;
+      audioService.playSfx('flip', { dedupeKey: key });
+      audioService.speak(`${payload.playerName} swapped their top card!`, {
+        priority: 'high',
+        dedupeKey: key,
+        interrupt: true,
+      });
+    };
+
     socket.on('game_started', onGameStarted);
     socket.on('category_selected', onCategorySelected);
     socket.on('counter_triggered', onCounterTriggered);
+    socket.on('card_swapped', onCardSwapped);
     socket.on('player_eliminated', onPlayerEliminated);
     socket.on('game_finished', onGameFinished);
 
@@ -106,6 +117,7 @@ export function useGameAudio({
       socket.off('game_started', onGameStarted);
       socket.off('category_selected', onCategorySelected);
       socket.off('counter_triggered', onCounterTriggered);
+      socket.off('card_swapped', onCardSwapped);
       socket.off('player_eliminated', onPlayerEliminated);
       socket.off('game_finished', onGameFinished);
     };

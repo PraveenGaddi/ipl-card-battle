@@ -3,6 +3,7 @@ import {
   playRound,
   resolveChallengeWindowTimeout,
   resolveTurnTimeout,
+  submitCardSwap,
   submitCounterChallenge,
 } from '../game/engine.js';
 
@@ -262,16 +263,19 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
 
-      // Challenge window is open for 5 seconds
+      // Challenge/Swap window is open for 5 seconds
+      const scheduleChallengeResolution = (targetRoom) => {
+        roomManager.scheduleChallengeTimer(targetRoom.roomId, targetRoom.match.roundId, (currentRoom) => {
+          const res = resolveChallengeWindowTimeout(currentRoom.match, currentRoom.match.roundId);
+          if (res.ok) {
+            broadcastRoundOutcome(currentRoom, res);
+          }
+        });
+      };
+
       io.to(roomId).emit('challenge_window_started', outcome.pendingChallenge);
       emitPersonalizedRoomState(room);
-
-      roomManager.scheduleChallengeTimer(roomId, room.match.roundId, (currentRoom) => {
-        const res = resolveChallengeWindowTimeout(currentRoom.match, currentRoom.match.roundId);
-        if (res.ok) {
-          broadcastRoundOutcome(currentRoom, res);
-        }
-      });
+      scheduleChallengeResolution(room);
 
       ack?.({ ok: true, challengeWindow: true });
     });
@@ -296,10 +300,45 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
 
-      roomManager.clearChallengeTimer(roomId);
       io.to(roomId).emit('counter_triggered', outcome.counteredBy);
-      broadcastRoundOutcome(room, outcome);
-      ack?.({ ok: true, result: outcome.result });
+      emitPersonalizedRoomState(room);
+      roomManager.scheduleChallengeTimer(roomId, room.match.roundId, (currentRoom) => {
+        const res = resolveChallengeWindowTimeout(currentRoom.match, currentRoom.match.roundId);
+        if (res.ok) {
+          broadcastRoundOutcome(currentRoom, res);
+        }
+      });
+      ack?.({ ok: true, counteredBy: outcome.counteredBy, pendingChallenge: outcome.pendingChallenge });
+    });
+
+    socket.on('swap_card', (payload, ack) => {
+      if (!checkSocketRateLimit()) {
+        ack?.({ ok: false, error: 'Too many requests, please slow down.' });
+        return;
+      }
+      const roundId = payload && typeof payload.roundId === 'string' ? payload.roundId : '';
+      const roomId = socket.data.roomId;
+      const room = roomManager.getRoom(roomId);
+      if (!room || room.status !== 'playing' || !room.match) {
+        ack?.({ ok: false, error: 'No active match in this room' });
+        return;
+      }
+
+      const outcome = submitCardSwap(room.match, session.sessionId, roundId);
+      if (!outcome.ok) {
+        ack?.({ ok: false, error: outcome.error });
+        return;
+      }
+
+      io.to(roomId).emit('card_swapped', outcome.swappedBy);
+      emitPersonalizedRoomState(room);
+      roomManager.scheduleChallengeTimer(roomId, room.match.roundId, (currentRoom) => {
+        const res = resolveChallengeWindowTimeout(currentRoom.match, currentRoom.match.roundId);
+        if (res.ok) {
+          broadcastRoundOutcome(currentRoom, res);
+        }
+      });
+      ack?.({ ok: true, swappedBy: outcome.swappedBy, pendingChallenge: outcome.pendingChallenge });
     });
 
     socket.on('send_chat', (payload, ack) => {
