@@ -69,34 +69,108 @@ export function HomePage({ session, onSaveName, onLogout }) {
 
   const heroCard = featuredCards.find((c) => c.name === 'Sachin Tendulkar') || featuredCards[0] || null;
   const galleryCards = featuredCards.slice(0, 6);
+  const tickerPlayers = featuredCards.slice(0, 4);
 
   return (
     <div className="container">
-      {/* Hero Section */}
-      <section className="home-hero">
-        <div className="panel" style={{ background: 'linear-gradient(155deg, rgba(22, 33, 58, 0.94), rgba(11, 17, 30, 0.96))' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
-            <span className="badge badge-gold">
-              <Users size={12} /> 2–5 Players
-            </span>
-            <span className="badge badge-blue">
-              <Layers size={12} /> 84 Iconic ODI Cards
-            </span>
-            <span className="badge badge-green">
-              <Mic size={12} /> Live Voice Commentary
-            </span>
+      {/* Centered Hero Header (crickauction.in layout, Midnight Gold & Sapphire theme) */}
+      <section className="hero-centered">
+        <div className="hero-pill-row">
+          <span className="badge badge-gold">
+            <Users size={12} /> 2–5 Players
+          </span>
+          <span className="badge badge-blue">
+            <Layers size={12} /> 84 Iconic ODI Cards
+          </span>
+          <span className="badge badge-green">
+            <Mic size={12} /> Live Voice Commentary
+          </span>
+        </div>
+
+        <h1 className="hero-title font-display hero-title-xl">
+          CRICKET CARD <span style={{ color: 'var(--accent-gold)' }}>BATTLE</span>
+        </h1>
+        <p className="hero-subtitle hero-subtitle-centered">
+          Play a real-time ODI trump-card battle with friends—compare 14 career stats, trigger 9s Counter-Challenges,
+          and swap your top card to sweep the table.
+        </p>
+
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 14 }}>
+          <Link to="/rules" className="hero-pill-cta">
+            <BookOpen size={15} />
+            <span>How to Play &amp; Rules</span>
+            <span style={{ opacity: 0.7 }}>›</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Split Hub Panel (Desktop: 50/50 split; Mobile: Entry Hub moves to top!) */}
+      <section className="hub-split-card">
+        {/* Left Column: Live Arena Status & Sample Legends */}
+        <div className="hub-left">
+          <div className="hub-live-banner">
+            <div>
+              <div className="hub-live-dot-row">
+                <span className="live-pulse-dot" />
+                <span>LIVE MULTIPLAYER ARENA</span>
+              </div>
+              <div className="hub-live-count font-display">84</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                ODI Legends · 14 Career Stats
+              </div>
+            </div>
+            <div className="hub-mini-preview">
+              {heroCard && (
+                <div style={{ transform: 'scale(0.95)', transformOrigin: 'right center' }}>
+                  <PlayerCard card={heroCard} variant="preview" selectable={false} />
+                </div>
+              )}
+            </div>
           </div>
 
-          <h1 className="hero-title font-display" style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.3rem)' }}>
-            RULE THE WORLD STAGE. <span style={{ color: 'var(--accent-gold)' }}>WIN EVERY CARD.</span>
-          </h1>
-          <p className="hero-subtitle">
-            Step into real-time multiplayer ODI Cricket trump battles with 84 iconic world ODI legends &amp; stars.
-            Compare 14 ODI career stats—including 4s, 6s, Best Bowling &amp; Economy (lower wins!)—and sweep the table.
-          </p>
+          <div className="hub-feed-header">
+            <span>FEATURED LEGENDS</span>
+            <span style={{ color: 'var(--accent-gold)' }}>ODI CAREER (2026)</span>
+          </div>
 
-          <label style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: 6 }}>
-            Active Guest Display Name
+          <div className="hub-feed-list">
+            {(tickerPlayers.length > 0 ? tickerPlayers : [
+              { id: 'f1', name: 'Virat Kohli', country: 'India', role: 'Batter', rarity: 'Legendary', stats: { runs: 14181 } },
+              { id: 'f2', name: 'Sachin Tendulkar', country: 'India', role: 'Batter', rarity: 'Legendary', stats: { runs: 18426 } },
+              { id: 'f3', name: 'Rohit Sharma', country: 'India', role: 'Batter', rarity: 'Legendary', stats: { runs: 11168 } },
+              { id: 'f4', name: 'MS Dhoni', country: 'India', role: 'Wicketkeeper-Batter', rarity: 'Legendary', stats: { runs: 10773 } },
+            ]).map((p) => (
+              <div key={p.id} className="hub-feed-row">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                  <span className={`rarity-pill ${p.rarity}`} style={{ fontSize: '0.68rem', padding: '2px 7px' }}>
+                    {p.rarity}
+                  </span>
+                  <strong style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {p.name}
+                  </strong>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{p.country}</span>
+                </div>
+                <span style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--accent-gold)', whiteSpace: 'nowrap' }}>
+                  {(p.stats?.runs ?? 0).toLocaleString()} Runs
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Column (Moves to Top on Mobile): Guest Entry Hub */}
+        <div className="hub-right">
+          <div style={{ textAlign: 'center', marginBottom: 16 }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--accent-gold)' }}>
+              WELCOME, CAPTAIN
+            </div>
+            <h2 className="font-display" style={{ margin: '4px 0 0', fontSize: '1.65rem' }}>
+              ENTER THE BATTLE HUB
+            </h2>
+          </div>
+
+          <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 6 }}>
+            Guest Display Name
           </label>
           <input
             className="input"
@@ -108,24 +182,42 @@ export function HomePage({ session, onSaveName, onLogout }) {
           />
 
           {error && (
-            <div className="alert alert-error" style={{ marginTop: 12 }}>
+            <div className="alert alert-error" style={{ marginTop: 10 }}>
               {error}
             </div>
           )}
 
-          <div className="cta-row">
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => handleAction('/create')}>
+          <div className="hub-cta-stack">
+            <button
+              type="button"
+              className="btn btn-primary hub-btn-tall"
+              disabled={busy}
+              onClick={() => handleAction('/create')}
+            >
               <PlusCircle size={18} />
-              Create Room
+              CREATE PRIVATE ROOM
             </button>
-            <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => handleAction('/join')}>
+
+            <div className="hub-or-divider">
+              <span>OR</span>
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-secondary hub-btn-tall"
+              disabled={busy}
+              onClick={() => handleAction('/join')}
+            >
               <LogIn size={18} />
-              Join Room
+              JOIN WITH ROOM CODE
             </button>
-            {session?.displayName && (
+          </div>
+
+          {session?.displayName && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 14 }}>
               <button
                 type="button"
-                className="btn btn-danger"
+                className="btn-link-muted"
                 disabled={busy}
                 onClick={() => {
                   disconnectSocket();
@@ -133,35 +225,19 @@ export function HomePage({ session, onSaveName, onLogout }) {
                   setName('');
                 }}
               >
-                <LogOut size={18} />
-                Logout Guest
+                <LogOut size={14} /> Switch Guest ({session.displayName})
               </button>
-            )}
-          </div>
-        </div>
-
-        {/* Hero Featured Wildcard Legend Card */}
-        <div className="hero-card-fan">
-          {heroCard ? (
-            <div className="hero-spotlight-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span className="badge badge-gold">
-                  <Sparkles size={12} /> {heroCard.specialCard !== 'Standard' ? heroCard.specialCard : 'Featured Legend'}
-                </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>ODI Career Edition (2026)</span>
-              </div>
-              <PlayerCard card={heroCard} variant="full" selectable={false} />
-            </div>
-          ) : (
-            <div className="panel">
-              <h2 style={{ marginTop: 0 }}>84 Iconic ODI Cricketers</h2>
-              <p style={{ color: 'var(--text-secondary)' }}>
-                Compare 14 verified ODI career stats across batting, bowling, and fielding.
-              </p>
             </div>
           )}
         </div>
       </section>
+
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
+        <Link to="/rules" className="hero-pill-cta">
+          <Sparkles size={14} color="#f59e0b" />
+          <span>VIEW ALL 14 STATS &amp; TACTICAL TOKENS</span>
+        </Link>
+      </div>
 
       {/* Animated World Records Marquee */}
       <div className="ticker-wrap" aria-label="International Career Leaders Ticker">
@@ -261,25 +337,42 @@ export function HomePage({ session, onSaveName, onLogout }) {
         </section>
       )}
 
-      {/* Fair Play Footer Strip */}
-      <section className="home-section" style={{ marginBottom: 48 }}>
-        <div className="panel" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <ShieldCheck size={28} color="#10b981" />
+      {/* Clean 3-Column Footer + Ghost Wordmark (crickauction.in style) */}
+      <footer className="site-footer">
+        <div className="footer-grid">
+          <div>
+            <div className="font-display" style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+              CRICKET CARD <span style={{ color: 'var(--accent-gold)' }}>BATTLE</span>
+            </div>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', marginTop: 8, maxWidth: 320 }}>
+              Real-time 2–5 player ODI cricket trump card arena. Server-authoritative shuffling, 60s turns, 9s tactical Counter &amp; Swap window.
+            </p>
+          </div>
+          <div className="footer-cols">
             <div>
-              <div style={{ fontWeight: 700 }}>Server-Authoritative Fair Play</div>
-              <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-                Shuffling, turn order, tie pots, and 60s reconnect protection are enforced on the Node.js server.
-              </div>
+              <div className="footer-col-title">Play</div>
+              <Link to="/create" className="footer-link">Create Room</Link>
+              <Link to="/join" className="footer-link">Join Room</Link>
+              <Link to="/rules" className="footer-link">How to Play</Link>
+            </div>
+            <div>
+              <div className="footer-col-title">Tactical</div>
+              <span className="footer-link-muted">⚡ 1-Time Counter</span>
+              <span className="footer-link-muted">🔄 1-Time Card Swap</span>
+              <span className="footer-link-muted">🎙️ Live Voice</span>
+            </div>
+            <div>
+              <div className="footer-col-title">Fair Play</div>
+              <span className="footer-link-muted">84 ODI Legends</span>
+              <span className="footer-link-muted">14 Verified Stats</span>
+              <span className="footer-link-muted">60s Reconnect</span>
             </div>
           </div>
-          <div className="cta-row" style={{ marginTop: 0 }}>
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => handleAction('/create')}>
-              Start a Match Now
-            </button>
-          </div>
         </div>
-      </section>
+        <div className="footer-ghost-word font-display" aria-hidden="true">
+          CRICKET BATTLE
+        </div>
+      </footer>
     </div>
   );
 }
