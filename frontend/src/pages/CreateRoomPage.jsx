@@ -8,9 +8,11 @@ export function CreateRoomPage({ session, onSaveName }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [name, setName] = useState(session?.displayName || '');
-  const [gameMode, setGameMode] = useState(
-    searchParams.get('mode') === 'teen_patti' ? 'teen_patti' : 'classic'
-  );
+  const [gameMode, setGameMode] = useState(() => {
+    const m = searchParams.get('mode');
+    if (m === 'teen_patti' || m === 'blind_rank') return m;
+    return 'classic';
+  });
   const [createdRoom, setCreatedRoom] = useState(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
@@ -78,14 +80,14 @@ export function CreateRoomPage({ session, onSaveName }) {
             <label style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '14px 0 6px' }}>
               Select Game Mode
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
               <button
                 type="button"
                 className={`btn ${gameMode === 'classic' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setGameMode('classic')}
                 style={{ justifyContent: 'center', fontSize: '0.84rem' }}
               >
-                ⚔️ Classic Battle (10 Cards)
+                ⚔️ Classic Battle
               </button>
               <button
                 type="button"
@@ -94,6 +96,14 @@ export function CreateRoomPage({ session, onSaveName }) {
                 style={{ justifyContent: 'center', fontSize: '0.84rem' }}
               >
                 🃏 Cricket Teen Patti
+              </button>
+              <button
+                type="button"
+                className={`btn ${gameMode === 'blind_rank' ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setGameMode('blind_rank')}
+                style={{ justifyContent: 'center', fontSize: '0.84rem' }}
+              >
+                📊 Blind 1–10 Rank
               </button>
             </div>
             {error && (

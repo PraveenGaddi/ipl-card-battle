@@ -10,6 +10,7 @@ import {
 } from '../game/constants.js';
 import { createMatchState, forfeitDisconnectedPlayer, serializeMatchForPlayer } from '../game/engine.js';
 import { createTeenPattiState, serializeTeenPattiForPlayer } from '../game/teenPattiEngine.js';
+import { createBlindRankState, serializeBlindRankForPlayer } from '../game/blindRankEngine.js';
 import { loadMasterCards } from '../game/deck.js';
 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -120,7 +121,8 @@ export class RoomManager {
     }
 
     const roomId = this.generateRoomId();
-    const normalizedMode = gameMode === 'teen_patti' ? 'teen_patti' : 'classic';
+    const normalizedMode =
+      gameMode === 'teen_patti' ? 'teen_patti' : gameMode === 'blind_rank' ? 'blind_rank' : 'classic';
     const room = {
       roomId,
       hostId: session.sessionId,
@@ -130,6 +132,7 @@ export class RoomManager {
       messages: [], // { id, senderId, senderName, text, sentAt }
       match: null,
       teenPatti: null,
+      blindRank: null,
       createdAt: Date.now(),
       lastActivityAt: Date.now(),
     };
@@ -262,6 +265,8 @@ export class RoomManager {
     const playersList = Array.from(room.players.values());
     if (room.gameMode === 'teen_patti') {
       room.teenPatti = createTeenPattiState(playersList);
+    } else if (room.gameMode === 'blind_rank') {
+      room.blindRank = createBlindRankState(playersList);
     } else {
       room.match = createMatchState(playersList);
     }
@@ -488,6 +493,7 @@ export class RoomManager {
       messages: room.messages || [],
       match: room.match ? serializeMatchForPlayer(room.match, viewerPlayerId) : null,
       teenPatti: room.teenPatti ? serializeTeenPattiForPlayer(room.teenPatti, viewerPlayerId) : null,
+      blindRank: room.blindRank ? serializeBlindRankForPlayer(room.blindRank, viewerPlayerId) : null,
     };
   }
 }

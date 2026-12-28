@@ -137,6 +137,41 @@ export function SpecialGamesPage() {
             </Link>
           </div>
         </div>
+        {/* 5. Blind 1-10 Ranking (Multiplayer + AI Judge) */}
+        <div className="special-game-card">
+          <div className="special-preview-box preview-blind-lineup">
+            <div className="preview-chip-row">
+              <span className="badge badge-gold">MULTIPLAYER</span>
+              <span className="badge badge-blue">AI JUDGE</span>
+            </div>
+            <div className="preview-slots-row">
+              <span>#1</span>
+              <span>#2</span>
+              <span>...</span>
+              <span>#9</span>
+              <span>#10</span>
+            </div>
+            <div className="preview-caption">BLIND 1–10 RANKING · AI EVALUATES</div>
+          </div>
+
+          <div className="special-card-body">
+            <h2 className="font-display" style={{ margin: '0 0 6px', fontSize: '1.35rem' }}>
+              Blind 1–10 Ranking
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: '0 0 14px' }}>
+              Lock 10 mystery ODI Legends into ranks #1–#10 without knowing who comes next—AI Judge scores accuracy at
+              the end!
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <Link to="/create?mode=blind_rank" className="btn btn-primary" style={{ flex: 1, minWidth: 130, fontSize: '0.82rem', padding: '9px 12px' }}>
+                <Users size={15} /> Multiplayer
+              </Link>
+              <Link to="/special/blind-rank" className="btn btn-secondary" style={{ flex: 1, minWidth: 130, fontSize: '0.82rem', padding: '9px 12px' }}>
+                <Bot size={15} /> Solo vs AI
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

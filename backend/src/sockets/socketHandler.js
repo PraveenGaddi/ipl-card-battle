@@ -7,6 +7,7 @@ import {
   submitCounterChallenge,
 } from '../game/engine.js';
 import { applyTeenPattiAction } from '../game/teenPattiEngine.js';
+import { submitBlindRankSlot } from '../game/blindRankEngine.js';
 
 export function registerSocketHandlers(io, roomManager) {
   // Authenticate every socket connection with a backend-issued guest session token
@@ -214,8 +215,8 @@ export function registerSocketHandlers(io, roomManager) {
       }
 
       const room = res.room;
-      if (room.gameMode === 'teen_patti') {
-        emitPersonalizedRoomState(room, 'game_started', { gameMode: 'teen_patti' });
+      if (room.gameMode === 'teen_patti' || room.gameMode === 'blind_rank') {
+        emitPersonalizedRoomState(room, 'game_started', { gameMode: room.gameMode });
         ack?.({ ok: true });
         return;
       }
@@ -367,6 +368,30 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
       if (room.teenPatti.status === 'match_finished') {
+        room.status = 'finished';
+        roomManager.scheduleFinishedRoomCleanup(roomId);
+      }
+      emitPersonalizedRoomState(room);
+      ack?.({ ok: true });
+    });
+
+    socket.on('blind_rank_place', (payload, ack) => {
+      if (!checkSocketRateLimit()) {
+        ack?.({ ok: false, error: 'Too many requests, please slow down.' });
+        return;
+      }
+      const roomId = socket.data.roomId;
+      const room = roomManager.getRoom(roomId);
+      if (!room || room.gameMode !== 'blind_rank' || !room.blindRank) {
+        ack?.({ ok: false, error: 'No active Blind 1-10 Ranking match in this room' });
+        return;
+      }
+      const res = submitBlindRankSlot(room.blindRank, session.sessionId, payload?.slotIndex);
+      if (!res.ok) {
+        ack?.({ ok: false, error: res.error });
+        return;
+      }
+      if (res.finished) {
         room.status = 'finished';
         roomManager.scheduleFinishedRoomCleanup(roomId);
       }

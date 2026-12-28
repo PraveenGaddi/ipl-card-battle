@@ -16,6 +16,7 @@ import { TeenPattiSoloPage } from './pages/TeenPattiSoloPage.jsx';
 import { SoloBattlePage } from './pages/SoloBattlePage.jsx';
 import { HigherLowerPage } from './pages/HigherLowerPage.jsx';
 import { BlindLineupPage } from './pages/BlindLineupPage.jsx';
+import { BlindRankPage } from './pages/BlindRankPage.jsx';
 
 export default function App() {
   const { session, ensureSession, clearSession } = useGuestSession();
@@ -51,6 +52,8 @@ export default function App() {
                     <Route path="/special/solo-battle" element={<SoloBattlePage />} />
                     <Route path="/special/higher-lower" element={<HigherLowerPage />} />
                     <Route path="/special/blind-lineup" element={<BlindLineupPage />} />
+                    <Route path="/special/blind-rank" element={<BlindRankPage session={session} />} />
+                    <Route path="/blind-rank/:roomId" element={<BlindRankPage session={session} />} />
                   </Routes>
                 )
               }

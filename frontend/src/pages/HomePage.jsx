@@ -349,6 +349,32 @@ export function HomePage({ session, onSaveName, onLogout }) {
               </p>
             </div>
           </div>
+
+          <div className="special-game-card">
+            <div className="special-preview-box preview-blind-lineup" style={{ minHeight: 112 }}>
+              <div className="preview-chip-row">
+                <span className="badge badge-gold">MULTIPLAYER &amp; AI</span>
+                <span className="badge badge-blue">1–10 RANK</span>
+              </div>
+              <div className="preview-caption">BLIND 1–10 RANKING · AI JUDGE</div>
+            </div>
+            <div className="special-card-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <h3 className="font-display" style={{ margin: 0 }}>Blind 1–10 Ranking</h3>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <Link to="/create?mode=blind_rank" className="btn btn-primary" style={{ padding: '5px 10px', fontSize: '0.76rem' }}>
+                    Multiplayer
+                  </Link>
+                  <Link to="/special/blind-rank" className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.76rem' }}>
+                    Solo AI
+                  </Link>
+                </div>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '6px 0 0' }}>
+                Rank 10 mystery players #1–#10 blindly; AI Judge scores everyone by verified stats!
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
