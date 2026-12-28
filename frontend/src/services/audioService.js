@@ -80,7 +80,7 @@ class AudioService {
       this.clearSpeech();
     }
     if (this.ambientGain && this.ambientCtx) {
-      const targetGain = this.prefs.muted || !this.prefs.sfxEnabled ? 0 : 0.06 * this.prefs.sfxVolume;
+      const targetGain = this.prefs.muted || !this.prefs.sfxEnabled ? 0 : 0.22 * this.prefs.sfxVolume;
       this.ambientGain.gain.setTargetAtTime(targetGain, this.ambientCtx.currentTime, 0.08);
     }
     for (const fn of this.listeners) {
@@ -236,49 +236,68 @@ class AudioService {
       }
 
       const masterGain = this.ambientCtx.createGain();
-      const targetGain = this.prefs.muted || !this.prefs.sfxEnabled ? 0 : 0.06 * this.prefs.sfxVolume;
+      const targetGain = this.prefs.muted || !this.prefs.sfxEnabled ? 0 : 0.22 * this.prefs.sfxVolume;
       masterGain.gain.setValueAtTime(targetGain, this.ambientCtx.currentTime);
 
       const filter = this.ambientCtx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(950, this.ambientCtx.currentTime);
+      filter.frequency.setValueAtTime(1650, this.ambientCtx.currentTime);
 
       filter.connect(masterGain);
       masterGain.connect(this.ambientCtx.destination);
       this.ambientGain = masterGain;
 
-      // Gentle license-free pentatonic progression (Cmaj9 -> Am7 -> Fmaj7 -> G6)
-      const notes = [
-        261.63, 329.63, 392.0, 493.88,
-        220.0, 261.63, 329.63, 392.0,
-        174.61, 220.0, 261.63, 329.63,
-        196.0, 246.94, 293.66, 392.0,
+      // Upbeat license-free Stadium Card-Battle Groove (Dm - Bb - C - A at ~112 BPM, 16-step loop)
+      const melody = [
+        587.33, 698.46, 880.0, 698.46, // Dm: D5 F5 A5 F5
+        466.16, 587.33, 698.46, 587.33, // Bb: Bb4 D5 F5 D5
+        523.25, 659.25, 783.99, 659.25, // C: C5 E5 G5 E5
+        440.0, 523.25, 659.25, 523.25, // A: A4 C5 E5 C5
+      ];
+      const bass = [
+        146.83, 146.83, 146.83, 146.83, // D3
+        116.54, 116.54, 116.54, 116.54, // Bb2
+        130.81, 130.81, 130.81, 130.81, // C3
+        110.0, 110.0, 110.0, 110.0, // A2
       ];
 
-      const playSoftNote = () => {
+      const playGrooveStep = () => {
         if (!this.ambientCtx || !this.ambientGain || this.ambientCtx.state !== 'running') return;
-        const freq = notes[this.ambientStep % notes.length];
+        const step = this.ambientStep % melody.length;
         this.ambientStep += 1;
-
         const now = this.ambientCtx.currentTime;
-        const osc = this.ambientCtx.createOscillator();
-        const noteGain = this.ambientCtx.createGain();
 
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
+        // 1. Uplifting Stadium Synth Pluck
+        const melOsc = this.ambientCtx.createOscillator();
+        const melGain = this.ambientCtx.createGain();
+        melOsc.type = 'triangle';
+        melOsc.frequency.setValueAtTime(melody[step], now);
+        melGain.gain.setValueAtTime(0.0001, now);
+        melGain.gain.exponentialRampToValueAtTime(0.45, now + 0.03);
+        melGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+        melOsc.connect(melGain);
+        melGain.connect(filter);
+        melOsc.start(now);
+        melOsc.stop(now + 0.38);
 
-        noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.exponentialRampToValueAtTime(0.35, now + 0.18);
-        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
-
-        osc.connect(noteGain);
-        noteGain.connect(filter);
-        osc.start(now);
-        osc.stop(now + 1.2);
+        // 2. Warm Bass Pulse on every 2nd step (quarter-note drive)
+        if (step % 2 === 0) {
+          const bassOsc = this.ambientCtx.createOscillator();
+          const bassGain = this.ambientCtx.createGain();
+          bassOsc.type = 'sine';
+          bassOsc.frequency.setValueAtTime(bass[step], now);
+          bassGain.gain.setValueAtTime(0.0001, now);
+          bassGain.gain.exponentialRampToValueAtTime(0.55, now + 0.04);
+          bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          bassOsc.connect(bassGain);
+          bassGain.connect(filter);
+          bassOsc.start(now);
+          bassOsc.stop(now + 0.48);
+        }
       };
 
-      playSoftNote();
-      this.ambientTimer = setInterval(playSoftNote, 720);
+      playGrooveStep();
+      this.ambientTimer = setInterval(playGrooveStep, 270);
     } catch {
       // Ignore Web Audio errors on unsupported browsers
     }
