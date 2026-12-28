@@ -5,13 +5,23 @@ export function AboutPage() {
   return (
     <div className="container" style={{ maxWidth: 820, margin: '28px auto 48px' }}>
       <div className="panel" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div className="dev-note-header">
+          <img
+            src="https://github.com/PraveenGaddi.png"
+            alt="Praveen Gaddi"
+            className="dev-note-avatar"
+          />
+          <div>
+            <span className="badge badge-gold">
+              <Code2 size={13} /> Creator &amp; Developer
+            </span>
+            <h1 className="font-display" style={{ margin: '4px 0 2px', fontSize: '1.7rem' }}>
+              Praveen Gaddi (@PraveenGaddi)
+            </h1>
+          </div>
+        </div>
+
         <div>
-          <span className="badge badge-gold">
-            <Code2 size={13} /> About the Game &amp; Creator
-          </span>
-          <h1 className="font-display" style={{ margin: '8px 0 6px' }}>
-            Built for Cricket Fans, By a Solo Developer
-          </h1>
           <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.7 }}>
             Cricket Card Battle started with a simple idea: bring back the nostalgia of classic cricket trump-card
             battles and combine it with real-time multiplayer, tactical Counter-Challenges, Card Swaps, and fun solo AI

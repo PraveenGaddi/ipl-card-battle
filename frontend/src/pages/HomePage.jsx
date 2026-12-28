@@ -475,6 +475,49 @@ export function HomePage({ session, onSaveName, onLogout }) {
           </div>
         </section>
       )}
+
+      {/* Note From The Dev (crickauction.in style using GitHub profile) */}
+      <section className="home-section" style={{ marginBottom: 16 }}>
+        <div className="dev-note-card">
+          <div className="dev-note-header">
+            <img
+              src="https://github.com/PraveenGaddi.png"
+              alt="Praveen Gaddi"
+              className="dev-note-avatar"
+            />
+            <div>
+              <div className="font-display" style={{ fontWeight: 800, fontSize: '1.15rem', letterSpacing: '0.04em' }}>
+                NOTE FROM THE DEV
+              </div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                Praveen Gaddi • Creator &amp; Developer
+              </div>
+            </div>
+          </div>
+
+          <p className="dev-note-bio">
+            Hey, I&apos;m Praveen, building Cricket Card Battle as a free fan project for cricket lovers. Every match
+            runs in real time with 84 ODI Legends, tactical Counter-Challenges, Card Swaps, Cricket Teen Patti, and Solo
+            vs AI modes—100% free with zero real-money stakes. Thanks for playing!
+          </p>
+
+          <div className="dev-note-pills">
+            <span className="dev-pill"><span className="dev-pill-dot" /> Free-to-play</span>
+            <span className="dev-pill"><span className="dev-pill-dot" /> Solo dev</span>
+            <span className="dev-pill"><span className="dev-pill-dot" /> Fan simulation</span>
+          </div>
+
+          <a
+            href="https://github.com/PraveenGaddi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            style={{ width: '100%', justifyContent: 'center', marginTop: 14 }}
+          >
+            View GitHub Profile (@PraveenGaddi) →
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
