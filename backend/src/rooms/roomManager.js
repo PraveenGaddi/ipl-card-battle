@@ -9,6 +9,7 @@ import {
   WAITING_ROOM_TTL_MS,
 } from '../game/constants.js';
 import { createMatchState, forfeitDisconnectedPlayer, serializeMatchForPlayer } from '../game/engine.js';
+import { createTeenPattiState, serializeTeenPattiForPlayer } from '../game/teenPattiEngine.js';
 import { loadMasterCards } from '../game/deck.js';
 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -109,7 +110,7 @@ export class RoomManager {
     return usedIds;
   }
 
-  createRoom(sessionToken) {
+  createRoom(sessionToken, gameMode = 'classic') {
     const session = this.getSession(sessionToken);
     if (!session) {
       return { ok: false, error: 'Valid guest session required' };
@@ -119,13 +120,16 @@ export class RoomManager {
     }
 
     const roomId = this.generateRoomId();
+    const normalizedMode = gameMode === 'teen_patti' ? 'teen_patti' : 'classic';
     const room = {
       roomId,
       hostId: session.sessionId,
+      gameMode: normalizedMode,
       status: 'waiting', // 'waiting' | 'playing' | 'finished'
       players: new Map(), // sessionId -> { id, sessionToken, name, connected, disconnectedAt, reconnectDeadline, socketId }
       messages: [], // { id, senderId, senderName, text, sentAt }
       match: null,
+      teenPatti: null,
       createdAt: Date.now(),
       lastActivityAt: Date.now(),
     };
@@ -256,7 +260,11 @@ export class RoomManager {
     }
 
     const playersList = Array.from(room.players.values());
-    room.match = createMatchState(playersList);
+    if (room.gameMode === 'teen_patti') {
+      room.teenPatti = createTeenPattiState(playersList);
+    } else {
+      room.match = createMatchState(playersList);
+    }
     room.status = 'playing';
     room.lastActivityAt = Date.now();
     this.clearRoomCleanupTimer(roomId);
@@ -436,6 +444,7 @@ export class RoomManager {
     return {
       roomId: room.roomId,
       hostId: room.hostId,
+      gameMode: room.gameMode || 'classic',
       status: room.status,
       maxPlayers: MAX_PLAYERS,
       minPlayers: MIN_PLAYERS,
@@ -478,6 +487,7 @@ export class RoomManager {
       lobby: this.serializeLobby(room),
       messages: room.messages || [],
       match: room.match ? serializeMatchForPlayer(room.match, viewerPlayerId) : null,
+      teenPatti: room.teenPatti ? serializeTeenPattiForPlayer(room.teenPatti, viewerPlayerId) : null,
     };
   }
 }

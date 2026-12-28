@@ -36,6 +36,7 @@ export function createAppServer() {
 
   app.get('/health', controller.health);
   app.get('/api/meta', controller.getMeta);
+  app.get('/api/cards', controller.getAllCards);
   app.get('/api/cards/featured', controller.getFeaturedCards);
   app.post('/api/session', sessionRateLimiter, controller.createSession);
   app.post('/api/rooms', roomActionRateLimiter, controller.createRoom);

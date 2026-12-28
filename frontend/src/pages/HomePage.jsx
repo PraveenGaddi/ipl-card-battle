@@ -239,6 +239,111 @@ export function HomePage({ session, onSaveName, onLogout }) {
         </Link>
       </div>
 
+      {/* Our Special Games Section (crickauction.in 2x2 preview style) */}
+      <section className="home-section">
+        <div className="home-section-header">
+          <div>
+            <span className="badge badge-gold">Free-to-Play Arcade</span>
+            <h2 className="font-display" style={{ margin: '6px 0 0', fontSize: '1.9rem' }}>
+              OUR SPECIAL GAMES
+            </h2>
+          </div>
+          <Link to="/special-games" className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: '0.86rem' }}>
+            All Games →
+          </Link>
+        </div>
+
+        <div className="special-games-grid special-2x2">
+          <div className="special-game-card">
+            <div className="special-preview-box preview-teen-patti" style={{ minHeight: 112 }}>
+              <div className="preview-chip-row">
+                <span className="badge badge-gold">MULTIPLAYER &amp; BOT</span>
+                <span className="badge badge-green">100% FREE PTS</span>
+              </div>
+              <div className="preview-caption">CRICKET TEEN PATTI · 3-CARD SHOWDOWN</div>
+            </div>
+            <div className="special-card-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <h3 className="font-display" style={{ margin: 0 }}>Cricket Teen Patti</h3>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <Link to="/create?mode=teen_patti" className="btn btn-primary" style={{ padding: '5px 10px', fontSize: '0.76rem' }}>
+                    Multiplayer
+                  </Link>
+                  <Link to="/special/teen-patti" className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.76rem' }}>
+                    Solo Bot
+                  </Link>
+                </div>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '6px 0 0' }}>
+                Play Blind or Seen with Golden XI &amp; Trail combos using free virtual Match Points.
+              </p>
+            </div>
+          </div>
+
+          <div className="special-game-card">
+            <div className="special-preview-box preview-solo-bot" style={{ minHeight: 112 }}>
+              <div className="preview-chip-row">
+                <span className="badge badge-blue">SOLO VS AI BOT</span>
+                <span className="badge badge-gold">INSTANT 1V1</span>
+              </div>
+              <div className="preview-caption">ROOKIE · PRO · LEGEND DIFFICULTY</div>
+            </div>
+            <div className="special-card-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <h3 className="font-display" style={{ margin: 0 }}>Solo vs AI Card Battle</h3>
+                <Link to="/special/solo-battle" className="btn btn-primary" style={{ padding: '5px 12px', fontSize: '0.78rem' }}>
+                  PLAY
+                </Link>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '6px 0 0' }}>
+                Full 10-card trump battle against an AI Bot with Counter &amp; Swap tokens.
+              </p>
+            </div>
+          </div>
+
+          <div className="special-game-card">
+            <div className="special-preview-box preview-higher-lower" style={{ minHeight: 112 }}>
+              <div className="preview-chip-row">
+                <span className="badge badge-green">SOLO STREAK</span>
+              </div>
+              <div className="preview-caption">HIGHER OR LOWER · 84 LEGENDS</div>
+            </div>
+            <div className="special-card-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <h3 className="font-display" style={{ margin: 0 }}>Higher or Lower</h3>
+                <Link to="/special/higher-lower" className="btn btn-primary" style={{ padding: '5px 12px', fontSize: '0.78rem' }}>
+                  PLAY
+                </Link>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '6px 0 0' }}>
+                Predict which ODI Legend holds the higher or lower stat to build your best streak.
+              </p>
+            </div>
+          </div>
+
+          <div className="special-game-card">
+            <div className="special-preview-box preview-blind-lineup" style={{ minHeight: 112 }}>
+              <div className="preview-chip-row">
+                <span className="badge badge-blue">VS AI BOT</span>
+                <span className="badge badge-gold">STRATEGY</span>
+              </div>
+              <div className="preview-caption">BLIND 5-CARD LINEUP</div>
+            </div>
+            <div className="special-card-body">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <h3 className="font-display" style={{ margin: 0 }}>Blind 5-Card Lineup</h3>
+                <Link to="/special/blind-lineup" className="btn btn-primary" style={{ padding: '5px 12px', fontSize: '0.78rem' }}>
+                  PLAY
+                </Link>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '6px 0 0' }}>
+                Assign 5 mystery ODI cards into stat slots one by one, then battle the AI Bot.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Animated World Records Marquee */}
       <div className="ticker-wrap" aria-label="International Career Leaders Ticker">
         <div className="ticker-track">

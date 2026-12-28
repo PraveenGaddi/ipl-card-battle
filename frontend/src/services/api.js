@@ -27,10 +27,10 @@ export const api = {
     });
   },
 
-  createRoom(sessionToken) {
+  createRoom(sessionToken, gameMode = 'classic') {
     return request('/api/rooms', {
       method: 'POST',
-      body: JSON.stringify({ sessionToken }),
+      body: JSON.stringify({ sessionToken, gameMode }),
     });
   },
 
@@ -40,6 +40,10 @@ export const api = {
         'x-session-token': sessionToken || '',
       },
     });
+  },
+
+  getAllCards() {
+    return request('/api/cards');
   },
 
   getFeaturedCards() {

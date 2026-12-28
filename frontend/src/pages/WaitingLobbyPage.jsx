@@ -33,7 +33,11 @@ export function WaitingLobbyPage({ session }) {
       if (snapshot?.lobby) {
         setLobby(snapshot.lobby);
         if (snapshot.lobby.status === 'playing') {
-          navigate(`/game/${normalizedRoomId}`);
+          navigate(
+            snapshot.lobby.gameMode === 'teen_patti'
+              ? `/teen-patti/${normalizedRoomId}`
+              : `/game/${normalizedRoomId}`
+          );
         }
       }
     }
@@ -42,8 +46,9 @@ export function WaitingLobbyPage({ session }) {
       setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
     }
 
-    function handleGameStarted() {
-      navigate(`/game/${normalizedRoomId}`);
+    function handleGameStarted(payload) {
+      const mode = payload?.gameMode || lobby?.gameMode;
+      navigate(mode === 'teen_patti' ? `/teen-patti/${normalizedRoomId}` : `/game/${normalizedRoomId}`);
     }
 
     function handleRoomClosed() {
@@ -73,7 +78,11 @@ export function WaitingLobbyPage({ session }) {
       if (res.state?.lobby) {
         setLobby(res.state.lobby);
         if (res.state.lobby.status === 'playing') {
-          navigate(`/game/${normalizedRoomId}`);
+          navigate(
+            res.state.lobby.gameMode === 'teen_patti'
+              ? `/teen-patti/${normalizedRoomId}`
+              : `/game/${normalizedRoomId}`
+          );
         }
       }
     });

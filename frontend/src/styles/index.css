@@ -1747,7 +1747,7 @@ button {
   }
   .mobile-subnav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     border-top: 1px solid var(--border-subtle);
     background: rgba(13, 17, 26, 0.95);
   }
@@ -1793,5 +1793,129 @@ button {
   .trading-stat-btn {
     padding: 7px 8px;
     font-size: 0.76rem;
+  }
+}
+
+/* Our Special Games Cards */
+.special-games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.special-games-grid.special-2x2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.special-game-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s, border-color 0.16s;
+}
+
+.special-game-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.special-preview-box {
+  padding: 14px;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-teen-patti {
+  background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.22), rgba(13, 17, 26, 0.95));
+}
+
+.preview-solo-bot {
+  background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.22), rgba(13, 17, 26, 0.95));
+}
+
+.preview-higher-lower {
+  background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.22), rgba(13, 17, 26, 0.95));
+}
+
+.preview-blind-lineup {
+  background: radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.22), rgba(13, 17, 26, 0.95));
+}
+
+.preview-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preview-mini-cards,
+.preview-vs-row,
+.preview-duel-row,
+.preview-slots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.mini-card-tile {
+  width: 42px;
+  height: 54px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.mini-card-tile.accent {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-4px);
+}
+
+.duel-stat-pill {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+}
+
+.duel-stat-pill.mystery {
+  border: 1px dashed var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.preview-slots-row span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.preview-caption {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.special-card-body {
+  padding: 16px;
+}
+
+@media (max-width: 900px) {
+  .special-games-grid,
+  .special-games-grid.special-2x2 {
+    grid-template-columns: 1fr;
   }
 }

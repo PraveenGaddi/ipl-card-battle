@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { PlusCircle, Copy, Check, ArrowRight } from 'lucide-react';
 import { api } from '../services/api.js';
 import { CenturySticker } from '../components/CricketStickers.jsx';
 
 export function CreateRoomPage({ session, onSaveName }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [name, setName] = useState(session?.displayName || '');
+  const [gameMode, setGameMode] = useState(
+    searchParams.get('mode') === 'teen_patti' ? 'teen_patti' : 'classic'
+  );
   const [createdRoom, setCreatedRoom] = useState(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
@@ -27,7 +31,7 @@ export function CreateRoomPage({ session, onSaveName }) {
     setBusy(true);
     try {
       const activeSession = await onSaveName(trimmed);
-      const { room } = await api.createRoom(activeSession.sessionToken);
+      const { room } = await api.createRoom(activeSession.sessionToken, gameMode);
       setCreatedRoom(room);
     } catch (err) {
       setError(err.message || 'Failed to create room');
@@ -70,6 +74,28 @@ export function CreateRoomPage({ session, onSaveName }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
+
+            <label style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-secondary)', margin: '14px 0 6px' }}>
+              Select Game Mode
+            </label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+              <button
+                type="button"
+                className={`btn ${gameMode === 'classic' ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setGameMode('classic')}
+                style={{ justifyContent: 'center', fontSize: '0.84rem' }}
+              >
+                ⚔️ Classic Battle (10 Cards)
+              </button>
+              <button
+                type="button"
+                className={`btn ${gameMode === 'teen_patti' ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setGameMode('teen_patti')}
+                style={{ justifyContent: 'center', fontSize: '0.84rem' }}
+              >
+                🃏 Cricket Teen Patti
+              </button>
+            </div>
             {error && (
               <div className="alert alert-error" style={{ marginTop: 12 }}>
                 {error}

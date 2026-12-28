@@ -10,6 +10,12 @@ import { WaitingLobbyPage } from './pages/WaitingLobbyPage.jsx';
 import { GameRoomPage } from './pages/GameRoomPage.jsx';
 import { MatchResultsPage } from './pages/MatchResultsPage.jsx';
 import { RulesPage } from './pages/RulesPage.jsx';
+import { SpecialGamesPage } from './pages/SpecialGamesPage.jsx';
+import { TeenPattiRoomPage } from './pages/TeenPattiRoomPage.jsx';
+import { TeenPattiSoloPage } from './pages/TeenPattiSoloPage.jsx';
+import { SoloBattlePage } from './pages/SoloBattlePage.jsx';
+import { HigherLowerPage } from './pages/HigherLowerPage.jsx';
+import { BlindLineupPage } from './pages/BlindLineupPage.jsx';
 
 export default function App() {
   const { session, ensureSession, clearSession } = useGuestSession();
@@ -35,6 +41,12 @@ export default function App() {
               <Route path="/game/:roomId" element={<GameRoomPage session={session} />} />
               <Route path="/results/:roomId" element={<MatchResultsPage session={session} />} />
               <Route path="/rules" element={<RulesPage />} />
+              <Route path="/special-games" element={<SpecialGamesPage />} />
+              <Route path="/special/teen-patti" element={<TeenPattiSoloPage session={session} />} />
+              <Route path="/teen-patti/:roomId" element={<TeenPattiRoomPage session={session} />} />
+              <Route path="/special/solo-battle" element={<SoloBattlePage />} />
+              <Route path="/special/higher-lower" element={<HigherLowerPage />} />
+              <Route path="/special/blind-lineup" element={<BlindLineupPage />} />
             </Routes>
           )}
         </main>

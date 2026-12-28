@@ -6,6 +6,7 @@ import {
   submitCardSwap,
   submitCounterChallenge,
 } from '../game/engine.js';
+import { applyTeenPattiAction } from '../game/teenPattiEngine.js';
 
 export function registerSocketHandlers(io, roomManager) {
   // Authenticate every socket connection with a backend-issued guest session token
@@ -213,6 +214,12 @@ export function registerSocketHandlers(io, roomManager) {
       }
 
       const room = res.room;
+      if (room.gameMode === 'teen_patti') {
+        emitPersonalizedRoomState(room, 'game_started', { gameMode: 'teen_patti' });
+        ack?.({ ok: true });
+        return;
+      }
+
       emitPersonalizedRoomState(room, 'game_started', {
         currentTurnPlayerId: room.match.currentTurnPlayerId,
         roundNumber: room.match.roundNumber,
@@ -339,6 +346,32 @@ export function registerSocketHandlers(io, roomManager) {
         }
       });
       ack?.({ ok: true, swappedBy: outcome.swappedBy, pendingChallenge: outcome.pendingChallenge });
+    });
+
+    socket.on('teen_patti_action', (payload, ack) => {
+      if (!checkSocketRateLimit()) {
+        ack?.({ ok: false, error: 'Too many requests, please slow down.' });
+        return;
+      }
+      const action = payload && typeof payload.action === 'string' ? payload.action : '';
+      const roomId = socket.data.roomId;
+      const room = roomManager.getRoom(roomId);
+      if (!room || room.gameMode !== 'teen_patti' || !room.teenPatti) {
+        ack?.({ ok: false, error: 'No active Cricket Teen Patti match in this room' });
+        return;
+      }
+
+      const res = applyTeenPattiAction(room.teenPatti, session.sessionId, action, payload || {});
+      if (!res.ok) {
+        ack?.({ ok: false, error: res.error });
+        return;
+      }
+      if (room.teenPatti.status === 'match_finished') {
+        room.status = 'finished';
+        roomManager.scheduleFinishedRoomCleanup(roomId);
+      }
+      emitPersonalizedRoomState(room);
+      ack?.({ ok: true });
     });
 
     socket.on('send_chat', (payload, ack) => {

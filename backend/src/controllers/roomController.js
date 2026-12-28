@@ -23,6 +23,11 @@ export function createRoomController(roomManager) {
       });
     },
 
+    getAllCards(_req, res) {
+      const cards = loadMasterCards();
+      res.json({ cards });
+    },
+
     getFeaturedCards(_req, res) {
       const cards = loadMasterCards();
       const priorityNames = [
@@ -63,8 +68,8 @@ export function createRoomController(roomManager) {
     },
 
     createRoom(req, res) {
-      const { sessionToken } = req.body || {};
-      const result = roomManager.createRoom(sessionToken);
+      const { sessionToken, gameMode } = req.body || {};
+      const result = roomManager.createRoom(sessionToken, gameMode);
       if (!result.ok) {
         return res.status(400).json({ error: result.error });
       }

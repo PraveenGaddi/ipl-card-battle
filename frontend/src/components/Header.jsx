@@ -41,6 +41,9 @@ export function Header({ session, onLogout }) {
             <NavLink to="/join" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               Join
             </NavLink>
+            <NavLink to="/special-games" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              Special Games
+            </NavLink>
             <NavLink to="/rules" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               Rules
             </NavLink>
@@ -82,6 +85,9 @@ export function Header({ session, onLogout }) {
           </NavLink>
           <NavLink to="/join" className={({ isActive }) => `mobile-subnav-link ${isActive ? 'active' : ''}`}>
             Join
+          </NavLink>
+          <NavLink to="/special-games" className={({ isActive }) => `mobile-subnav-link ${isActive ? 'active' : ''}`}>
+            Special
           </NavLink>
           <NavLink to="/rules" className={({ isActive }) => `mobile-subnav-link ${isActive ? 'active' : ''}`}>
             Rules
