@@ -1518,16 +1518,18 @@ button {
 
 .hub-split-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  max-width: 100%;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
 .hub-left {
   padding: 24px;
+  min-width: 0;
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -1536,6 +1538,7 @@ button {
 
 .hub-right {
   padding: 28px 26px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1705,6 +1708,15 @@ button {
   color: var(--accent-gold);
 }
 
+.footer-legal-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
 .footer-ghost-word {
   margin-top: 24px;
   text-align: center;
@@ -1800,6 +1812,23 @@ button {
   .hub-left {
     padding: 14px;
     border-right: none;
+  }
+  .hub-feed-row {
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+  .hub-feed-country {
+    display: none;
+  }
+  .panel,
+  .arena-center,
+  .cricket-card,
+  .special-game-card,
+  .input,
+  .btn {
+    max-width: 100%;
+    min-width: 0;
   }
   .hub-live-banner {
     display: none;

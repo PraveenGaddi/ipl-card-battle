@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header.jsx';
+import { Footer } from './components/Footer.jsx';
 import { GuestLoginGate } from './components/GuestLoginGate.jsx';
 import { LegendStickersBackdrop } from './components/CricketStickers.jsx';
 import { useGuestSession } from './hooks/useGuestSession.js';
@@ -17,6 +18,8 @@ import { SoloBattlePage } from './pages/SoloBattlePage.jsx';
 import { HigherLowerPage } from './pages/HigherLowerPage.jsx';
 import { BlindLineupPage } from './pages/BlindLineupPage.jsx';
 import { BlindRankPage } from './pages/BlindRankPage.jsx';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage.jsx';
+import { AboutPage } from './pages/AboutPage.jsx';
 
 export default function App() {
   const { session, ensureSession, clearSession } = useGuestSession();
@@ -30,6 +33,8 @@ export default function App() {
         <main style={{ flex: 1, position: 'relative', zIndex: 2 }}>
           <Routes>
             <Route path="/rules" element={<RulesPage />} />
+            <Route path="/privacy" element={<PrivacyPolicyPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route
               path="*"
               element={
@@ -60,6 +65,7 @@ export default function App() {
             />
           </Routes>
         </main>
+        <Footer />
       </div>
     </HashRouter>
   );

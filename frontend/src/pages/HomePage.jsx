@@ -153,10 +153,10 @@ export function HomePage({ session, onSaveName, onLogout }) {
                   <span className={`rarity-pill ${p.rarity}`} style={{ fontSize: '0.68rem', padding: '2px 7px' }}>
                     {p.rarity}
                   </span>
-                  <strong style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <strong style={{ fontSize: '0.88rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {p.name}
                   </strong>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{p.country}</span>
+                  <span className="hub-feed-country" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{p.country}</span>
                 </div>
                 <span style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--accent-gold)', whiteSpace: 'nowrap' }}>
                   {(p.stats?.runs ?? 0).toLocaleString()} Runs
@@ -475,43 +475,6 @@ export function HomePage({ session, onSaveName, onLogout }) {
           </div>
         </section>
       )}
-
-      {/* Clean 3-Column Footer + Ghost Wordmark (crickauction.in style) */}
-      <footer className="site-footer">
-        <div className="footer-grid">
-          <div>
-            <div className="font-display" style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-              CRICKET CARD <span style={{ color: 'var(--accent-gold)' }}>BATTLE</span>
-            </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', marginTop: 8, maxWidth: 320 }}>
-              Real-time 2–5 player ODI cricket trump card arena. Server-authoritative shuffling, 60s turns, 9s tactical Counter &amp; Swap window.
-            </p>
-          </div>
-          <div className="footer-cols">
-            <div>
-              <div className="footer-col-title">Play</div>
-              <Link to="/create" className="footer-link">Create Room</Link>
-              <Link to="/join" className="footer-link">Join Room</Link>
-              <Link to="/rules" className="footer-link">How to Play</Link>
-            </div>
-            <div>
-              <div className="footer-col-title">Tactical</div>
-              <span className="footer-link-muted">⚡ 1-Time Counter</span>
-              <span className="footer-link-muted">🔄 1-Time Card Swap</span>
-              <span className="footer-link-muted">🎙️ Live Voice</span>
-            </div>
-            <div>
-              <div className="footer-col-title">Fair Play</div>
-              <span className="footer-link-muted">84 ODI Legends</span>
-              <span className="footer-link-muted">14 Verified Stats</span>
-              <span className="footer-link-muted">60s Reconnect</span>
-            </div>
-          </div>
-        </div>
-        <div className="footer-ghost-word font-display" aria-hidden="true">
-          CRICKET BATTLE
-        </div>
-      </footer>
     </div>
   );
 }
