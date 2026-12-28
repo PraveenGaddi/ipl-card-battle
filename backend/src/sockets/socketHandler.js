@@ -172,6 +172,23 @@ export function registerSocketHandlers(io, roomManager) {
     const session = socket.data.session;
     const eventTimestamps = [];
 
+    function resolveActiveRoom() {
+      const roomId = socket.data.roomId || session.roomId;
+      if (!roomId) return null;
+      const room = roomManager.getRoom(roomId);
+      if (!room || !room.players.has(session.sessionId)) return null;
+      if (socket.data.roomId !== roomId) {
+        socket.data.roomId = roomId;
+        socket.join(roomId);
+      }
+      const p = room.players.get(session.sessionId);
+      if (p) {
+        p.socketId = socket.id;
+        p.connected = true;
+      }
+      return room;
+    }
+
     function checkSocketRateLimit() {
       const now = Date.now();
       while (eventTimestamps.length > 0 && now - eventTimestamps[0] > 10_000) {
@@ -236,7 +253,8 @@ export function registerSocketHandlers(io, roomManager) {
     });
 
     socket.on('start_game', (_payload, ack) => {
-      const roomId = socket.data.roomId;
+      const activeRoom = resolveActiveRoom();
+      const roomId = activeRoom?.roomId || socket.data.roomId;
       const res = roomManager.startMatch(roomId, session.sessionId);
       if (!res.ok) {
         ack?.({ ok: false, error: res.error });
@@ -273,8 +291,8 @@ export function registerSocketHandlers(io, roomManager) {
       }
       const attribute = payload && typeof payload.attribute === 'string' ? payload.attribute : '';
       const roundId = payload && typeof payload.roundId === 'string' ? payload.roundId : '';
-      const roomId = socket.data.roomId;
-      const room = roomManager.getRoom(roomId);
+      const room = resolveActiveRoom();
+      const roomId = room?.roomId;
       if (!room || room.status !== 'playing' || !room.match) {
         ack?.({ ok: false, error: 'No active match in this room' });
         return;
@@ -324,8 +342,8 @@ export function registerSocketHandlers(io, roomManager) {
       }
       const attribute = payload && typeof payload.attribute === 'string' ? payload.attribute : '';
       const roundId = payload && typeof payload.roundId === 'string' ? payload.roundId : '';
-      const roomId = socket.data.roomId;
-      const room = roomManager.getRoom(roomId);
+      const room = resolveActiveRoom();
+      const roomId = room?.roomId;
       if (!room || room.status !== 'playing' || !room.match) {
         ack?.({ ok: false, error: 'No active match in this room' });
         return;
@@ -354,8 +372,8 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
       const roundId = payload && typeof payload.roundId === 'string' ? payload.roundId : '';
-      const roomId = socket.data.roomId;
-      const room = roomManager.getRoom(roomId);
+      const room = resolveActiveRoom();
+      const roomId = room?.roomId;
       if (!room || room.status !== 'playing' || !room.match) {
         ack?.({ ok: false, error: 'No active match in this room' });
         return;
@@ -384,8 +402,8 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
       const action = payload && typeof payload.action === 'string' ? payload.action : '';
-      const roomId = socket.data.roomId;
-      const room = roomManager.getRoom(roomId);
+      const room = resolveActiveRoom();
+      const roomId = room?.roomId;
       if (!room || room.gameMode !== 'teen_patti' || !room.teenPatti) {
         ack?.({ ok: false, error: 'No active Cricket Teen Patti match in this room' });
         return;
@@ -423,8 +441,8 @@ export function registerSocketHandlers(io, roomManager) {
         ack?.({ ok: false, error: 'Too many requests, please slow down.' });
         return;
       }
-      const roomId = socket.data.roomId;
-      const room = roomManager.getRoom(roomId);
+      const room = resolveActiveRoom();
+      const roomId = room?.roomId;
       if (!room || room.gameMode !== 'blind_rank' || !room.blindRank) {
         ack?.({ ok: false, error: 'No active Blind 1-10 Ranking match in this room' });
         return;
@@ -462,7 +480,8 @@ export function registerSocketHandlers(io, roomManager) {
         return;
       }
       const text = payload && typeof payload.text === 'string' ? payload.text : '';
-      const roomId = socket.data.roomId;
+      const room = resolveActiveRoom();
+      const roomId = room?.roomId;
       if (!roomId) {
         ack?.({ ok: false, error: 'Not in a room' });
         return;

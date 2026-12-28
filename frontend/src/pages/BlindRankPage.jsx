@@ -91,20 +91,26 @@ export function BlindRankPage({ session }) {
       setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
     }
 
+    function syncRoom() {
+      emitWithAck(socket, 'join_room', { roomId: normalizedRoomId }).then((res) => {
+        if (!res.ok) {
+          setError(res.error || 'Could not sync Blind Ranking room.');
+          return;
+        }
+        if (res.state) handleRoomState(res.state);
+      });
+    }
+
     socket.on('room_state', handleRoomState);
     socket.on('chat_message', handleChatMessage);
+    socket.on('connect', syncRoom);
 
-    emitWithAck(socket, 'join_room', { roomId: normalizedRoomId }).then((res) => {
-      if (!res.ok) {
-        setError(res.error || 'Could not sync Blind Ranking room.');
-        return;
-      }
-      if (res.state) handleRoomState(res.state);
-    });
+    syncRoom();
 
     return () => {
       socket.off('room_state', handleRoomState);
       socket.off('chat_message', handleChatMessage);
+      socket.off('connect', syncRoom);
     };
   }, [isMultiplayer, session, normalizedRoomId, navigate]);
 

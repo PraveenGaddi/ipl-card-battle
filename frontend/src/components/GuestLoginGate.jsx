@@ -1,12 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LogIn, ShieldCheck, Users, Layers } from 'lucide-react';
+import { getServerUrl } from '../services/api.js';
 import { audioService } from '../services/audioService.js';
 import { RunnerSticker } from './CricketStickers.jsx';
 
-export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name to access IPL Card Battle.' }) {
+export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name to access Cricket Card Battle.' }) {
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [wakingUp, setWakingUp] = useState(false);
+
+  // Pre-warm free Render backend while user types their name
+  useEffect(() => {
+    fetch(`${getServerUrl()}/health`).catch(() => {});
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -17,6 +24,7 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
     }
     setError('');
     setBusy(true);
+    const slowTimer = setTimeout(() => setWakingUp(true), 2000);
     try {
       audioService.unlockAudio();
       audioService.speak('Welcome to Cricket Card Battle!', { priority: 'normal', dedupeKey: 'welcome_guest_login' });
@@ -24,6 +32,8 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
     } catch (err) {
       setError(err.message || 'Could not start guest session.');
     } finally {
+      clearTimeout(slowTimer);
+      setWakingUp(false);
       setBusy(false);
     }
   }
@@ -61,12 +71,23 @@ export function GuestLoginGate({ onLogin, subtitle = 'Enter a guest display name
             />
           </div>
 
+          {wakingUp && (
+            <div className="alert alert-info">
+              ⏳ <strong>Waking up free server...</strong> Our backend runs on free hosting, so the first login after
+              inactivity can take <strong>30–50 seconds</strong>. Please wait!
+            </div>
+          )}
+
           {error && <div className="alert alert-error">{error}</div>}
 
           <button type="submit" className="btn btn-primary" disabled={busy}>
             <LogIn size={18} />
-            {busy ? 'Signing In as Guest...' : 'Login as Guest'}
+            {busy ? (wakingUp ? 'Waking Free Server...' : 'Signing In as Guest...') : 'Login as Guest'}
           </button>
+
+          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+            Note: Runs on a free server—first login after sleep may take ~30 seconds.
+          </div>
         </form>
 
         <div

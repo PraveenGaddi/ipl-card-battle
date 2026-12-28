@@ -75,7 +75,7 @@ export function PlayerCard({
 
   if (variant === 'preview') {
     return (
-      <div className={`cricket-card rarity-${card.rarity}`} style={{ padding: 12 }}>
+      <div className={`cricket-card rarity-${card.rarity}`} style={{ padding: 12, maxWidth: '100%', boxSizing: 'border-box', overflow: 'hidden' }}>
         <div className="card-header">
           <div className="player-avatar" style={{ background: countryBg, width: 46, height: 46, overflow: 'hidden' }}>
             {portraitSrc ? (

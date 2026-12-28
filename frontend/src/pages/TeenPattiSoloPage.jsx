@@ -350,20 +350,20 @@ export function TeenPattiSoloPage({ session }) {
 
       {me?.drawnCard && (
         <div className="panel" style={{ marginBottom: 16, borderColor: 'rgba(245, 158, 11, 0.5)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ color: 'var(--accent-gold)' }}>Drawn Card</strong>
-            <button type="button" className="btn btn-danger" style={{ padding: '6px 12px', fontSize: '0.82rem' }} onClick={() => handleDiscard(3)}>
-              Discard Drawn Card
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+            <strong style={{ color: 'var(--accent-gold)', fontSize: '0.9rem' }}>Drawn Card — Swap below or discard:</strong>
+            <button type="button" className="btn btn-danger" style={{ padding: '6px 12px', fontSize: '0.8rem' }} onClick={() => handleDiscard(3)}>
+              Discard Drawn
             </button>
           </div>
           <PlayerCard card={me.drawnCard} variant="preview" selectable={false} />
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10 }}>
         <h3 className="font-display" style={{ margin: 0 }}>Your 3-Card Hand</h3>
-        <span className={`badge ${myValidShow ? 'badge-green' : 'badge-blue'}`}>
-          {myValidShow ? '✓ Valid Same-Team Trio! Ready for SHOW' : 'Need: 1 Batter + 1 All-rounder + 1 Bowler (Same Team)'}
+        <span className={`badge ${myValidShow ? 'badge-green' : 'badge-blue'}`} style={{ whiteSpace: 'normal', textAlign: 'left' }}>
+          {myValidShow ? '✓ Trio Ready! Hit SHOW' : 'Goal: 1 Bat + 1 AR + 1 Bowl (Same Team)'}
         </span>
       </div>
       <div className="revealed-grid">

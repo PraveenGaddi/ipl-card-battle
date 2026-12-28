@@ -18,25 +18,47 @@ export function RulesPage() {
         </div>
 
         <section>
-          <h2>Step-by-Step Gameplay</h2>
-          <ol style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 1.8 }}>
-            <li><strong>Login as Guest:</strong> Enter your display name (no registration or password required).</li>
-            <li><strong>Create or join a room:</strong> Rooms support 2 to 5 players via 6-character Room ID or invite link.</li>
-            <li><strong>Wait in the lobby:</strong> The host starts the match once at least 2 players have joined.</li>
-            <li><strong>Card distribution:</strong> The server shuffles all 84 cards and deals 10 unique cards to each player.</li>
-            <li><strong>Choose an attribute:</strong> You have 60 seconds on your turn to pick 1 of the 14 ODI career stats on your top card.</li>
-            <li><strong>Sequential reveal:</strong> Players&apos; top cards reveal one-by-one with live voice commentary.</li>
-            <li><strong>Winner calculation:</strong> Highest value wins for all stats—<strong>except Economy, where the LOWER value wins!</strong> Best Bowling compares wickets taken first, then fewer runs conceded.</li>
-            <li><strong>Collect cards:</strong> All played cards go to the bottom of the winner&apos;s deck.</li>
-            <li><strong>Elimination &amp; Round Limits:</strong> Players reaching 0 cards are eliminated (spectator + chat mode). 3-player matches cap at <strong>60 rounds</strong>, 4-player at <strong>70 rounds</strong>, and 5-player at <strong>75 rounds</strong>—ranking active players by most cards held!</li>
-            <li><strong>⚡ Counter-Challenge &amp; 🔄 Card Swap (9s Pre-Reveal Window):</strong> Every player starts with <strong>1 Counter Token</strong> and <strong>1 Swap Token</strong> per match. During the 9-second window after an attribute is picked (disabled in Tie-Breaks):
-              <ul style={{ marginTop: 6, paddingLeft: 18 }}>
-                <li><strong>⚡ Counter-Challenge:</strong> Non-callers can spend their Counter Token to switch the round&apos;s attribute to any other stat.</li>
-                <li><strong>🔄 Card Swap:</strong> Any active player with at least 2 cards can spend their Swap Token to send their top card to the bottom and bring their <strong>2nd card</strong> to the top.</li>
-                <li>Using either token extends the window once by <strong>+3 seconds</strong> so other players can react fairly.</li>
-              </ul>
-            </li>
-          </ol>
+          <h2>Cricket Cards Battle (Quick Guide)</h2>
+          <div className="steps-3-grid">
+            <div className="mini-feature">
+              <strong style={{ color: 'var(--accent-gold)' }}>1. Deal 10 Cards</strong>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', margin: '6px 0 0' }}>
+                2–5 players get 10 unique ODI Legend cards. Opponents&apos; cards stay hidden.
+              </p>
+            </div>
+            <div className="mini-feature">
+              <strong style={{ color: 'var(--accent-gold)' }}>2. Pick 1 of 14 Stats</strong>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', margin: '6px 0 0' }}>
+                Highest stat wins—<strong>except Economy, where LOWER wins!</strong> Ties go to a central pot.
+              </p>
+            </div>
+            <div className="mini-feature">
+              <strong style={{ color: 'var(--accent-gold)' }}>3. ⚡ Counter &amp; 🔄 Swap (9s)</strong>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', margin: '6px 0 0' }}>
+                Each player gets 1 Counter (change stat) &amp; 1 Swap (2nd card to top) per match (+3s extension).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Special Modes (Quick Rules)</h2>
+          <div className="steps-3-grid">
+            <div className="mini-feature">
+              <strong style={{ color: '#fcd34d' }}>🃏 Cricket Teen Patti (5 Rounds)</strong>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', margin: '6px 0 0' }}>
+                Draw &amp; swap to collect <strong>1 Batter + 1 All-rounder + 1 Bowler from 1 Country</strong>, then hit{' '}
+                <strong>SHOW</strong>! Approved: +100 pts (2nd: +50). Rejected: -50 pts.
+              </p>
+            </div>
+            <div className="mini-feature">
+              <strong style={{ color: '#7dd3fc' }}>📊 Blind 1–10 Ranking</strong>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', margin: '6px 0 0' }}>
+                Lock 10 mystery players into ranks <strong>#1 (Highest) to #10 (Lowest)</strong> without seeing who
+                comes next. AI Judge scores accuracy out of 100!
+              </p>
+            </div>
+          </div>
         </section>
 
         <section>

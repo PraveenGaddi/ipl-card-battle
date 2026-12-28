@@ -34,20 +34,26 @@ export function TeenPattiRoomPage({ session }) {
       setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
     }
 
+    function syncRoom() {
+      emitWithAck(socket, 'join_room', { roomId: normalizedRoomId }).then((res) => {
+        if (!res.ok) {
+          setError(res.error || 'Failed to sync Teen Patti room.');
+          return;
+        }
+        if (res.state) handleRoomState(res.state);
+      });
+    }
+
     socket.on('room_state', handleRoomState);
     socket.on('chat_message', handleChatMessage);
+    socket.on('connect', syncRoom);
 
-    emitWithAck(socket, 'join_room', { roomId: normalizedRoomId }).then((res) => {
-      if (!res.ok) {
-        setError(res.error || 'Failed to sync Teen Patti room.');
-        return;
-      }
-      if (res.state) handleRoomState(res.state);
-    });
+    syncRoom();
 
     return () => {
       socket.off('room_state', handleRoomState);
       socket.off('chat_message', handleChatMessage);
+      socket.off('connect', syncRoom);
     };
   }, [session, normalizedRoomId, navigate]);
 
@@ -202,15 +208,17 @@ export function TeenPattiRoomPage({ session }) {
                       {isMyTurn ? (
                         <span style={{ color: 'var(--accent-gold)' }}>
                           {me?.drawnCard
-                            ? 'Select which card to discard below (or discard the drawn card).'
-                            : 'Your Turn! Draw from Deck or Discard Pile, or hit SHOW if ready.'}
+                            ? 'Tap a card below to swap, or discard the drawn card.'
+                            : 'Your Turn: Draw a card, or hit SHOW if your trio is ready!'}
                         </span>
                       ) : (
                         <span>Waiting for <strong>{tp.players.find((p) => p.id === tp.currentTurnPlayerId)?.name}</strong>...</span>
                       )}
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                      Goal: 1 Batter + 1 All-rounder + 1 Bowler from the SAME Country → Hit SHOW!
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6, fontSize: '0.74rem' }}>
+                      <span className="badge badge-blue">1. Draw</span>
+                      <span className="badge badge-blue">2. Swap/Discard</span>
+                      <span className="badge badge-gold">3. Same-Team Trio (Bat+AR+Bowl) → SHOW!</span>
                     </div>
                   </div>
                 </div>
@@ -243,10 +251,12 @@ export function TeenPattiRoomPage({ session }) {
           {/* Newly Drawn Card (4th card to swap/discard) */}
           {me?.drawnCard && (
             <div className="panel" style={{ marginBottom: 16, borderColor: 'rgba(245, 158, 11, 0.5)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <strong style={{ color: 'var(--accent-gold)' }}>Drawn Card (Click a hand card below to swap, or discard this one)</strong>
-                <button type="button" className="btn btn-danger" style={{ padding: '6px 12px', fontSize: '0.82rem' }} disabled={busy} onClick={() => sendAction('discard', { cardIndex: 3 })}>
-                  Discard Drawn Card
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                <strong style={{ color: 'var(--accent-gold)', fontSize: '0.9rem' }}>
+                  Drawn Card — Swap with a card below or discard:
+                </strong>
+                <button type="button" className="btn btn-danger" style={{ padding: '6px 12px', fontSize: '0.8rem' }} disabled={busy} onClick={() => sendAction('discard', { cardIndex: 3 })}>
+                  Discard Drawn
                 </button>
               </div>
               <PlayerCard card={me.drawnCard} variant="preview" selectable={false} />
@@ -255,10 +265,10 @@ export function TeenPattiRoomPage({ session }) {
 
           {/* Player's 3-Card Hand */}
           <div style={{ marginBottom: 32 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10 }}>
               <h3 className="font-display" style={{ margin: 0 }}>Your 3-Card Hand</h3>
-              <span className={`badge ${me?.isValidShow ? 'badge-green' : 'badge-blue'}`}>
-                {me?.isValidShow ? '✓ Valid Same-Team Trio! Ready for SHOW' : 'Need: 1 Batter + 1 All-rounder + 1 Bowler (Same Team)'}
+              <span className={`badge ${me?.isValidShow ? 'badge-green' : 'badge-blue'}`} style={{ whiteSpace: 'normal', textAlign: 'left' }}>
+                {me?.isValidShow ? '✓ Trio Ready! Hit SHOW' : 'Goal: 1 Bat + 1 AR + 1 Bowl (Same Team)'}
               </span>
             </div>
             <div className="revealed-grid">

@@ -1446,6 +1446,11 @@ button {
   margin: 0 auto 32px;
 }
 
+.layout-with-chat > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1454,6 +1459,7 @@ button {
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
+  max-width: 100%;
 }
 
 .badge-gold { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
