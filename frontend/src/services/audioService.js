@@ -35,6 +35,10 @@ class AudioService {
     this.audioCache = new Map();
     this.unlocked = false;
     this.preferredVoice = null;
+    this.ambientCtx = null;
+    this.ambientGain = null;
+    this.ambientTimer = null;
+    this.ambientStep = 0;
 
     this.initVoiceSelection();
   }
@@ -74,6 +78,10 @@ class AudioService {
     }
     if (this.prefs.muted || !this.prefs.voiceEnabled) {
       this.clearSpeech();
+    }
+    if (this.ambientGain && this.ambientCtx) {
+      const targetGain = this.prefs.muted || !this.prefs.sfxEnabled ? 0 : 0.06 * this.prefs.sfxVolume;
+      this.ambientGain.gain.setTargetAtTime(targetGain, this.ambientCtx.currentTime, 0.08);
     }
     for (const fn of this.listeners) {
       fn(this.getPrefs());
@@ -214,8 +222,86 @@ class AudioService {
     }
   }
 
+  startAmbientMusic() {
+    if (typeof window === 'undefined') return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || this.ambientTimer) return;
+
+    try {
+      if (!this.ambientCtx) {
+        this.ambientCtx = new AudioCtx();
+      }
+      if (this.ambientCtx.state === 'suspended') {
+        this.ambientCtx.resume().catch(() => {});
+      }
+
+      const masterGain = this.ambientCtx.createGain();
+      const targetGain = this.prefs.muted || !this.prefs.sfxEnabled ? 0 : 0.06 * this.prefs.sfxVolume;
+      masterGain.gain.setValueAtTime(targetGain, this.ambientCtx.currentTime);
+
+      const filter = this.ambientCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(950, this.ambientCtx.currentTime);
+
+      filter.connect(masterGain);
+      masterGain.connect(this.ambientCtx.destination);
+      this.ambientGain = masterGain;
+
+      // Gentle license-free pentatonic progression (Cmaj9 -> Am7 -> Fmaj7 -> G6)
+      const notes = [
+        261.63, 329.63, 392.0, 493.88,
+        220.0, 261.63, 329.63, 392.0,
+        174.61, 220.0, 261.63, 329.63,
+        196.0, 246.94, 293.66, 392.0,
+      ];
+
+      const playSoftNote = () => {
+        if (!this.ambientCtx || !this.ambientGain || this.ambientCtx.state !== 'running') return;
+        const freq = notes[this.ambientStep % notes.length];
+        this.ambientStep += 1;
+
+        const now = this.ambientCtx.currentTime;
+        const osc = this.ambientCtx.createOscillator();
+        const noteGain = this.ambientCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.35, now + 0.18);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+        osc.connect(noteGain);
+        noteGain.connect(filter);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      };
+
+      playSoftNote();
+      this.ambientTimer = setInterval(playSoftNote, 720);
+    } catch {
+      // Ignore Web Audio errors on unsupported browsers
+    }
+  }
+
+  stopAmbientMusic() {
+    if (this.ambientTimer) {
+      clearInterval(this.ambientTimer);
+      this.ambientTimer = null;
+    }
+    if (this.ambientGain && this.ambientCtx) {
+      try {
+        this.ambientGain.gain.setTargetAtTime(0.0001, this.ambientCtx.currentTime, 0.08);
+      } catch {
+        // Ignore
+      }
+    }
+    this.ambientStep = 0;
+  }
+
   stopAll() {
     this.clearSpeech();
+    this.stopAmbientMusic();
   }
 }
 

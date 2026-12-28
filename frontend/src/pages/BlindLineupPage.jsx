@@ -5,6 +5,7 @@ import { api } from '../services/api.js';
 import { PlayerCard } from '../components/PlayerCard.jsx';
 import { formatStatValue } from '../utils/constants.js';
 import { shuffleCards } from '../utils/teenPatti.js';
+import { useSpecialGameMusic } from '../hooks/useSpecialGameMusic.js';
 
 const SLOTS = [
   { key: 'runs', label: 'Most ODI Runs' },
@@ -15,6 +16,7 @@ const SLOTS = [
 ];
 
 export function BlindLineupPage() {
+  useSpecialGameMusic();
   const [masterCards, setMasterCards] = useState([]);
   const [drawPool, setDrawPool] = useState([]);
   const [botPool, setBotPool] = useState([]);

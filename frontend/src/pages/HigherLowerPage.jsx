@@ -5,6 +5,7 @@ import { api } from '../services/api.js';
 import { PlayerCard } from '../components/PlayerCard.jsx';
 import { ATTRIBUTES, formatStatValue } from '../utils/constants.js';
 import { shuffleCards } from '../utils/teenPatti.js';
+import { useSpecialGameMusic } from '../hooks/useSpecialGameMusic.js';
 
 const BEST_KEY = 'ccb_higher_lower_best';
 const BATTING_KEYS = new Set(['runs', 'highestScore', 'batAvg', 'centuries', 'halfCenturies', 'fours', 'sixes']);
@@ -41,6 +42,7 @@ function pickFairMatch(anchorCard, pool) {
 }
 
 export function HigherLowerPage() {
+  useSpecialGameMusic();
   const [masterCards, setMasterCards] = useState([]);
   const [leftCard, setLeftCard] = useState(null);
   const [rightCard, setRightCard] = useState(null);

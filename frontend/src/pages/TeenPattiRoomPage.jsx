@@ -4,8 +4,10 @@ import { CheckCircle, XCircle, LogOut, Trophy, Sparkles, ArrowRight, Layers } fr
 import { emitWithAck, getSocket } from '../services/socket.js';
 import { PlayerCard, HiddenCardBack } from '../components/PlayerCard.jsx';
 import { RoomChat } from '../components/RoomChat.jsx';
+import { useSpecialGameMusic } from '../hooks/useSpecialGameMusic.js';
 
 export function TeenPattiRoomPage({ session }) {
+  useSpecialGameMusic();
   const { roomId } = useParams();
   const navigate = useNavigate();
   const normalizedRoomId = (roomId || '').toUpperCase();

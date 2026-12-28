@@ -5,6 +5,7 @@ import { api } from '../services/api.js';
 import { PlayerCard, HiddenCardBack } from '../components/PlayerCard.jsx';
 import { ATTRIBUTES, ATTRIBUTE_LABELS, formatStatValue } from '../utils/constants.js';
 import { shuffleCards } from '../utils/teenPatti.js';
+import { useSpecialGameMusic } from '../hooks/useSpecialGameMusic.js';
 
 function parseBestBowling(val) {
   if (typeof val !== 'string' || !val.includes('/')) return null;
@@ -44,6 +45,7 @@ function pickBotAttribute(card, difficulty) {
 }
 
 export function SoloBattlePage() {
+  useSpecialGameMusic();
   const [masterCards, setMasterCards] = useState([]);
   const [difficulty, setDifficulty] = useState('Pro');
   const [myDeck, setMyDeck] = useState([]);

@@ -7,6 +7,7 @@ import { PlayerCard } from '../components/PlayerCard.jsx';
 import { RoomChat } from '../components/RoomChat.jsx';
 import { formatStatValue } from '../utils/constants.js';
 import { shuffleCards } from '../utils/teenPatti.js';
+import { useSpecialGameMusic } from '../hooks/useSpecialGameMusic.js';
 
 const SOLO_CATEGORIES = [
   { key: 'runs', label: 'ODI Runs' },
@@ -31,6 +32,7 @@ function scoreSoloSlots(slots, trueOrderIds) {
 }
 
 export function BlindRankPage({ session }) {
+  useSpecialGameMusic();
   const { roomId } = useParams();
   const navigate = useNavigate();
   const isMultiplayer = Boolean(roomId);

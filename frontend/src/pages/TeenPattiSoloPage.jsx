@@ -4,6 +4,7 @@ import { CheckCircle, XCircle, Sparkles, Trophy, RotateCcw, ArrowRight, Layers }
 import { api } from '../services/api.js';
 import { PlayerCard, HiddenCardBack } from '../components/PlayerCard.jsx';
 import { isValidShowTrio, scoreHandForRunnerUp, shuffleCards } from '../utils/teenPatti.js';
+import { useSpecialGameMusic } from '../hooks/useSpecialGameMusic.js';
 
 const MAX_ROUNDS = 5;
 
@@ -23,6 +24,7 @@ function dealSoloRound(players, masterCards) {
 }
 
 export function TeenPattiSoloPage({ session }) {
+  useSpecialGameMusic();
   const [masterCards, setMasterCards] = useState([]);
   const [players, setPlayers] = useState([]);
   const [drawPile, setDrawPile] = useState([]);
