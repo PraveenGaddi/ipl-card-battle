@@ -300,11 +300,7 @@ export function BlindRankPage({ session }) {
     <div className="container">
       <div className="layout-with-chat">
         {content}
-        <RoomChat
-          messages={messages}
-          onSend={(text) => emitWithAck(activeSocket, 'send_chat', { text })}
-          currentUserId={session.sessionId}
-        />
+        <RoomChat socket={activeSocket} session={session} messages={messages} />
       </div>
     </div>
   );

@@ -274,11 +274,7 @@ export function TeenPattiRoomPage({ session }) {
           </div>
         </div>
 
-        <RoomChat
-          messages={messages}
-          onSend={(text) => emitWithAck(activeSocket, 'send_chat', { text })}
-          currentUserId={session.sessionId}
-        />
+        <RoomChat socket={activeSocket} session={session} messages={messages} />
       </div>
     </div>
   );
