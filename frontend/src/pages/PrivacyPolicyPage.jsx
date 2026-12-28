@@ -38,7 +38,7 @@ export function PrivacyPolicyPage() {
         <section>
           <h2>3. 100% Free-to-Play Simulation (Zero Real Money)</h2>
           <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-            All game modes—including Classic Card Battle, Cricket Teen Patti, Blind 1–10 Ranking, and Solo vs AI Bots—are
+            All game modes—including Cricket Cards Battle, Cricket Teen Patti, Blind 1–10 Ranking, and Solo vs AI Bots—are
             purely free entertainment simulations. Virtual points have <strong>zero monetary value</strong> and cannot be
             bought, sold, traded, or redeemed for cash or prizes. This platform does not promote or facilitate gambling.
           </p>

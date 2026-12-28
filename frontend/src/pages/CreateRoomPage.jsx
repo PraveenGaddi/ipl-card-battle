@@ -87,7 +87,7 @@ export function CreateRoomPage({ session, onSaveName }) {
                 onClick={() => setGameMode('classic')}
                 style={{ justifyContent: 'center', fontSize: '0.84rem' }}
               >
-                ⚔️ Classic Battle
+                ⚔️ Cricket Cards Battle
               </button>
               <button
                 type="button"
