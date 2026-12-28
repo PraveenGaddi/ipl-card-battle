@@ -55,8 +55,18 @@ export const api = {
   },
 
   submitArcadeScore(playerName, gameKey, score) {
+    let token = '';
+    try {
+      const saved = JSON.parse(localStorage.getItem('ipl_battle_guest_session') || '{}');
+      token = saved?.sessionToken || '';
+    } catch {
+      token = '';
+    }
     return request('/api/arcade-score', {
       method: 'POST',
+      headers: {
+        'x-session-token': token,
+      },
       body: JSON.stringify({ playerName, gameKey, score }),
     });
   },

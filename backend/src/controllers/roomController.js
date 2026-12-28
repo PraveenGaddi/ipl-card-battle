@@ -110,13 +110,17 @@ export function createRoomController(roomManager) {
     },
 
     async postArcadeScore(req, res) {
-      const { playerName, gameKey, score } = req.body || {};
-      const cleanName = typeof playerName === 'string' ? playerName.trim().slice(0, 24) : '';
-      const validKeys = new Set(['higher_lower', 'blind_rank_solo', 'solo_battle']);
-      if (cleanName.length < 2 || !validKeys.has(gameKey) || typeof score !== 'number' || score < 0) {
+      const token = req.headers['x-session-token'];
+      const session = roomManager.getSession(token);
+      if (!session) {
+        return res.status(401).json({ error: 'Valid guest session required' });
+      }
+      const { gameKey, score } = req.body || {};
+      const maxByGame = { higher_lower: 84, blind_rank_solo: 100, solo_battle: 1000 };
+      if (!Object.hasOwn(maxByGame, gameKey) || typeof score !== 'number' || !Number.isInteger(score) || score < 0 || score > maxByGame[gameKey]) {
         return res.status(400).json({ error: 'Invalid arcade score payload' });
       }
-      const result = await saveArcadeScore({ playerName: cleanName, gameKey, score });
+      const result = await saveArcadeScore({ playerName: session.displayName, gameKey, score });
       if (!result.ok && !result.skipped) {
         return res.status(500).json({ error: result.error || 'Could not save score' });
       }
@@ -125,8 +129,12 @@ export function createRoomController(roomManager) {
 
     async postFeedback(req, res) {
       const { playerName, message } = req.body || {};
-      const cleanName = typeof playerName === 'string' && playerName.trim() ? playerName.trim().slice(0, 24) : 'Guest';
-      const cleanMsg = typeof message === 'string' ? message.trim().slice(0, 500) : '';
+      const cleanName =
+        typeof playerName === 'string' && playerName.trim()
+          ? playerName.trim().replace(/[<>]/g, '').slice(0, 24)
+          : 'Guest';
+      const cleanMsg =
+        typeof message === 'string' ? message.trim().replace(/[<>]/g, '').slice(0, 500) : '';
       if (cleanMsg.length < 3) {
         return res.status(400).json({ error: 'Feedback message must be at least 3 characters' });
       }

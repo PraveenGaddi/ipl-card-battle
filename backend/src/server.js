@@ -45,6 +45,14 @@ export function createAppServer() {
   app.post('/api/rooms', roomActionRateLimiter, controller.createRoom);
   app.get('/api/rooms/:roomId', roomActionRateLimiter, controller.getRoomStatus);
 
+  // Never leak stack traces on CORS/JSON errors
+  app.use((err, _req, res, _next) => {
+    if (err?.message === 'Not allowed by CORS') {
+      return res.status(403).json({ error: 'Origin not allowed' });
+    }
+    return res.status(400).json({ error: 'Invalid request' });
+  });
+
   const server = http.createServer(app);
   const io = new Server(server, {
     cors: {
