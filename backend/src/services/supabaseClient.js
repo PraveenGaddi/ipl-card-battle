@@ -3,12 +3,22 @@ import { config } from '../config/env.js';
 
 let client = null;
 
+function normalizeSupabaseUrl(raw) {
+  if (!raw) return '';
+  try {
+    return new URL(raw.trim()).origin;
+  } catch {
+    return raw.trim().replace(/\/+$/, '');
+  }
+}
+
 export function getSupabaseClient() {
   if (client) return client;
-  if (!config.supabaseUrl || !config.supabaseServiceRoleKey) {
+  const cleanUrl = normalizeSupabaseUrl(config.supabaseUrl);
+  if (!cleanUrl || !config.supabaseServiceRoleKey) {
     return null;
   }
-  client = createClient(config.supabaseUrl, config.supabaseServiceRoleKey, {
+  client = createClient(cleanUrl, config.supabaseServiceRoleKey.trim(), {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   return client;

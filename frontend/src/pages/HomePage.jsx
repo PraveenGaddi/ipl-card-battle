@@ -518,7 +518,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
             <button
               type="button"
               className="btn btn-primary"
-              style={{ flex: 1, minWidth: 160, justifyContent: 'center' }}
+              style={{ flex: '1 1 140px', justifyContent: 'center' }}
               onClick={() => {
                 setShowFeedback((s) => !s);
                 setFeedbackStatus('');
@@ -531,9 +531,9 @@ export function HomePage({ session, onSaveName, onLogout }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary"
-              style={{ flex: 1, minWidth: 160, justifyContent: 'center' }}
+              style={{ flex: '1 1 140px', justifyContent: 'center' }}
             >
-              GitHub (@PraveenGaddi) →
+              GitHub Profile →
             </a>
           </div>
 
