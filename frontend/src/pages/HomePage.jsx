@@ -25,6 +25,9 @@ export function HomePage({ session, onSaveName, onLogout }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [featuredCards, setFeaturedCards] = useState([]);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [feedbackText, setFeedbackText] = useState('');
+  const [feedbackStatus, setFeedbackStatus] = useState('');
 
   useEffect(() => {
     setName(session?.displayName || '');
@@ -240,10 +243,14 @@ export function HomePage({ session, onSaveName, onLogout }) {
         </div>
       </section>
 
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', marginTop: 18 }}>
+        <Link to="/leaderboard" className="hero-pill-cta">
+          <Trophy size={14} color="#f59e0b" />
+          <span>GLOBAL LEADERBOARD</span>
+        </Link>
         <Link to="/rules" className="hero-pill-cta">
-          <Sparkles size={14} color="#f59e0b" />
-          <span>VIEW ALL 14 STATS &amp; TACTICAL TOKENS</span>
+          <Sparkles size={14} color="#38bdf8" />
+          <span>VIEW ALL 14 STATS &amp; TOKENS</span>
         </Link>
       </div>
 
@@ -507,15 +514,63 @@ export function HomePage({ session, onSaveName, onLogout }) {
             <span className="dev-pill"><span className="dev-pill-dot" /> Fan simulation</span>
           </div>
 
-          <a
-            href="https://github.com/PraveenGaddi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-            style={{ width: '100%', justifyContent: 'center', marginTop: 14 }}
-          >
-            View GitHub Profile (@PraveenGaddi) →
-          </a>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ flex: 1, minWidth: 160, justifyContent: 'center' }}
+              onClick={() => {
+                setShowFeedback((s) => !s);
+                setFeedbackStatus('');
+              }}
+            >
+              💬 Send Feedback
+            </button>
+            <a
+              href="https://github.com/PraveenGaddi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+              style={{ flex: 1, minWidth: 160, justifyContent: 'center' }}
+            >
+              GitHub (@PraveenGaddi) →
+            </a>
+          </div>
+
+          {showFeedback && (
+            <form
+              style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (feedbackText.trim().length < 3) {
+                  setFeedbackStatus('Please write at least 3 characters.');
+                  return;
+                }
+                try {
+                  await api.submitFeedback(session?.displayName || name || 'Guest', feedbackText.trim());
+                  setFeedbackText('');
+                  setFeedbackStatus('Thanks! Your feedback was saved to Supabase.');
+                } catch (err) {
+                  setFeedbackStatus(err.message || 'Could not send feedback.');
+                }
+              }}
+            >
+              <textarea
+                className="input"
+                rows={3}
+                maxLength={500}
+                placeholder="Share a bug report, card suggestion, or feature idea..."
+                value={feedbackText}
+                onChange={(e) => setFeedbackText(e.target.value)}
+              />
+              {feedbackStatus && (
+                <div style={{ fontSize: '0.84rem', color: '#6ee7b7' }}>{feedbackStatus}</div>
+              )}
+              <button type="submit" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>
+                Submit Feedback
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </div>

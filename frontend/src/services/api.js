@@ -49,4 +49,22 @@ export const api = {
   getFeaturedCards() {
     return request('/api/cards/featured');
   },
+
+  getLeaderboard() {
+    return request('/api/leaderboard');
+  },
+
+  submitArcadeScore(playerName, gameKey, score) {
+    return request('/api/arcade-score', {
+      method: 'POST',
+      body: JSON.stringify({ playerName, gameKey, score }),
+    });
+  },
+
+  submitFeedback(playerName, message) {
+    return request('/api/feedback', {
+      method: 'POST',
+      body: JSON.stringify({ playerName, message }),
+    });
+  },
 };

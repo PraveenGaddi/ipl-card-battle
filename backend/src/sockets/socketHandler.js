@@ -8,6 +8,7 @@ import {
 } from '../game/engine.js';
 import { applyTeenPattiAction } from '../game/teenPattiEngine.js';
 import { submitBlindRankSlot } from '../game/blindRankEngine.js';
+import { saveFinishedMatch } from '../services/supabaseClient.js';
 
 export function registerSocketHandlers(io, roomManager) {
   // Authenticate every socket connection with a backend-issued guest session token
@@ -70,6 +71,20 @@ export function registerSocketHandlers(io, roomManager) {
           winnerId: currentRoom.match.winnerId,
           totalRoundsPlayed: currentRoom.match.roundHistory.length,
         });
+        const matchPlayers = Array.from(currentRoom.match.players.values());
+        const winner = currentRoom.match.players.get(currentRoom.match.winnerId);
+        saveFinishedMatch({
+          roomId,
+          gameMode: 'classic',
+          winnerName: winner?.name || 'Champion',
+          playerCount: matchPlayers.length,
+          totalRounds: currentRoom.match.roundHistory.length,
+          players: matchPlayers.map((p) => ({
+            name: p.name,
+            isWinner: p.id === currentRoom.match.winnerId,
+            points: p.id === currentRoom.match.winnerId ? 100 : p.roundsWon * 10,
+          })),
+        }).catch(() => {});
       } else {
         io.to(roomId).emit('turn_started', {
           currentTurnPlayerId: currentRoom.match.currentTurnPlayerId,
@@ -126,6 +141,20 @@ export function registerSocketHandlers(io, roomManager) {
         winnerId: room.match.winnerId,
         totalRoundsPlayed: room.match.roundHistory.length,
       });
+      const matchPlayers = Array.from(room.match.players.values());
+      const winner = room.match.players.get(room.match.winnerId);
+      saveFinishedMatch({
+        roomId,
+        gameMode: 'classic',
+        winnerName: winner?.name || 'Champion',
+        playerCount: matchPlayers.length,
+        totalRounds: room.match.roundHistory.length,
+        players: matchPlayers.map((p) => ({
+          name: p.name,
+          isWinner: p.id === room.match.winnerId,
+          points: p.id === room.match.winnerId ? 100 : p.roundsWon * 10,
+        })),
+      }).catch(() => {});
     } else {
       io.to(roomId).emit('turn_started', {
         currentTurnPlayerId: room.match.currentTurnPlayerId,
@@ -370,6 +399,20 @@ export function registerSocketHandlers(io, roomManager) {
       if (room.teenPatti.status === 'match_finished') {
         room.status = 'finished';
         roomManager.scheduleFinishedRoomCleanup(roomId);
+        const tpPlayers = Array.from(room.teenPatti.players.values());
+        const winner = room.teenPatti.players.get(room.teenPatti.winnerId);
+        saveFinishedMatch({
+          roomId,
+          gameMode: 'teen_patti',
+          winnerName: winner?.name || 'Champion',
+          playerCount: tpPlayers.length,
+          totalRounds: room.teenPatti.roundNumber,
+          players: tpPlayers.map((p) => ({
+            name: p.name,
+            isWinner: p.id === room.teenPatti.winnerId,
+            points: Math.max(0, p.points),
+          })),
+        }).catch(() => {});
       }
       emitPersonalizedRoomState(room);
       ack?.({ ok: true });
@@ -394,6 +437,20 @@ export function registerSocketHandlers(io, roomManager) {
       if (res.finished) {
         room.status = 'finished';
         roomManager.scheduleFinishedRoomCleanup(roomId);
+        const brPlayers = Array.from(room.blindRank.players.values());
+        const winner = room.blindRank.players.get(room.blindRank.winnerId);
+        saveFinishedMatch({
+          roomId,
+          gameMode: 'blind_rank',
+          winnerName: winner?.name || 'Champion',
+          playerCount: brPlayers.length,
+          totalRounds: 10,
+          players: brPlayers.map((p) => ({
+            name: p.name,
+            isWinner: p.id === room.blindRank.winnerId,
+            points: p.score || 0,
+          })),
+        }).catch(() => {});
       }
       emitPersonalizedRoomState(room);
       ack?.({ ok: true });

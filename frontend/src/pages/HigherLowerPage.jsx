@@ -41,7 +41,7 @@ function pickFairMatch(anchorCard, pool) {
   return { challenger, attr: chosenAttr };
 }
 
-export function HigherLowerPage() {
+export function HigherLowerPage({ session }) {
   useSpecialGameMusic();
   const [masterCards, setMasterCards] = useState([]);
   const [leftCard, setLeftCard] = useState(null);
@@ -110,6 +110,9 @@ export function HigherLowerPage() {
       setFeedback(
         `Wrong! ${rightCard.name} had ${formatStatValue(v2, attr.key)} ${attr.label} (vs ${formatStatValue(v1, attr.key)}).`
       );
+      if (streak > 0) {
+        api.submitArcadeScore(session?.displayName || 'Guest', 'higher_lower', streak).catch(() => {});
+      }
     }
   }
 

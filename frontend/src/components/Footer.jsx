@@ -24,6 +24,7 @@ export function Footer() {
           </div>
           <div>
             <div className="footer-col-title">Legal &amp; Info</div>
+            <Link to="/leaderboard" className="footer-link">Leaderboard</Link>
             <Link to="/about" className="footer-link">About &amp; Creator</Link>
             <Link to="/privacy" className="footer-link">Privacy Policy</Link>
             <Link to="/rules" className="footer-link">How to Play</Link>

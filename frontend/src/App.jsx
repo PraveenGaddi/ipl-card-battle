@@ -20,6 +20,7 @@ import { BlindLineupPage } from './pages/BlindLineupPage.jsx';
 import { BlindRankPage } from './pages/BlindRankPage.jsx';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage.jsx';
 import { AboutPage } from './pages/AboutPage.jsx';
+import { LeaderboardPage } from './pages/LeaderboardPage.jsx';
 
 export default function App() {
   const { session, ensureSession, clearSession } = useGuestSession();
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/rules" element={<RulesPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route
               path="*"
               element={
@@ -55,7 +57,7 @@ export default function App() {
                     <Route path="/special/teen-patti" element={<TeenPattiSoloPage session={session} />} />
                     <Route path="/teen-patti/:roomId" element={<TeenPattiRoomPage session={session} />} />
                     <Route path="/special/solo-battle" element={<SoloBattlePage />} />
-                    <Route path="/special/higher-lower" element={<HigherLowerPage />} />
+                    <Route path="/special/higher-lower" element={<HigherLowerPage session={session} />} />
                     <Route path="/special/blind-lineup" element={<BlindLineupPage />} />
                     <Route path="/special/blind-rank" element={<BlindRankPage session={session} />} />
                     <Route path="/blind-rank/:roomId" element={<BlindRankPage session={session} />} />

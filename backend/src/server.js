@@ -38,6 +38,9 @@ export function createAppServer() {
   app.get('/api/meta', controller.getMeta);
   app.get('/api/cards', controller.getAllCards);
   app.get('/api/cards/featured', controller.getFeaturedCards);
+  app.get('/api/leaderboard', controller.getLeaderboard);
+  app.post('/api/arcade-score', roomActionRateLimiter, controller.postArcadeScore);
+  app.post('/api/feedback', roomActionRateLimiter, controller.postFeedback);
   app.post('/api/session', sessionRateLimiter, controller.createSession);
   app.post('/api/rooms', roomActionRateLimiter, controller.createRoom);
   app.get('/api/rooms/:roomId', roomActionRateLimiter, controller.getRoomStatus);

@@ -133,6 +133,7 @@ export function BlindRankPage({ session }) {
         soloState.trueOrder.map((c) => c.id)
       );
       setSoloState({ ...soloState, slots: nextSlots, step: 10, finished: true, evalResult: ev });
+      api.submitArcadeScore(session?.displayName || 'Guest', 'blind_rank_solo', ev.score).catch(() => {});
     } else {
       setSoloState({ ...soloState, slots: nextSlots, step: nextStep });
     }
