@@ -30,7 +30,7 @@ export async function saveFinishedMatch({
   if (!sb) return { ok: false, skipped: true };
 
   try {
-    await sb.from('match_history').insert({
+    const { error: matchErr } = await sb.from('match_history').insert({
       room_id: roomId,
       game_mode: gameMode,
       winner_name: winnerName || 'Champion',
@@ -38,6 +38,10 @@ export async function saveFinishedMatch({
       total_rounds: totalRounds,
       players_json: players,
     });
+    if (matchErr) {
+      console.error('[Supabase match_history]', matchErr.message);
+      return { ok: false, error: matchErr.message };
+    }
 
     for (const p of players) {
       if (!p?.name) continue;
@@ -51,7 +55,7 @@ export async function saveFinishedMatch({
       const nextWins = (existing?.wins || 0) + (p.isWinner ? 1 : 0);
       const nextPts = (existing?.total_points || 0) + (Number(p.points) || 0);
 
-      await sb.from('leaderboard_stats').upsert(
+      const { error: lbErr } = await sb.from('leaderboard_stats').upsert(
         {
           player_name: p.name,
           matches_played: nextPlayed,
@@ -61,11 +65,14 @@ export async function saveFinishedMatch({
         },
         { onConflict: 'player_name' }
       );
+      if (lbErr) {
+        console.error('[Supabase leaderboard_stats]', lbErr.message);
+      }
     }
 
     return { ok: true };
-  } catch {
-    return { ok: false };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'Unknown error' };
   }
 }
 
@@ -73,14 +80,18 @@ export async function saveArcadeScore({ playerName, gameKey, score }) {
   const sb = getSupabaseClient();
   if (!sb) return { ok: false, skipped: true };
   try {
-    await sb.from('arcade_high_scores').insert({
+    const { error } = await sb.from('arcade_high_scores').insert({
       player_name: playerName,
       game_key: gameKey,
       score: Number(score) || 0,
     });
+    if (error) {
+      console.error('[Supabase arcade_high_scores]', error.message);
+      return { ok: false, error: error.message };
+    }
     return { ok: true };
-  } catch {
-    return { ok: false };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'Unknown error' };
   }
 }
 
@@ -88,13 +99,17 @@ export async function saveFeedback({ playerName, message }) {
   const sb = getSupabaseClient();
   if (!sb) return { ok: false, skipped: true };
   try {
-    await sb.from('user_feedback').insert({
+    const { error } = await sb.from('user_feedback').insert({
       player_name: playerName,
       message,
     });
+    if (error) {
+      console.error('[Supabase user_feedback]', error.message);
+      return { ok: false, error: error.message };
+    }
     return { ok: true };
-  } catch {
-    return { ok: false };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'Unknown error' };
   }
 }
 

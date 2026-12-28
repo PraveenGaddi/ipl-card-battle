@@ -117,6 +117,9 @@ export function createRoomController(roomManager) {
         return res.status(400).json({ error: 'Invalid arcade score payload' });
       }
       const result = await saveArcadeScore({ playerName: cleanName, gameKey, score });
+      if (!result.ok && !result.skipped) {
+        return res.status(500).json({ error: result.error || 'Could not save score' });
+      }
       return res.status(201).json(result);
     },
 
@@ -128,6 +131,9 @@ export function createRoomController(roomManager) {
         return res.status(400).json({ error: 'Feedback message must be at least 3 characters' });
       }
       const result = await saveFeedback({ playerName: cleanName, message: cleanMsg });
+      if (!result.ok && !result.skipped) {
+        return res.status(500).json({ error: result.error || 'Could not save feedback' });
+      }
       return res.status(201).json(result);
     },
   };
