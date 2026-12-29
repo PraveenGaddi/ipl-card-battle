@@ -34,6 +34,7 @@ export function createAppServer() {
   const roomManager = new RoomManager();
   const controller = createRoomController(roomManager);
 
+  app.get('/', controller.health);
   app.get('/health', controller.health);
   app.get('/api/meta', controller.getMeta);
   app.get('/api/cards', controller.getAllCards);

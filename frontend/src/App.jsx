@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
+import { CookieBanner } from './components/CookieBanner.jsx';
 import { GuestLoginGate } from './components/GuestLoginGate.jsx';
 import { LegendStickersBackdrop } from './components/CricketStickers.jsx';
 import { useGuestSession } from './hooks/useGuestSession.js';
@@ -68,6 +69,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <CookieBanner />
       </div>
     </HashRouter>
   );

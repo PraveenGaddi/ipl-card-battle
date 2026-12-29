@@ -28,6 +28,7 @@ export function HomePage({ session, onSaveName, onLogout }) {
   const [showFeedback, setShowFeedback] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
   const [feedbackStatus, setFeedbackStatus] = useState('');
+  const [totalMatches, setTotalMatches] = useState(0);
 
   useEffect(() => {
     setName(session?.displayName || '');
@@ -45,6 +46,14 @@ export function HomePage({ session, onSaveName, onLogout }) {
       .catch(() => {
         // Ignore if backend waking up
       });
+    api
+      .getLeaderboard()
+      .then((res) => {
+        if (active && typeof res?.totalMatches === 'number') {
+          setTotalMatches(res.totalMatches);
+        }
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -88,6 +97,11 @@ export function HomePage({ session, onSaveName, onLogout }) {
           <span className="badge badge-green">
             <Mic size={12} /> Live Voice Commentary
           </span>
+          {totalMatches > 0 && (
+            <span className="badge badge-gold">
+              <Trophy size={12} /> {totalMatches} Matches Played
+            </span>
+          )}
         </div>
 
         <h1 className="hero-title font-display hero-title-xl">
